@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """
-Tag gallery images using GPT-4o-mini vision analysis.
+Tag gallery images using GPT-4o-mini vision analysis + programmatic color extraction.
 
 Reads metadata.json from gh-pages, sends untagged thumbnails to the OpenAI
-API, and writes structured tags (subject, colors, season, country,
-time_of_day, mood, ai_description) back into metadata.json.
+API, extracts color palettes via Pillow, and writes structured tags back.
 
-Progress is cached in tags_progress.json so the backfill can be resumed
-after interruptions.
+Progress is cached in tags_progress.json so runs can be resumed.
 
 Usage:
   export OPENAI_API_KEY=sk-...
@@ -32,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROGRESS_FILE = os.path.join(SCRIPT_DIR, "tags_progress.json")
+THUMB_CACHE = "/tmp/wallbing-thumbs"
 THUMB_RE = re.compile(r"(_UHD\.jpg|_\d+x\d+\.jpg)", re.IGNORECASE)
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
@@ -50,16 +49,29 @@ You are an image tagger for a wallpaper gallery. Analyze the provided image \
 and return a JSON object with exactly these fields:
 
 - "subject": array of 1-3 tags from this vocabulary: {json.dumps(SUBJECT_VOCAB)}
-- "colors": array of 2-3 dominant color names (e.g. "deep blue", "golden", "emerald green")
 - "season": one of "spring", "summer", "autumn", "winter", or null if unclear
-- "country": country name string if identifiable, or null
+- "country": country name string if identifiable, or null. Use the title and \
+background description for clues the image alone may not reveal.
+- "region": broader geographic region (e.g. "Southeast Asia", "Scandinavia", \
+"Pacific Northwest"), or null
 - "time_of_day": one of "dawn", "day", "dusk", "night"
 - "mood": one of "serene", "dramatic", "vibrant", "cozy", "mystical", "stark"
-- "ai_description": 2-3 sentences describing what you see. Be specific: name \
+- "ai_description": 4-5 sentences describing what you see. Be specific: name \
 species, landmarks, geological formations, architectural styles, weather \
 phenomena. Mention spatial layout (foreground, background), distinctive \
-textures or patterns, and any text or signs visible. Maximize distinctive, \
-searchable detail.
+textures or patterns, and any text or signs visible.
+- "keywords": array of 10-20 specific, searchable terms. Include:
+  * Specific species and common names (both scientific-sounding and colloquial)
+  * Landmark and place names
+  * Quantities and groupings ("two", "pair", "flock", "solo")
+  * Materials and textures ("cobblestone", "stained glass", "terraced")
+  * Activities and states ("flying", "hunting", "blooming", "frozen")
+  * Broader category synonyms a user might search for
+  * If the image shows an animal, always include the word "animal"
+  * If it shows a building, always include "architecture" or "building"
+- "search_text": 50-100 words optimized for keyword search. Include synonyms, \
+alternate names, related concepts, and terms a user might type into a search box. \
+Prioritize breadth of vocabulary over prose quality.
 
 Return ONLY valid JSON, no markdown fences."""
 
@@ -123,10 +135,29 @@ def thumb_url(bing_url):
     return THUMB_RE.sub("_400x240.jpg", bing_url)
 
 
+def download_thumbnail(bing_url, slug):
+    os.makedirs(THUMB_CACHE, exist_ok=True)
+    path = os.path.join(THUMB_CACHE, f"{slug}.jpg")
+    if os.path.isfile(path) and os.path.getsize(path) > 1024:
+        with open(path, "rb") as f:
+            return f.read()
+    url = thumb_url(bing_url)
+    req = urllib.request.Request(url, headers={"User-Agent": "wallbing-tag/1.0"})
+    try:
+        data = urllib.request.urlopen(req, timeout=15, context=SSL_CTX).read()
+        if len(data) > 1024:
+            with open(path, "wb") as f:
+                f.write(data)
+            return data
+    except Exception:
+        pass
+    return None
+
+
 # ── OpenAI API ────────────────────────────────────────────────────────────
 
 
-def call_openai(api_key, image_url, title):
+def call_openai(api_key, image_url, title, api_description=None):
     user_content = [
         {
             "type": "image_url",
@@ -137,6 +168,11 @@ def call_openai(api_key, image_url, title):
             "text": f"Title: {title}",
         },
     ]
+    if api_description:
+        user_content.append({
+            "type": "text",
+            "text": f"Background description: {api_description}",
+        })
 
     body = json.dumps({
         "model": MODEL,
@@ -145,7 +181,7 @@ def call_openai(api_key, image_url, title):
             {"role": "user", "content": user_content},
         ],
         "response_format": {"type": "json_object"},
-        "max_tokens": 400,
+        "max_tokens": 800,
         "temperature": 0.3,
     }).encode()
 
@@ -160,7 +196,7 @@ def call_openai(api_key, image_url, title):
 
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as r:
+            with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
                 resp = json.loads(r.read())
             content = resp["choices"][0]["message"]["content"]
             return json.loads(content)
@@ -171,15 +207,12 @@ def call_openai(api_key, image_url, title):
                 time.sleep(wait)
                 continue
             raise
-        except (json.JSONDecodeError, KeyError, IndexError) as e:
+        except (json.JSONDecodeError, KeyError, IndexError):
             if attempt < 2:
                 time.sleep(1)
                 continue
             raise
     return None
-
-
-VALID_FIELDS = {"subject", "colors", "season", "country", "time_of_day", "mood", "ai_description"}
 
 
 def validate_tags(raw):
@@ -188,15 +221,15 @@ def validate_tags(raw):
         return None
     tags = {}
     subj = raw.get("subject", [])
-    if isinstance(subj, list):
-        tags["subject"] = [s for s in subj if s in SUBJECT_VOCAB][:3]
-    else:
-        tags["subject"] = []
-    colors = raw.get("colors", [])
-    tags["colors"] = colors[:3] if isinstance(colors, list) else []
-    for field in ("season", "country", "time_of_day", "mood", "ai_description"):
+    tags["subject"] = [s for s in subj if s in SUBJECT_VOCAB][:3] if isinstance(subj, list) else []
+
+    for field in ("season", "country", "region", "time_of_day", "mood", "ai_description", "search_text"):
         val = raw.get(field)
         tags[field] = val if isinstance(val, str) else None
+
+    kw = raw.get("keywords", [])
+    tags["keywords"] = [str(k) for k in kw][:20] if isinstance(kw, list) else []
+
     return tags
 
 
@@ -228,6 +261,7 @@ def push_to_ghpages(metadata):
     old_deploy = build_gallery.DEPLOY_DIR
     build_gallery.DEPLOY_DIR = deploy
     build_gallery.build_index(metadata)
+    build_gallery.build_search_index(metadata)
     build_gallery.DEPLOY_DIR = old_deploy
 
     git = lambda *a: subprocess.run(
@@ -267,12 +301,10 @@ def main():
     progress = load_progress()
     print(f"  {len(progress)} entries already tagged in progress cache")
 
-    # Apply cached progress into metadata
     for slug, tags in progress.items():
         if slug in metadata:
             metadata[slug]["tags"] = tags
 
-    # Find entries that still need tagging
     to_tag = []
     for slug, entry in metadata.items():
         if "tags" not in entry:
@@ -285,7 +317,18 @@ def main():
             push_to_ghpages(metadata)
         return
 
-    # Tag in parallel
+    from color_extract import extract_palette
+
+    print("Downloading thumbnails and extracting colors...")
+    color_palettes = {}
+    for slug, entry in to_tag:
+        thumb_data = download_thumbnail(entry["bing_url"], slug)
+        if thumb_data:
+            try:
+                color_palettes[slug] = extract_palette(thumb_data)
+            except Exception:
+                pass
+
     completed = 0
     failed = 0
 
@@ -293,7 +336,8 @@ def main():
         slug, entry = slug_entry
         thumb = thumb_url(entry["bing_url"])
         title = entry.get("title") or slug
-        return slug, call_openai(api_key, thumb, title)
+        api_desc = entry.get("description")
+        return slug, call_openai(api_key, thumb, title, api_desc)
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futures = {pool.submit(_tag_one, item): item for item in to_tag}
@@ -303,6 +347,7 @@ def main():
                 s, raw_tags = fut.result()
                 tags = validate_tags(raw_tags)
                 if tags:
+                    tags["color_palette"] = color_palettes.get(slug, [])
                     metadata[slug]["tags"] = tags
                     progress[slug] = tags
                     completed += 1
