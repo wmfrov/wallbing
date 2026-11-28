@@ -140191,6 +140191,69 @@
   "VltavaPrague_EN-US6068116977_UHD": {
     "date": "2026-11-28",
     "title": "Old town and Vltava River, Prague, Czechia",
-    "bing_url": "https://www.bing.com/th?id=OHR.VltavaPrague_EN-US6068116977_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.VltavaPrague_EN-US6068116977_UHD.jpg",
+    "tags": {
+      "subject": [
+        "city",
+        "river",
+        "architecture"
+      ],
+      "season": "autumn",
+      "country": "Czechia",
+      "region": "Central Europe",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases the picturesque Old Town of Prague, with the Vltava River gracefully flowing through the city. Several elegant bridges span the river, connecting both sides of the vibrant urban landscape. The scene is bathed in warm hues of orange and pink, indicative of dusk, creating a tranquil atmosphere. In the background, the rolling hills and historical architecture, including domes and towers, add depth to the skyline.",
+      "search_text": "Explore the beautiful city of Prague, Czechia, known for its stunning Old Town and the Vltava River. This serene dusk scene features elegant bridges and historical architecture, perfect for those interested in cityscapes and autumn landscapes. Ideal for travel enthusiasts and anyone looking to capture the essence of Central Europe, this image showcases the vibrant colors of sunset reflecting on the water, creating a picturesque view.",
+      "keywords": [
+        "Prague",
+        "Vltava River",
+        "Old Town",
+        "bridges",
+        "autumn",
+        "architecture",
+        "cityscape",
+        "dusk",
+        "historic buildings",
+        "Central Europe",
+        "landscape",
+        "water",
+        "reflection",
+        "urban",
+        "scenic",
+        "serene",
+        "travel",
+        "tourism",
+        "sunset",
+        "viewpoint"
+      ],
+      "color_palette": [
+        {
+          "hex": "#925F4B",
+          "name": "sienna",
+          "w": 0.27
+        },
+        {
+          "hex": "#65382A",
+          "name": "saddle brown",
+          "w": 0.25
+        },
+        {
+          "hex": "#BC9C95",
+          "name": "rosy brown",
+          "w": 0.21
+        },
+        {
+          "hex": "#F7CC9B",
+          "name": "navajo white",
+          "w": 0.14
+        },
+        {
+          "hex": "#EBBD95",
+          "name": "burly wood",
+          "w": 0.14
+        }
+      ]
+    }
   }
 }
