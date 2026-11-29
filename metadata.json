@@ -140259,6 +140259,67 @@
   "SommaroyBridge_EN-US6643887924_UHD": {
     "date": "2026-11-29",
     "title": "Sommar\u00f8y Bridge from above, Tromso, Norway",
-    "bing_url": "https://www.bing.com/th?id=OHR.SommaroyBridge_EN-US6643887924_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.SommaroyBridge_EN-US6643887924_UHD.jpg",
+    "tags": {
+      "subject": [
+        "bridge",
+        "ocean"
+      ],
+      "season": null,
+      "country": "Norway",
+      "region": "Scandinavia",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image captures an aerial view of the Sommar\u00f8y Bridge in Troms\u00f8, Norway, gracefully arching over the ocean. The bridge is illuminated, casting a warm glow against the cool tones of the water below. The surrounding landscape features rocky shores and gentle waves, creating a tranquil atmosphere. The water exhibits a gradient of colors, from deep blue to turquoise, enhancing the serene mood of the scene.",
+      "search_text": "Explore the stunning aerial view of Sommar\u00f8y Bridge in Troms\u00f8, Norway. This beautiful bridge spans over the ocean, illuminated at dusk, creating a serene atmosphere. The surrounding landscape features rocky shores and a gradient of water colors, from deep blue to turquoise. Perfect for those interested in scenic views, architecture, and tranquil landscapes in Scandinavia.",
+      "keywords": [
+        "Sommar\u00f8y Bridge",
+        "Troms\u00f8",
+        "Norway",
+        "ocean",
+        "aerial view",
+        "bridge",
+        "illuminated",
+        "serene",
+        "landscape",
+        "water",
+        "rocky shores",
+        "dusk",
+        "tranquil",
+        "gradient",
+        "cool tones",
+        "warm glow",
+        "scenic",
+        "architecture",
+        "transportation"
+      ],
+      "color_palette": [
+        {
+          "hex": "#032642",
+          "name": "midnight blue",
+          "w": 0.26
+        },
+        {
+          "hex": "#011028",
+          "name": "black",
+          "w": 0.25
+        },
+        {
+          "hex": "#084F69",
+          "name": "dark slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#063D58",
+          "name": "dark slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#236A81",
+          "name": "teal",
+          "w": 0.07
+        }
+      ]
+    }
   }
 }
