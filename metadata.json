@@ -140325,6 +140325,69 @@
   "QuiraingSkye_EN-US6751305839_UHD": {
     "date": "2026-11-30",
     "title": "The Quiraing, Trotternish, Isle of Skye, Scotland",
-    "bing_url": "https://www.bing.com/th?id=OHR.QuiraingSkye_EN-US6751305839_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.QuiraingSkye_EN-US6751305839_UHD.jpg",
+    "tags": {
+      "subject": [
+        "landscape",
+        "mountain",
+        "lake"
+      ],
+      "season": null,
+      "country": "Scotland",
+      "region": "Northern Europe",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image captures the stunning landscape of The Quiraing on the Isle of Skye, Scotland. In the foreground, rugged rocks and lush green grass create a textured ground, while the rolling mountains rise in the background. A tranquil lake is visible in the mid-ground, reflecting the soft light of dawn. The sky is filled with dramatic clouds, illuminated by the warm hues of the rising sun, creating a serene and mystical atmosphere.",
+      "search_text": "Explore the breathtaking landscape of The Quiraing on the Isle of Skye in Scotland. This stunning location features dramatic mountains, serene lakes, and lush green grass. Perfect for nature lovers and photographers, the area offers scenic views and opportunities for hiking. Capture the beauty of dawn as the sun rises over the rugged terrain, illuminating the clouds and creating a mystical atmosphere. Discover the unique geological formations and rich natural beauty of this iconic Scottish destination.",
+      "keywords": [
+        "Quiraing",
+        "Isle of Skye",
+        "Scotland",
+        "landscape",
+        "mountain",
+        "lake",
+        "rugged",
+        "green grass",
+        "dawn",
+        "clouds",
+        "serene",
+        "nature",
+        "scenic",
+        "hiking",
+        "outdoors",
+        "travel",
+        "photography",
+        "landform",
+        "geology",
+        "wildlife"
+      ],
+      "color_palette": [
+        {
+          "hex": "#70605A",
+          "name": "dim gray",
+          "w": 0.25
+        },
+        {
+          "hex": "#AE958F",
+          "name": "rosy brown",
+          "w": 0.22
+        },
+        {
+          "hex": "#1C1B0F",
+          "name": "black",
+          "w": 0.21
+        },
+        {
+          "hex": "#36341B",
+          "name": "dark slate gray",
+          "w": 0.16
+        },
+        {
+          "hex": "#4E4525",
+          "name": "dark olive green",
+          "w": 0.15
+        }
+      ]
+    }
   }
 }
