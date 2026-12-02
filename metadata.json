@@ -140393,11 +140393,134 @@
   "ValettaSunrise_EN-US6993641480_UHD": {
     "date": "2026-12-02",
     "title": "The historic city of Valletta, Malta",
-    "bing_url": "https://www.bing.com/th?id=OHR.ValettaSunrise_EN-US6993641480_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.ValettaSunrise_EN-US6993641480_UHD.jpg",
+    "tags": {
+      "subject": [
+        "city",
+        "architecture"
+      ],
+      "season": null,
+      "country": "Malta",
+      "region": "Southern Europe",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases the historic city of Valletta, Malta, bathed in the warm glow of dusk. In the foreground, ancient stone walls and buildings create a textured backdrop, while the skyline features notable architecture, including a prominent dome and a spire. The Mediterranean Sea glimmers in the background, reflecting the soft colors of the sunset. The scene conveys a sense of tranquility and historical richness, with the city's intricate structures standing out against the evening sky.",
+      "search_text": "Explore the historic city of Valletta in Malta, known for its stunning architecture and rich history. This cityscape features iconic landmarks such as domes and spires, set against the backdrop of the Mediterranean Sea. Perfect for those interested in urban photography, architecture, and serene dusk scenes. Discover the cobblestone streets and ancient stone walls that define Valletta's unique charm, making it a must-visit destination in southern Europe.",
+      "keywords": [
+        "Valletta",
+        "Malta",
+        "architecture",
+        "dusk",
+        "Mediterranean",
+        "historic",
+        "cityscape",
+        "dome",
+        "spire",
+        "stone walls",
+        "evening",
+        "warm glow",
+        "sea",
+        "southern Europe",
+        "landmark",
+        "urban",
+        "skyline",
+        "cobblestone",
+        "serene"
+      ],
+      "color_palette": [
+        {
+          "hex": "#8E6E79",
+          "name": "gray",
+          "w": 0.26
+        },
+        {
+          "hex": "#804F48",
+          "name": "sienna",
+          "w": 0.25
+        },
+        {
+          "hex": "#533538",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#DFC3C2",
+          "name": "thistle",
+          "w": 0.13
+        },
+        {
+          "hex": "#BC9081",
+          "name": "rosy brown",
+          "w": 0.12
+        }
+      ]
+    }
   },
   "EmperorAntarctica_EN-US6872270978_UHD": {
     "date": "2026-12-01",
     "title": "Emperor penguins, Queen Maud Land, Antarctica",
-    "bing_url": "https://www.bing.com/th?id=OHR.EmperorAntarctica_EN-US6872270978_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.EmperorAntarctica_EN-US6872270978_UHD.jpg",
+    "tags": {
+      "subject": [
+        "animal",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "Antarctica",
+      "region": null,
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "A group of Emperor penguins stands on a vast expanse of snow in Queen Maud Land, Antarctica. The foreground features a cluster of these iconic black and white birds, their distinctive yellow markings visible against the white landscape. In the background, large ice formations rise against a pastel sky, suggesting the early light of dawn. The scene conveys a sense of tranquility and the harsh beauty of the Antarctic environment.",
+      "search_text": "Explore the serene beauty of Emperor penguins in Antarctica, specifically in Queen Maud Land. This image captures a group of these iconic animals standing on the snow, showcasing their distinctive black and white plumage with yellow accents. The icy landscape and dawn light create a tranquil atmosphere, perfect for wildlife enthusiasts and nature lovers. Search for penguin colonies, Antarctic wildlife, and frozen landscapes to find similar stunning imagery.",
+      "keywords": [
+        "Emperor penguins",
+        "Antarctica",
+        "animal",
+        "snow",
+        "ice",
+        "frozen",
+        "group",
+        "wildlife",
+        "cold",
+        "landscape",
+        "dawn",
+        "arctic",
+        "habitat",
+        "penguin colony",
+        "white",
+        "black",
+        "yellow",
+        "serene",
+        "nature",
+        "polar"
+      ],
+      "color_palette": [
+        {
+          "hex": "#C0CEDD",
+          "name": "light steel blue",
+          "w": 0.26
+        },
+        {
+          "hex": "#B8C8DC",
+          "name": "light steel blue",
+          "w": 0.24
+        },
+        {
+          "hex": "#E0D2D0",
+          "name": "light gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#D9C7D9",
+          "name": "thistle",
+          "w": 0.19
+        },
+        {
+          "hex": "#9EA0A7",
+          "name": "dark gray",
+          "w": 0.09
+        }
+      ]
+    }
   }
 }
