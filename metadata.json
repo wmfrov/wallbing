@@ -140526,6 +140526,68 @@
   "FicasBenghalensis_EN-US7128870149_UHD": {
     "date": "2026-12-03",
     "title": "Indian banyan tree on arch ruin, Ranthambore National Park, India",
-    "bing_url": "https://www.bing.com/th?id=OHR.FicasBenghalensis_EN-US7128870149_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.FicasBenghalensis_EN-US7128870149_UHD.jpg",
+    "tags": {
+      "subject": [
+        "ruins",
+        "forest"
+      ],
+      "season": null,
+      "country": "India",
+      "region": "South Asia",
+      "time_of_day": "day",
+      "mood": "mystical",
+      "ai_description": "The image features a grand Indian banyan tree enveloping an ancient archway, creating a mystical entrance to a forgotten ruin. The thick, twisting roots and branches of the banyan tree dominate the scene, showcasing intricate textures and patterns. Surrounding the arch are dense green foliage and trees, indicating a lush forest environment. The pathway leading through the arch suggests a journey into the heart of nature, with soft light filtering through the leaves, enhancing the enchanting atmosphere.",
+      "search_text": "Explore the enchanting Indian banyan tree, a majestic Ficus benghalensis, enveloping an ancient archway in Ranthambore National Park, India. This mystical ruin is surrounded by lush forest foliage, creating an inviting pathway into nature. Perfect for those interested in wildlife, ancient architecture, and scenic outdoor environments, this image captures the beauty of the Indian landscape and its rich biodiversity. Discover the intricate textures of the banyan tree and the serene atmosphere of this remarkable landmark.",
+      "keywords": [
+        "Indian banyan",
+        "Ficus benghalensis",
+        "archway",
+        "ruins",
+        "Ranthambore National Park",
+        "forest",
+        "nature",
+        "pathway",
+        "ancient",
+        "mystical",
+        "entrance",
+        "foliage",
+        "trees",
+        "wildlife",
+        "landmark",
+        "outdoor",
+        "exploration",
+        "scenic",
+        "vegetation",
+        "animal"
+      ],
+      "color_palette": [
+        {
+          "hex": "#393022",
+          "name": "dark slate gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#21180D",
+          "name": "black",
+          "w": 0.24
+        },
+        {
+          "hex": "#4E4637",
+          "name": "dark olive green",
+          "w": 0.22
+        },
+        {
+          "hex": "#645B4B",
+          "name": "dim gray",
+          "w": 0.18
+        },
+        {
+          "hex": "#868172",
+          "name": "gray",
+          "w": 0.1
+        }
+      ]
+    }
   }
 }
