@@ -140593,6 +140593,67 @@
   "CheetahLove_EN-US7276134357_UHD": {
     "date": "2026-12-04",
     "title": "Cheetah female and cub, Samburu, Kenya",
-    "bing_url": "https://www.bing.com/th?id=OHR.CheetahLove_EN-US7276134357_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.CheetahLove_EN-US7276134357_UHD.jpg",
+    "tags": {
+      "subject": [
+        "animal"
+      ],
+      "season": null,
+      "country": "Kenya",
+      "region": "East Africa",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image features a female cheetah and her cub in a golden, grassy landscape typical of the Samburu region in Kenya. The adult cheetah is in a dynamic pose, seemingly interacting with her cub, which stands on its hind legs. The background is filled with tall, dry grass, creating a warm, sunlit atmosphere. The cheetahs' distinctive spotted coats are prominently displayed, showcasing their unique patterns against the earthy tones of the environment.",
+      "search_text": "Explore the beauty of wildlife in Kenya with this stunning image of a female cheetah and her cub in Samburu. Witness the interaction between these majestic animals in their natural habitat. Cheetahs are known for their speed and grace, making them fascinating subjects for wildlife photography. This scene captures the essence of the African savanna, showcasing the golden grasses and the unique patterns of the cheetah's coat. Perfect for animal lovers and nature enthusiasts.",
+      "keywords": [
+        "cheetah",
+        "Acinonyx jubatus",
+        "cub",
+        "wildlife",
+        "animal",
+        "Kenya",
+        "Samburu",
+        "East Africa",
+        "mother and cub",
+        "savanna",
+        "golden grass",
+        "predator",
+        "feline",
+        "nature",
+        "interaction",
+        "wild",
+        "serene",
+        "African wildlife",
+        "spotted",
+        "endangered"
+      ],
+      "color_palette": [
+        {
+          "hex": "#8C521D",
+          "name": "saddle brown",
+          "w": 0.27
+        },
+        {
+          "hex": "#B16C22",
+          "name": "sienna",
+          "w": 0.22
+        },
+        {
+          "hex": "#60310E",
+          "name": "saddle brown",
+          "w": 0.22
+        },
+        {
+          "hex": "#C77E28",
+          "name": "peru",
+          "w": 0.18
+        },
+        {
+          "hex": "#DC9436",
+          "name": "peru",
+          "w": 0.11
+        }
+      ]
+    }
   }
 }
