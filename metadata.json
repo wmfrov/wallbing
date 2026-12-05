@@ -140659,6 +140659,68 @@
   "SanibelMangroves_EN-US7417090778_UHD": {
     "date": "2026-12-05",
     "title": "Bowman's Beach Mangrove Canal, Sanibel Island, Florida",
-    "bing_url": "https://www.bing.com/th?id=OHR.SanibelMangroves_EN-US7417090778_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.SanibelMangroves_EN-US7417090778_UHD.jpg",
+    "tags": {
+      "subject": [
+        "river",
+        "forest"
+      ],
+      "season": "autumn",
+      "country": "United States",
+      "region": "Southeast United States",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image captures a tranquil river scene at Bowman's Beach Mangrove Canal in Sanibel Island, Florida. The calm water reflects the vibrant colors of the sky, which is adorned with soft pink and purple hues as the sun sets. Lush mangrove trees line both sides of the river, creating a dense green border. The overall atmosphere is peaceful, with the stillness of the water enhancing the serene mood of the landscape.",
+      "search_text": "Explore the serene beauty of Bowman's Beach Mangrove Canal in Sanibel Island, Florida. This picturesque river scene showcases lush mangrove forests and stunning sunset reflections on the water. Ideal for nature lovers and photographers, this tranquil landscape captures the essence of the Southeast United States. Discover the vibrant colors of autumn and the peaceful atmosphere of this unique ecosystem, perfect for relaxation and wildlife observation.",
+      "keywords": [
+        "mangrove",
+        "river",
+        "Sanibel Island",
+        "Florida",
+        "sunset",
+        "reflection",
+        "serene",
+        "autumn",
+        "canal",
+        "nature",
+        "landscape",
+        "water",
+        "forest",
+        "tranquil",
+        "scenic",
+        "wildlife",
+        "ecosystem",
+        "lush",
+        "calm",
+        "evening"
+      ],
+      "color_palette": [
+        {
+          "hex": "#6C6894",
+          "name": "slate gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#594F62",
+          "name": "dim gray",
+          "w": 0.24
+        },
+        {
+          "hex": "#313134",
+          "name": "dark slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#897EAB",
+          "name": "light slate gray",
+          "w": 0.16
+        },
+        {
+          "hex": "#B7A3C9",
+          "name": "silver",
+          "w": 0.11
+        }
+      ]
+    }
   }
 }
