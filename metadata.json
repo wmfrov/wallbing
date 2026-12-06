@@ -140726,6 +140726,69 @@
   "BlueDanube_EN-US7561156212_UHD": {
     "date": "2026-12-06",
     "title": "Fisherman's Bastion overlooking the Danube, Budapest, Hungary",
-    "bing_url": "https://www.bing.com/th?id=OHR.BlueDanube_EN-US7561156212_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.BlueDanube_EN-US7561156212_UHD.jpg",
+    "tags": {
+      "subject": [
+        "architecture",
+        "city",
+        "river"
+      ],
+      "season": null,
+      "country": "Hungary",
+      "region": "Central Europe",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases the Fisherman's Bastion, a stunning architectural structure with a fairytale-like design, prominently situated in the foreground. In the background, the Danube River flows gracefully, reflecting the soft hues of dusk. The skyline of Budapest is visible, featuring notable buildings like the Hungarian Parliament. The scene is framed by trees, adding a natural element to the urban landscape, while the sky transitions from blue to warm tones, enhancing the serene atmosphere.",
+      "search_text": "Explore the stunning Fisherman's Bastion in Budapest, Hungary, overlooking the beautiful Danube River. This architectural marvel offers breathtaking views of the cityscape, including the iconic Hungarian Parliament. Perfect for travelers and photography enthusiasts, this landmark is a must-see in Central Europe. Experience the serene atmosphere during dusk when the sky is painted with warm colors, making it an ideal spot for capturing memorable moments in an urban setting.",
+      "keywords": [
+        "Fisherman's Bastion",
+        "Budapest",
+        "Danube River",
+        "Hungarian Parliament",
+        "architecture",
+        "cityscape",
+        "Central Europe",
+        "dusk",
+        "landmark",
+        "urban",
+        "historical",
+        "viewpoint",
+        "scenic",
+        "travel",
+        "tourism",
+        "elegant",
+        "skyline",
+        "riverbank",
+        "landscape",
+        "building"
+      ],
+      "color_palette": [
+        {
+          "hex": "#5C5455",
+          "name": "dim gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#42322E",
+          "name": "dark slate gray",
+          "w": 0.24
+        },
+        {
+          "hex": "#79777D",
+          "name": "gray",
+          "w": 0.22
+        },
+        {
+          "hex": "#87A2B0",
+          "name": "dark gray",
+          "w": 0.15
+        },
+        {
+          "hex": "#CCB192",
+          "name": "tan",
+          "w": 0.13
+        }
+      ]
+    }
   }
 }
