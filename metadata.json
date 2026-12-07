@@ -140794,6 +140794,67 @@
   "PearlHarborFlag_EN-US7679981157_UHD": {
     "date": "2026-12-07",
     "title": "American flag flying over the USS Arizona memorial, Pearl Harbor, Hawaii",
-    "bing_url": "https://www.bing.com/th?id=OHR.PearlHarborFlag_EN-US7679981157_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.PearlHarborFlag_EN-US7679981157_UHD.jpg",
+    "tags": {
+      "subject": [
+        "architecture",
+        "city"
+      ],
+      "season": null,
+      "country": "United States",
+      "region": "Hawaii",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image captures an American flag flying proudly against a bright blue sky, framed by a modern architectural structure. The flag is prominently displayed, symbolizing patriotism and remembrance. The background features a clear sky with a few clouds, enhancing the serene atmosphere. The architectural elements are smooth and white, creating a stark contrast with the vibrant colors of the flag and sky.",
+      "search_text": "Explore the American flag flying over the USS Arizona Memorial in Hawaii. This iconic landmark represents a significant historical site, showcasing modern architecture against a clear blue sky. The serene atmosphere and patriotic symbolism make it a must-visit location for those interested in history and architecture. Discover the beauty of this memorial and its significance in American history.",
+      "keywords": [
+        "American flag",
+        "USS Arizona Memorial",
+        "Hawaii",
+        "architecture",
+        "patriotism",
+        "memorial",
+        "blue sky",
+        "modern design",
+        "flagpole",
+        "serene",
+        "national symbol",
+        "outdoor",
+        "daytime",
+        "clouds",
+        "white structure",
+        "landmark",
+        "historical site",
+        "peaceful",
+        "viewpoint"
+      ],
+      "color_palette": [
+        {
+          "hex": "#8F8D89",
+          "name": "gray",
+          "w": 0.32
+        },
+        {
+          "hex": "#417EA8",
+          "name": "steel blue",
+          "w": 0.24
+        },
+        {
+          "hex": "#5F99CF",
+          "name": "corn flower blue",
+          "w": 0.2
+        },
+        {
+          "hex": "#435E72",
+          "name": "dim gray",
+          "w": 0.14
+        },
+        {
+          "hex": "#A8AFB4",
+          "name": "dark gray",
+          "w": 0.1
+        }
+      ]
+    }
   }
 }
