@@ -140860,6 +140860,69 @@
   "LaplandTree_EN-US7910101091_UHD": {
     "date": "2026-12-08",
     "title": "Snow-covered forest under the Northern Lights, Levi, Lapland, Finland",
-    "bing_url": "https://www.bing.com/th?id=OHR.LaplandTree_EN-US7910101091_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.LaplandTree_EN-US7910101091_UHD.jpg",
+    "tags": {
+      "subject": [
+        "forest",
+        "snow",
+        "aurora"
+      ],
+      "season": "winter",
+      "country": "Finland",
+      "region": "Lapland",
+      "time_of_day": "night",
+      "mood": "mystical",
+      "ai_description": "The image captures a snow-covered forest illuminated by the ethereal glow of the Northern Lights. In the foreground, snow-laden trees stand tall, their branches heavy with frost. The vibrant green and blue hues of the aurora dance across the night sky, creating a stunning contrast against the white landscape. In the background, gentle hills rise, partially obscured by the shimmering light. The scene evokes a sense of tranquility and wonder, typical of a winter night in Lapland.",
+      "search_text": "Explore the enchanting beauty of the Northern Lights in Lapland, Finland. This winter scene features a snow-covered forest with frosty trees illuminated by the vibrant aurora borealis. Ideal for nature lovers and photographers, this mystical landscape showcases the serene charm of the arctic wilderness. Keywords include snow, forest, Finland, winter, and aurora. Perfect for those seeking breathtaking winter landscapes and the magic of the northern sky.",
+      "keywords": [
+        "Northern Lights",
+        "aurora borealis",
+        "snow",
+        "forest",
+        "Finland",
+        "Lapland",
+        "winter",
+        "mystical",
+        "trees",
+        "frost",
+        "night sky",
+        "landscape",
+        "nature",
+        "cold",
+        "scenic",
+        "outdoors",
+        "tranquil",
+        "serene",
+        "arctic",
+        "wildlife"
+      ],
+      "color_palette": [
+        {
+          "hex": "#3F8E9C",
+          "name": "steel blue",
+          "w": 0.26
+        },
+        {
+          "hex": "#15586F",
+          "name": "dark slate gray",
+          "w": 0.25
+        },
+        {
+          "hex": "#59B2B4",
+          "name": "cadet blue",
+          "w": 0.19
+        },
+        {
+          "hex": "#ACC8CE",
+          "name": "light steel blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#BED8DB",
+          "name": "powder blue",
+          "w": 0.13
+        }
+      ]
+    }
   }
 }
