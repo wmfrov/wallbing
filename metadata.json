@@ -140928,6 +140928,68 @@
   "TempleApollo_EN-US8056177686_UHD": {
     "date": "2026-12-09",
     "title": "Temple of Apollo in Side, Antalya, T\u00fcrkiye",
-    "bing_url": "https://www.bing.com/th?id=OHR.TempleApollo_EN-US8056177686_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.TempleApollo_EN-US8056177686_UHD.jpg",
+    "tags": {
+      "subject": [
+        "ruins",
+        "architecture"
+      ],
+      "season": null,
+      "country": "T\u00fcrkiye",
+      "region": "Mediterranean",
+      "time_of_day": "dusk",
+      "mood": "dramatic",
+      "ai_description": "The image features the ruins of the Temple of Apollo, illuminated by warm lights against a twilight sky. The foreground showcases several tall, ancient columns, partially intact, standing majestically. In the background, remnants of stone walls and arches hint at the temple's former grandeur. The overall atmosphere is enhanced by the soft glow of the lights, creating a dramatic contrast with the deepening blue of the evening sky.",
+      "search_text": "Explore the stunning ruins of the Temple of Apollo in Antalya, T\u00fcrkiye, a remarkable example of ancient architecture. This historical site features majestic columns and stone walls, beautifully illuminated at dusk. Perfect for those interested in cultural heritage, archaeological sites, and classical architecture, the Temple of Apollo is a must-visit landmark in the Mediterranean region. Discover the rich history and dramatic beauty of this ancient temple, ideal for photography and exploration.",
+      "keywords": [
+        "Temple of Apollo",
+        "ruins",
+        "architecture",
+        "Antalya",
+        "T\u00fcrkiye",
+        "ancient columns",
+        "twilight",
+        "historical site",
+        "Mediterranean",
+        "illuminated",
+        "stone walls",
+        "arch",
+        "landmark",
+        "cultural heritage",
+        "tourist attraction",
+        "ancient history",
+        "evening",
+        "dramatic lighting",
+        "archaeological site",
+        "classical architecture"
+      ],
+      "color_palette": [
+        {
+          "hex": "#6B6E7D",
+          "name": "dim gray",
+          "w": 0.29
+        },
+        {
+          "hex": "#664630",
+          "name": "dark olive green",
+          "w": 0.27
+        },
+        {
+          "hex": "#30313F",
+          "name": "dark slate gray",
+          "w": 0.22
+        },
+        {
+          "hex": "#8F8885",
+          "name": "gray",
+          "w": 0.12
+        },
+        {
+          "hex": "#BCB3A8",
+          "name": "dark gray",
+          "w": 0.11
+        }
+      ]
+    }
   }
 }
