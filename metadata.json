@@ -140995,6 +140995,68 @@
   "CheshireDeer_EN-US3821670690_UHD": {
     "date": "2026-12-10",
     "title": "Fallow deer at dawn, Cheshire, England",
-    "bing_url": "https://www.bing.com/th?id=OHR.CheshireDeer_EN-US3821670690_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.CheshireDeer_EN-US3821670690_UHD.jpg",
+    "tags": {
+      "subject": [
+        "animal",
+        "forest"
+      ],
+      "season": "autumn",
+      "country": "England",
+      "region": "United Kingdom",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image captures a fallow deer standing amidst a misty forest at dawn. The warm golden light filters through the trees, creating a soft, ethereal atmosphere. The deer, with its antlers, is partially obscured by the dense underbrush, which is covered in dew. In the background, the silhouettes of trees add depth to the scene, while the mist rising from the deer's breath adds a sense of tranquility and stillness.",
+      "search_text": "Explore the serene beauty of a fallow deer in a misty forest at dawn in Cheshire, England. This captivating wildlife scene showcases the golden light of autumn filtering through the trees, creating an ethereal atmosphere. Perfect for nature lovers and wildlife enthusiasts, this image highlights the tranquility of early morning moments in the forest, featuring the deer amidst the dewy underbrush.",
+      "keywords": [
+        "fallow deer",
+        "animal",
+        "forest",
+        "dawn",
+        "mist",
+        "autumn",
+        "golden light",
+        "wildlife",
+        "nature",
+        "Cheshire",
+        "England",
+        "serene",
+        "dewy",
+        "silhouette",
+        "trees",
+        "underbrush",
+        "ethereal",
+        "tranquility",
+        "wild",
+        "breath"
+      ],
+      "color_palette": [
+        {
+          "hex": "#533A13",
+          "name": "dark olive green",
+          "w": 0.26
+        },
+        {
+          "hex": "#795315",
+          "name": "saddle brown",
+          "w": 0.23
+        },
+        {
+          "hex": "#A36F15",
+          "name": "dark golden rod",
+          "w": 0.21
+        },
+        {
+          "hex": "#B77F19",
+          "name": "dark golden rod",
+          "w": 0.2
+        },
+        {
+          "hex": "#D0901E",
+          "name": "golden rod",
+          "w": 0.1
+        }
+      ]
+    }
   }
 }
