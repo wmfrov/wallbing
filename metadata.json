@@ -141062,6 +141062,67 @@
   "ChoptaTrek_EN-US2628208207_UHD": {
     "date": "2026-12-11",
     "title": "Panoramic view of Himalayan peaks from Chopta, Uttarakhand, India",
-    "bing_url": "https://www.bing.com/th?id=OHR.ChoptaTrek_EN-US2628208207_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.ChoptaTrek_EN-US2628208207_UHD.jpg",
+    "tags": {
+      "subject": [
+        "mountain"
+      ],
+      "season": null,
+      "country": "India",
+      "region": "Himalayas",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image captures a panoramic view of the majestic Himalayan peaks, bathed in the warm glow of dusk. The foreground features dark silhouettes of lower mountains, while the higher peaks are illuminated with a golden hue. Snow-capped summits contrast against the soft, colorful sky, which displays a gradient of warm tones. The clouds are wispy and stretch across the horizon, adding depth to the scene. This tranquil landscape evokes a sense of peace and awe at nature's grandeur.",
+      "search_text": "Explore the breathtaking Himalayan peaks in Uttarakhand, India, during dusk. This serene landscape features snow-capped mountains illuminated by the golden hour, creating a stunning contrast against a colorful sky. Perfect for nature lovers and adventure seekers, this panoramic view captures the essence of the Himalayas. Discover the beauty of outdoor landscapes, majestic peaks, and tranquil settings that evoke peace and awe.",
+      "keywords": [
+        "Himalayas",
+        "mountain",
+        "snow-capped",
+        "dusk",
+        "landscape",
+        "panoramic",
+        "India",
+        "Uttarakhand",
+        "golden hour",
+        "serene",
+        "peaks",
+        "sky",
+        "clouds",
+        "nature",
+        "scenic",
+        "outdoor",
+        "travel",
+        "adventure",
+        "view",
+        "landform"
+      ],
+      "color_palette": [
+        {
+          "hex": "#696872",
+          "name": "dim gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#948B82",
+          "name": "gray",
+          "w": 0.24
+        },
+        {
+          "hex": "#050F2A",
+          "name": "black",
+          "w": 0.19
+        },
+        {
+          "hex": "#121B37",
+          "name": "midnight blue",
+          "w": 0.18
+        },
+        {
+          "hex": "#423F4E",
+          "name": "dark slate gray",
+          "w": 0.12
+        }
+      ]
+    }
   }
 }
