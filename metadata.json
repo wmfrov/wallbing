@@ -141128,6 +141128,67 @@
   "PoinsettiaSparkle_EN-US2807284454_UHD": {
     "date": "2026-12-12",
     "title": "Poinsettia plant",
-    "bing_url": "https://www.bing.com/th?id=OHR.PoinsettiaSparkle_EN-US2807284454_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.PoinsettiaSparkle_EN-US2807284454_UHD.jpg",
+    "tags": {
+      "subject": [
+        "flower"
+      ],
+      "season": "winter",
+      "country": null,
+      "region": null,
+      "time_of_day": null,
+      "mood": "serene",
+      "ai_description": "The image features a close-up of a vibrant red poinsettia flower, known for its festive appearance during the winter season. The petals are richly colored and adorned with a light dusting of frost, adding a sparkling effect. In the center, small green buds are visible, contrasting beautifully with the deep red petals. The background is softly blurred, emphasizing the intricate details and textures of the flower's surface.",
+      "search_text": "Explore the beauty of poinsettia flowers, known for their striking red petals and festive appearance during the winter season. This close-up image highlights the intricate details and textures of the flower, including its green buds and frosted petals. Perfect for holiday decorations, poinsettias are a popular choice for winter gardens and indoor arrangements. Discover more about this vibrant plant and its significance in seasonal decor.",
+      "keywords": [
+        "poinsettia",
+        "flower",
+        "red",
+        "winter",
+        "frost",
+        "petals",
+        "green",
+        "blooming",
+        "close-up",
+        "botanical",
+        "plant",
+        "decorative",
+        "holiday",
+        "vibrant",
+        "nature",
+        "serene",
+        "texture",
+        "garden",
+        "seasonal",
+        "animal"
+      ],
+      "color_palette": [
+        {
+          "hex": "#900531",
+          "name": "brown",
+          "w": 0.29
+        },
+        {
+          "hex": "#BF0748",
+          "name": "crimson",
+          "w": 0.26
+        },
+        {
+          "hex": "#C63769",
+          "name": "indian red",
+          "w": 0.17
+        },
+        {
+          "hex": "#B61B53",
+          "name": "crimson",
+          "w": 0.17
+        },
+        {
+          "hex": "#DB6D8E",
+          "name": "pale violet red",
+          "w": 0.11
+        }
+      ]
+    }
   }
 }
