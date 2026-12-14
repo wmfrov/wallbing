@@ -141194,6 +141194,68 @@
   "FourGait_EN-US3037551528_UHD": {
     "date": "2026-12-13",
     "title": "Icelandic horses at sunset",
-    "bing_url": "https://www.bing.com/th?id=OHR.FourGait_EN-US3037551528_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.FourGait_EN-US3037551528_UHD.jpg",
+    "tags": {
+      "subject": [
+        "animal",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "Iceland",
+      "region": "Northern Europe",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image features a group of Icelandic horses standing in a snowy landscape during sunset. The horses exhibit various colors, including brown, black, and white, with some having distinctive long manes that flutter in the wind. The background showcases a dramatic sky filled with soft pastel hues of orange and purple, creating a serene atmosphere. The foreground is dominated by the horses, while the expansive snow-covered ground stretches towards the horizon, enhancing the tranquil mood of the scene.",
+      "search_text": "Explore the beauty of Icelandic horses in a snowy landscape at sunset. This serene scene captures a group of horses with flowing manes against a backdrop of a pastel sky. Perfect for animal lovers and those interested in winter landscapes, this image showcases the unique charm of Icelandic wildlife. Ideal for searches related to equine photography, winter scenes, and natural beauty in Northern Europe.",
+      "keywords": [
+        "Icelandic horses",
+        "animal",
+        "snow",
+        "sunset",
+        "winter",
+        "group",
+        "mane",
+        "pastel sky",
+        "serene",
+        "Northern Europe",
+        "landscape",
+        "horses",
+        "brown",
+        "black",
+        "white",
+        "flock",
+        "frozen",
+        "wildlife",
+        "natural beauty",
+        "equine"
+      ],
+      "color_palette": [
+        {
+          "hex": "#99ABBB",
+          "name": "dark gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#838F9F",
+          "name": "light slate gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#413C3B",
+          "name": "dark slate gray",
+          "w": 0.2
+        },
+        {
+          "hex": "#BDC4C7",
+          "name": "silver",
+          "w": 0.13
+        },
+        {
+          "hex": "#BAAEAD",
+          "name": "dark gray",
+          "w": 0.12
+        }
+      ]
+    }
   }
 }
