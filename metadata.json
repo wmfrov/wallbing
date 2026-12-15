@@ -141261,11 +141261,136 @@
   "BlackForest_EN-US3776423690_UHD": {
     "date": "2026-12-15",
     "title": "Christmas market in the Ravenna Gorge, Black Forest, Germany",
-    "bing_url": "https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_UHD.jpg",
+    "tags": {
+      "subject": [
+        "architecture",
+        "snow",
+        "forest"
+      ],
+      "season": "winter",
+      "country": "Germany",
+      "region": "Black Forest",
+      "time_of_day": "dusk",
+      "mood": "vibrant",
+      "ai_description": "The image showcases a bustling Christmas market set in the picturesque Ravenna Gorge of the Black Forest. A grand stone viaduct arches over the scene, illuminated by colorful lights. Below, market stalls are adorned with festive decorations, surrounded by a blanket of fresh snow. The backdrop features dense, snow-covered trees, creating a serene yet vibrant atmosphere as visitors enjoy the holiday festivities.",
+      "search_text": "Explore the enchanting Christmas market in the Ravenna Gorge, located in the Black Forest of Germany. This winter wonderland features a stunning stone viaduct, festive market stalls, and a vibrant atmosphere filled with holiday lights. Ideal for those seeking a cozy winter experience, this market offers a unique blend of architecture and natural beauty, surrounded by snow-covered trees and a lively crowd enjoying seasonal festivities.",
+      "keywords": [
+        "Christmas market",
+        "Ravenna Gorge",
+        "Black Forest",
+        "Germany",
+        "viaduct",
+        "snow",
+        "winter",
+        "festive",
+        "holiday",
+        "architecture",
+        "market stalls",
+        "illuminated",
+        "trees",
+        "crowd",
+        "evening",
+        "celebration",
+        "outdoor",
+        "shopping",
+        "lights",
+        "winter wonderland"
+      ],
+      "color_palette": [
+        {
+          "hex": "#563A46",
+          "name": "dark slate gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#0E2F61",
+          "name": "midnight blue",
+          "w": 0.21
+        },
+        {
+          "hex": "#4079C7",
+          "name": "steel blue",
+          "w": 0.2
+        },
+        {
+          "hex": "#475D8F",
+          "name": "dark slate blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#CF9A89",
+          "name": "rosy brown",
+          "w": 0.16
+        }
+      ]
+    }
   },
   "CarduelisFlammea_EN-US3173535785_UHD": {
     "date": "2026-12-14",
     "title": "Common redpoll perched in alder during a snowstorm in New York",
-    "bing_url": "https://www.bing.com/th?id=OHR.CarduelisFlammea_EN-US3173535785_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.CarduelisFlammea_EN-US3173535785_UHD.jpg",
+    "tags": {
+      "subject": [
+        "bird",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "United States",
+      "region": "Northeast",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image features a Common Redpoll, a small bird with a distinctive red cap and rosy breast, perched on a branch of an alder tree. Snowflakes gently fall around it, creating a serene winter scene. The background is softly blurred, emphasizing the bird and the delicate branches adorned with catkins and seed pods. The overall atmosphere is calm and tranquil, typical of a snowy day in New York.",
+      "search_text": "Explore the beauty of winter wildlife with a Common Redpoll perched in an alder tree during a snowstorm in New York. This serene scene captures the essence of winter, showcasing the delicate features of the bird against a snowy backdrop. Perfect for nature lovers and birdwatching enthusiasts, this image highlights the tranquility of snowy days and the charm of avian species in their natural habitat.",
+      "keywords": [
+        "Common Redpoll",
+        "Acanthis flammea",
+        "bird",
+        "snow",
+        "alder",
+        "New York",
+        "winter",
+        "perched",
+        "snowstorm",
+        "nature",
+        "wildlife",
+        "avian",
+        "serene",
+        "frozen",
+        "branches",
+        "catkins",
+        "seed pods",
+        "landscape",
+        "Northeast",
+        "animal"
+      ],
+      "color_palette": [
+        {
+          "hex": "#B3A3A2",
+          "name": "dark gray",
+          "w": 0.36
+        },
+        {
+          "hex": "#BAAEAD",
+          "name": "dark gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#C3B7B7",
+          "name": "silver",
+          "w": 0.16
+        },
+        {
+          "hex": "#D0C3C3",
+          "name": "silver",
+          "w": 0.13
+        },
+        {
+          "hex": "#987A74",
+          "name": "gray",
+          "w": 0.12
+        }
+      ]
+    }
   }
 }
