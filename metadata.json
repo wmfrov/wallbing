@@ -141396,6 +141396,69 @@
   "Pokljuka_EN-US7749486814_UHD": {
     "date": "2026-12-16",
     "title": "Spruce forest and mountains at sunrise, Pokljuka, Slovenia",
-    "bing_url": "https://www.bing.com/th?id=OHR.Pokljuka_EN-US7749486814_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.Pokljuka_EN-US7749486814_UHD.jpg",
+    "tags": {
+      "subject": [
+        "forest",
+        "mountain",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "Slovenia",
+      "region": "Central Europe",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image captures a breathtaking view of a spruce forest blanketed in snow, with majestic mountains rising in the background. The peaks are illuminated by the soft pink and orange hues of the sunrise, creating a stunning contrast against the cool tones of the snow-covered trees. In the foreground, the dense forest stretches out, showcasing the intricate patterns of the snow on the branches. The sky above is filled with clouds, adding depth to the tranquil scene.",
+      "search_text": "Explore the serene beauty of a spruce forest in winter, featuring majestic mountains at sunrise in Slovenia. This stunning landscape showcases snow-covered trees and the tranquil atmosphere of dawn. Perfect for nature lovers and landscape photography enthusiasts, this image captures the essence of Central Europe's winter scenery. Keywords include spruce, snow, mountains, and serene landscapes, ideal for those searching for winter wonderland imagery.",
+      "keywords": [
+        "spruce",
+        "forest",
+        "mountains",
+        "snow",
+        "Slovenia",
+        "sunrise",
+        "winter",
+        "landscape",
+        "Central Europe",
+        "pine trees",
+        "frozen",
+        "nature",
+        "scenic",
+        "outdoors",
+        "serene",
+        "majestic",
+        "dawn",
+        "woodland",
+        "snow-covered",
+        "landscape photography"
+      ],
+      "color_palette": [
+        {
+          "hex": "#5F5A6C",
+          "name": "dim gray",
+          "w": 0.26
+        },
+        {
+          "hex": "#737184",
+          "name": "slate gray",
+          "w": 0.24
+        },
+        {
+          "hex": "#303D51",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#85879C",
+          "name": "light slate gray",
+          "w": 0.16
+        },
+        {
+          "hex": "#ABABBC",
+          "name": "dark gray",
+          "w": 0.12
+        }
+      ]
+    }
   }
 }
