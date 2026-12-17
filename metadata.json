@@ -141464,6 +141464,69 @@
   "TadamiLineTrain_EN-US7961115982_UHD": {
     "date": "2026-12-17",
     "title": "First Tadami River Bridge, Fukushima Prefecture, Japan",
-    "bing_url": "https://www.bing.com/th?id=OHR.TadamiLineTrain_EN-US7961115982_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.TadamiLineTrain_EN-US7961115982_UHD.jpg",
+    "tags": {
+      "subject": [
+        "bridge",
+        "river",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "Japan",
+      "region": "East Asia",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image showcases the First Tadami River Bridge in Fukushima Prefecture, Japan, surrounded by a blanket of fresh snow. A green and white train crosses the bridge, which is supported by intricate ironwork. The river below reflects the snowy landscape, creating a tranquil scene. Dense coniferous trees, laden with snow, frame the bridge, enhancing the winter ambiance.",
+      "search_text": "Explore the stunning First Tadami River Bridge in Fukushima Prefecture, Japan, a picturesque winter scene featuring a green and white train crossing over a serene river. This architectural marvel is surrounded by snow-covered coniferous trees, creating a tranquil atmosphere. Perfect for those interested in winter landscapes, transportation, and scenic views in East Asia.",
+      "keywords": [
+        "First Tadami River Bridge",
+        "Fukushima",
+        "train",
+        "winter",
+        "snow",
+        "river",
+        "architecture",
+        "bridge",
+        "green train",
+        "coniferous trees",
+        "tranquil",
+        "landscape",
+        "East Asia",
+        "ironwork",
+        "frozen",
+        "daytime",
+        "scenic",
+        "transportation",
+        "nature",
+        "animal"
+      ],
+      "color_palette": [
+        {
+          "hex": "#858D98",
+          "name": "light slate gray",
+          "w": 0.25
+        },
+        {
+          "hex": "#515C6A",
+          "name": "dim gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#A9B0B8",
+          "name": "dark gray",
+          "w": 0.22
+        },
+        {
+          "hex": "#C0C3CD",
+          "name": "silver",
+          "w": 0.17
+        },
+        {
+          "hex": "#CFD2DB",
+          "name": "light gray",
+          "w": 0.13
+        }
+      ]
+    }
   }
 }
