@@ -141532,6 +141532,69 @@
   "PortoVenere_EN-US4168711770_UHD": {
     "date": "2026-12-18",
     "title": "Porto Venere, La Spezia, Italy",
-    "bing_url": "https://www.bing.com/th?id=OHR.PortoVenere_EN-US4168711770_UHD.jpg"
+    "bing_url": "https://www.bing.com/th?id=OHR.PortoVenere_EN-US4168711770_UHD.jpg",
+    "tags": {
+      "subject": [
+        "city",
+        "architecture",
+        "ocean"
+      ],
+      "season": null,
+      "country": "Italy",
+      "region": "Liguria",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases the picturesque waterfront of Porto Venere in La Spezia, Italy, during dusk. Colorful buildings line the harbor, their lights reflecting beautifully on the calm water. In the background, a historic castle and church tower rise above the town, adding a sense of grandeur to the scene. The sky is painted with soft hues of pink and blue, creating a tranquil atmosphere. Several boats are anchored in the foreground, enhancing the coastal charm of this Italian village.",
+      "search_text": "Explore the enchanting Porto Venere in La Spezia, Italy, known for its stunning waterfront and colorful architecture. This picturesque city features a beautiful harbor with boats and historic landmarks like a castle and church. Ideal for travelers seeking serene coastal views at dusk, Porto Venere offers a unique blend of culture and natural beauty. Discover the charm of Liguria with its vibrant buildings reflecting on the ocean, making it a perfect destination for photography and relaxation.",
+      "keywords": [
+        "Porto Venere",
+        "La Spezia",
+        "Italy",
+        "city",
+        "architecture",
+        "ocean",
+        "harbor",
+        "dusk",
+        "castle",
+        "church",
+        "colorful buildings",
+        "reflection",
+        "boats",
+        "waterfront",
+        "historic",
+        "serene",
+        "Liguria",
+        "coastal",
+        "landscape",
+        "travel"
+      ],
+      "color_palette": [
+        {
+          "hex": "#323A4E",
+          "name": "dark slate gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#9F7D76",
+          "name": "gray",
+          "w": 0.24
+        },
+        {
+          "hex": "#75524C",
+          "name": "dim gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#BEA396",
+          "name": "rosy brown",
+          "w": 0.16
+        },
+        {
+          "hex": "#DDC4A8",
+          "name": "tan",
+          "w": 0.13
+        }
+      ]
+    }
   }
 }
