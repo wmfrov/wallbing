@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bing wallpapers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Bing image of the day</h1>
+    <p class="meta">New photo each day from Bing. Click any image to view full size.</p>
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Loading gallery&#8230;" autocomplete="off" disabled>
+      <button class="filter-toggle" id="filter-toggle" aria-expanded="false">
+        Filters <span class="filter-count" id="filter-count"></span><i class="toggle-arrow">&#8964;</i>
+      </button>
+      <select class="sort-select" id="sort-select" aria-label="Sort order">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="shuffle">Shuffle</option>
+      </select>
+      <button class="action-btn" id="random-btn" type="button" disabled title="Open a random wallpaper (R in lightbox)">Random</button>
+      <span class="stats-bar" id="stats-bar"></span>
+    </div>
+  </header>
+
+  <div class="color-grid-wrap" id="color-grid-wrap"></div>
+  <div class="filters" id="filters"></div>
+
+  <div class="similarity-banner" id="similarity-banner">
+    <span class="similarity-banner-swatch" id="similarity-swatch"></span>
+    <span id="similarity-label">Showing images with similar colors</span>
+    <button class="similarity-clear" id="similarity-clear" type="button">Clear</button>
+  </div>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <p>No wallpapers match your current search or filters.</p>
+    <button class="empty-reset" id="empty-reset" type="button">Reset all</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="load-sentinel" id="load-sentinel" aria-hidden="true"></div>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+    <button class="lb-close" aria-label="Close" type="button">&times;</button>
+    <div class="lb-main">
+      <button class="lb-nav" id="lb-prev" aria-label="Previous" type="button">&#8249;</button>
+      <div class="lb-img-wrap">
+        <div class="lb-spinner" id="lb-spinner" aria-hidden="true"></div>
+        <img id="lb-img" src="" alt="">
+      </div>
+      <button class="lb-nav" id="lb-next" aria-label="Next" type="button">&#8250;</button>
+    </div>
+    <div class="lb-info">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-date" id="lb-date"></div>
+      <div class="lb-tags" id="lb-tags"></div>
+      <div class="lb-actions">
+        <a class="lb-download" id="lb-download" href="#" download target="_blank">&#x2193; Download UHD</a>
+        <button class="lb-random" id="lb-random" type="button" title="Random wallpaper (R)">&#x21bb; Random</button>
+      </div>
+      <div class="lb-palette" id="lb-palette"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
