@@ -183,9 +183,10 @@ def build_index(entries):
 
 
 def build_search_index(entries):
-    """Build search.json: ordered catalog array with pre-concatenated search strings."""
+    """Build catalog.json (lightweight UI metadata) and search.json (full-text search strings)."""
     sorted_slugs = _sorted_slugs(entries)
-    index = []
+    catalog = []
+    search_texts = []
     for slug in sorted_slugs:
         entry = entries[slug]
         tags = entry.get("tags", {})
@@ -203,13 +204,13 @@ def build_search_index(entries):
         if not tags.get("search_text") and tags.get("ai_description"):
             parts.append(tags["ai_description"])
         q = " ".join(p for p in parts if p).lower()
+        search_texts.append(q)
 
         rec = {
             "s": slug,
             "t": entry.get("title") or slug,
             "d": entry.get("date", ""),
             "u": entry["bing_url"],
-            "q": q,
         }
         if tags.get("country"):
             rec["co"] = tags["country"]
@@ -224,13 +225,19 @@ def build_search_index(entries):
             rec["tod"] = tod
         if tags.get("color_palette"):
             rec["cp"] = tags["color_palette"]
-        index.append(rec)
+        catalog.append(rec)
 
-    path = os.path.join(DEPLOY_DIR, "search.json")
-    with open(path, "w") as f:
-        json.dump(index, f, separators=(",", ":"))
-    size_kb = os.path.getsize(path) / 1024
-    print(f"Wrote search.json ({len(index)} entries, {size_kb:.0f} KB)")
+    catalog_path = os.path.join(DEPLOY_DIR, "catalog.json")
+    with open(catalog_path, "w") as f:
+        json.dump(catalog, f, separators=(",", ":"))
+    cat_kb = os.path.getsize(catalog_path) / 1024
+    print(f"Wrote catalog.json ({len(catalog)} entries, {cat_kb:.0f} KB)")
+
+    search_path = os.path.join(DEPLOY_DIR, "search.json")
+    with open(search_path, "w") as f:
+        json.dump(search_texts, f, separators=(",", ":"))
+    search_kb = os.path.getsize(search_path) / 1024
+    print(f"Wrote search.json ({len(search_texts)} entries, {search_kb:.0f} KB)")
 
 
 def build_browse_index(entries):
