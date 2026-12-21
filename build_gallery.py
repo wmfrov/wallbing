@@ -309,8 +309,9 @@ INDEX_TAIL = """\
       var browseIndex = null;
       var debounceTimer = null;
 
-      // Multi-dimensional filter state: AND across dimensions, AND within
+      // Multi-dimensional filter state: AND across dimensions, OR within
       var activeFilters = { subject:{}, mood:{}, season:{}, tod:{}, country:{}, color_bucket:{} };
+      var similarityActive = false;
 
       var subjectOrder = ['landscape','mountain','ocean','lake','river','forest',
         'desert','cave','island','city','architecture','bridge','castle','ruins',
@@ -484,14 +485,25 @@ INDEX_TAIL = """\
         return searchIndex.get(card.querySelector('a').getAttribute('data-slug')) || null;
       }
 
+      function restoreCardOrder() {
+        if (!similarityActive) return;
+        similarityActive = false;
+        document.getElementById('similarity-banner').classList.remove('show');
+        var grid = document.querySelector('.grid');
+        var frag = document.createDocumentFragment();
+        cards.forEach(function(c) { frag.appendChild(c); });
+        grid.appendChild(frag);
+      }
+
       function applyFilters() {
+        restoreCardOrder();
         var q = (searchInput.value || '').trim().toLowerCase();
         var terms = q ? q.split(/\\s+/) : [];
         var regexes = terms.map(function(t) {
           return new RegExp('\\\\b' + t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b', 'i');
         });
 
-        // Build a slug Set for each active dimension (AND within, AND across)
+        // Build a slug Set for each active dimension (OR within, AND across)
         var slugSets = {};
         var dimIndex = {
           subject:    browseIndex && browseIndex.subject,
@@ -505,14 +517,13 @@ INDEX_TAIL = """\
           var keys = Object.keys(activeFilters[dim]);
           var idx = dimIndex[dim];
           if (!keys.length || !idx) return;
-          var set = null;
+          var set = new Set();
           keys.forEach(function(k) {
             var arr = idx[k];
             if (!arr) return;
-            if (!set) { set = new Set(arr); }
-            else { set = new Set(arr.filter(function(s) { return set.has(s); })); }
+            arr.forEach(function(s) { set.add(s); });
           });
-          if (set) slugSets[dim] = set;
+          slugSets[dim] = set;
         });
 
         visibleCards = [];
@@ -776,6 +787,7 @@ INDEX_TAIL = """\
           if (!top.has(c.querySelector('a').getAttribute('data-slug'))) c.style.display = 'none';
         });
         visibleCards = scored.slice(0,60).map(function(p) { return slugToCard[p[0]]; }).filter(Boolean);
+        similarityActive = true;
         var banner = document.getElementById('similarity-banner');
         document.getElementById('similarity-swatch').style.background = queryHex;
         document.getElementById('similarity-label').textContent =
@@ -783,7 +795,6 @@ INDEX_TAIL = """\
         banner.classList.add('show');
       }
       document.getElementById('similarity-clear').addEventListener('click', function() {
-        document.getElementById('similarity-banner').classList.remove('show');
         applyFilters();
       });
     })();
@@ -876,18 +887,18 @@ COLOR_BUCKETS = [
     ("Coral",   "#ff6b5b", ["tomato", "coral", "light coral", "salmon", "dark salmon", "light salmon", "orange red"]),
     ("Orange",  "#ff8c00", ["dark orange", "orange"]),
     ("Gold",    "#daa520", ["gold", "golden rod", "dark golden rod", "dark khaki"]),
-    ("Yellow",  "#e6d520", ["yellow", "khaki", "pale golden rod", "olive", "lemon chiffon"]),
+    ("Yellow",  "#e6d520", ["yellow", "khaki", "pale golden rod", "olive", "lemon chiffon", "corn silk", "light golden rod", "light yellow"]),
     ("Lime",    "#7cb342", ["yellow green", "lawn green", "chartreuse", "green yellow", "lime", "lime green", "olive drab"]),
     ("Green",   "#2e7d32", ["dark green", "green", "forest green", "dark olive green", "sea green", "medium sea green"]),
     ("Emerald", "#4caf82", ["medium spring green", "spring green", "light green", "pale green", "dark sea green", "medium aqua marine"]),
     ("Teal",    "#00897b", ["teal", "dark cyan", "light sea green"]),
     ("Cyan",    "#00bcd4", ["cyan", "dark turquoise", "turquoise", "medium turquoise", "pale turquoise", "aqua marine", "light cyan"]),
-    ("Sky",     "#4db6e0", ["light blue", "sky blue", "light sky blue", "powder blue", "deep sky blue", "dodger blue", "cadet blue"]),
+    ("Sky",     "#4db6e0", ["light blue", "sky blue", "light sky blue", "powder blue", "deep sky blue", "dodger blue", "cadet blue", "light steel blue"]),
     ("Blue",    "#1e5fa8", ["steel blue", "corn flower blue", "royal blue", "blue", "medium blue", "dark blue", "navy", "midnight blue"]),
-    ("Purple",  "#7b1fa2", ["blue violet", "indigo", "dark slate blue", "slate blue", "medium slate blue", "medium purple", "dark magenta", "dark violet", "dark orchid", "medium orchid", "purple"]),
+    ("Purple",  "#7b1fa2", ["blue violet", "indigo", "dark slate blue", "slate blue", "medium slate blue", "medium purple", "dark magenta", "dark violet", "dark orchid", "medium orchid", "purple", "lavender"]),
     ("Pink",    "#e040a0", ["magenta", "orchid", "violet", "plum", "thistle", "medium violet red", "pale violet red", "deep pink", "hot pink", "light pink", "pink"]),
-    ("Brown",   "#8d6e3e", ["saddle brown", "sienna", "chocolate", "peru", "sandy brown", "burly wood", "tan", "rosy brown", "brown"]),
-    ("Gray",    "#9e9e9e", ["dark slate gray", "slate gray", "light slate gray", "dim gray", "gray", "dark gray", "silver", "light gray", "gainsboro", "white smoke", "white", "snow", "ivory", "azure", "honeydew", "ghost white", "floral white", "alice blue", "mint cream", "linen", "old lace", "antique white", "beige", "blanched almond", "misty rose", "lavender blush"]),
+    ("Brown",   "#8d6e3e", ["saddle brown", "sienna", "chocolate", "peru", "sandy brown", "burly wood", "tan", "rosy brown", "brown", "wheat", "moccasin", "navajo white", "peach puff", "bisque"]),
+    ("Gray",    "#9e9e9e", ["black", "dark slate gray", "slate gray", "light slate gray", "dim gray", "gray", "dark gray", "silver", "light gray", "gainsboro", "white smoke", "white", "snow", "ivory", "azure", "honeydew", "ghost white", "floral white", "alice blue", "mint cream", "linen", "old lace", "antique white", "beige", "blanched almond", "papaya whip", "sea shell", "misty rose", "lavender blush"]),
 ]
 
 def build_browse_index(entries):
