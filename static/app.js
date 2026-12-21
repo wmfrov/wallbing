@@ -34,7 +34,6 @@
   var lbImg = document.getElementById('lb-img');
   var lbTitle = document.getElementById('lb-title');
   var lbDate = document.getElementById('lb-date');
-  var lbDesc = document.getElementById('lb-desc');
   var lbTags = document.getElementById('lb-tags');
   var lbDl = document.getElementById('lb-download');
   var lbPalette = document.getElementById('lb-palette');
@@ -604,7 +603,6 @@
     lbImg.alt = rec.t || rec.s;
     lbTitle.textContent = rec.t || rec.s;
     lbDate.textContent = rec.d || '';
-    lbDesc.textContent = rec.ai || '';
     lbDl.href = rec.u;
 
     lbTags.innerHTML = '';

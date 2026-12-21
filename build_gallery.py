@@ -211,8 +211,6 @@ def build_search_index(entries):
             "u": entry["bing_url"],
             "q": q,
         }
-        if tags.get("ai_description"):
-            rec["ai"] = tags["ai_description"]
         if tags.get("country"):
             rec["co"] = tags["country"]
         if tags.get("subject"):
