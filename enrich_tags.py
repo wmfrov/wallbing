@@ -19,30 +19,22 @@ Env vars:
 
 import json
 import os
-import re
 import subprocess
 import sys
 import time
 import urllib.request
-import ssl
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from gallery_common import SUBJECT_VOCAB, THUMB_RE, ssl_context, thumb_url
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROGRESS_FILE = os.path.join(SCRIPT_DIR, "enrich_progress.json")
 THUMB_CACHE = "/tmp/wallbing-thumbs"
-THUMB_RE = re.compile(r"(_UHD\.jpg|_\d+x\d+\.jpg)", re.IGNORECASE)
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 MODEL = "gpt-4o-mini"
 MAX_WORKERS = 10
 SAVE_EVERY = 50
-
-SUBJECT_VOCAB = [
-    "landscape", "mountain", "ocean", "lake", "river", "forest", "desert",
-    "cave", "island", "city", "architecture", "bridge", "castle", "ruins",
-    "animal", "bird", "flower", "garden", "farm", "snow", "ice", "aurora",
-    "two_animals",
-]
 
 SYSTEM_PROMPT = f"""\
 You are an image tagger for a wallpaper gallery. Analyze the provided image \
@@ -79,28 +71,7 @@ Prioritize breadth of vocabulary over prose quality.
 Return ONLY valid JSON, no markdown fences."""
 
 
-def _ssl_ctx():
-    try:
-        ctx = ssl.create_default_context()
-        urllib.request.urlopen(
-            urllib.request.Request("https://api.openai.com", method="HEAD"),
-            timeout=5, context=ctx,
-        )
-        return ctx
-    except Exception:
-        pass
-    try:
-        import certifi
-        return ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        pass
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
-
-
-SSL_CTX = _ssl_ctx()
+SSL_CTX = ssl_context()
 
 
 # ── Data helpers ──────────────────────────────────────────────────────────
@@ -132,10 +103,6 @@ def load_progress():
 def save_progress(progress):
     with open(PROGRESS_FILE, "w") as f:
         json.dump(progress, f, indent=2)
-
-
-def thumb_url(bing_url):
-    return THUMB_RE.sub("_400x240.jpg", bing_url)
 
 
 # ── Thumbnail cache ──────────────────────────────────────────────────────
