@@ -81,23 +81,10 @@ Return ONLY valid JSON, no markdown fences."""
 
 def _ssl_ctx():
     try:
-        ctx = ssl.create_default_context()
-        urllib.request.urlopen(
-            urllib.request.Request("https://api.openai.com", method="HEAD"),
-            timeout=5, context=ctx,
-        )
-        return ctx
-    except Exception:
-        pass
-    try:
         import certifi
         return ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        pass
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    except ImportError:
+        return ssl.create_default_context()
 
 
 SSL_CTX = _ssl_ctx()
@@ -265,6 +252,7 @@ def push_to_ghpages(metadata):
     build_gallery.DEPLOY_DIR = deploy
     build_gallery.build_index(metadata)
     build_gallery.build_search_index(metadata)
+    build_gallery.build_browse_index(metadata)
     build_gallery.DEPLOY_DIR = old_deploy
 
     git = lambda *a: subprocess.run(
