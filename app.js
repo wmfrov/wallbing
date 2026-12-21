@@ -39,6 +39,7 @@
   var lbPalette = document.getElementById('lb-palette');
 
   var catalog = [];
+  var searchTexts = null;
   var slugToIdx = new Map();
   var browseIndex = null;
   var visibleIndices = [];
@@ -548,7 +549,14 @@
       }
       if (!ok) continue;
       if (regexes.length > 0) {
-        var text = catalog[idx].q || '';
+        var text;
+        if (searchTexts && searchTexts[idx] !== undefined) {
+          text = searchTexts[idx];
+        } else {
+          var rec = catalog[idx];
+          text = ((rec.t || '') + ' ' + (rec.d || '') + ' ' + (rec.co || '') + ' ' +
+            (rec.sub ? rec.sub.join(' ') : '') + ' ' + (rec.mood || '') + ' ' + (rec.sea || '')).toLowerCase();
+        }
         for (var r = 0; r < regexes.length; r++) {
           if (!regexes[r].test(text)) { ok = false; break; }
         }
@@ -745,7 +753,7 @@
   });
 
   Promise.all([
-    fetch('search.json').then(function(r) { return r.json(); }),
+    fetch('catalog.json').then(function(r) { return r.json(); }),
     fetch('browse.json').then(function(r) { return r.json(); })
   ]).then(function(results) {
     catalog = results[0];
@@ -757,6 +765,15 @@
     buildColorGrid(browseIndex);
     buildAllFilters(browseIndex);
     initFromUrl();
+
+    // Lazy-load full-text search index in the background without blocking first paint
+    fetch('search.json')
+      .then(function(r) { return r.json(); })
+      .then(function(texts) {
+        searchTexts = texts;
+        if ((searchInput.value || '').trim()) applyFilters(false);
+      })
+      .catch(function() {});
   }).catch(function() {
     searchInput.placeholder = 'Failed to load gallery data';
   });
