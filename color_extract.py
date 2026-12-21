@@ -81,6 +81,25 @@ CSS_COLORS = {
     "white": (255, 255, 255),
 }
 
+COLOR_BUCKETS = [
+    ("Red",     "#dc3545", ["red", "dark red", "crimson", "firebrick", "indian red", "maroon"]),
+    ("Coral",   "#ff6b5b", ["tomato", "coral", "light coral", "salmon", "dark salmon", "light salmon", "orange red"]),
+    ("Orange",  "#ff8c00", ["dark orange", "orange"]),
+    ("Gold",    "#daa520", ["gold", "golden rod", "dark golden rod", "dark khaki"]),
+    ("Yellow",  "#e6d520", ["yellow", "khaki", "pale golden rod", "olive", "lemon chiffon", "corn silk", "light golden rod", "light yellow"]),
+    ("Lime",    "#7cb342", ["yellow green", "lawn green", "chartreuse", "green yellow", "lime", "lime green", "olive drab"]),
+    ("Green",   "#2e7d32", ["dark green", "green", "forest green", "dark olive green", "sea green", "medium sea green"]),
+    ("Emerald", "#4caf82", ["medium spring green", "spring green", "light green", "pale green", "dark sea green", "medium aqua marine"]),
+    ("Teal",    "#00897b", ["teal", "dark cyan", "light sea green"]),
+    ("Cyan",    "#00bcd4", ["cyan", "dark turquoise", "turquoise", "medium turquoise", "pale turquoise", "aqua marine", "light cyan"]),
+    ("Sky",     "#4db6e0", ["light blue", "sky blue", "light sky blue", "powder blue", "deep sky blue", "dodger blue", "cadet blue", "light steel blue"]),
+    ("Blue",    "#1e5fa8", ["steel blue", "corn flower blue", "royal blue", "blue", "medium blue", "dark blue", "navy", "midnight blue"]),
+    ("Purple",  "#7b1fa2", ["blue violet", "indigo", "dark slate blue", "slate blue", "medium slate blue", "medium purple", "dark magenta", "dark violet", "dark orchid", "medium orchid", "purple", "lavender"]),
+    ("Pink",    "#e040a0", ["magenta", "orchid", "violet", "plum", "thistle", "medium violet red", "pale violet red", "deep pink", "hot pink", "light pink", "pink"]),
+    ("Brown",   "#8d6e3e", ["saddle brown", "sienna", "chocolate", "peru", "sandy brown", "burly wood", "tan", "rosy brown", "brown", "wheat", "moccasin", "navajo white", "peach puff", "bisque"]),
+    ("Gray",    "#9e9e9e", ["black", "dark slate gray", "slate gray", "light slate gray", "dim gray", "gray", "dark gray", "silver", "light gray", "gainsboro", "white smoke", "white", "snow", "ivory", "azure", "honeydew", "ghost white", "floral white", "alice blue", "mint cream", "linen", "old lace", "antique white", "beige", "blanched almond", "papaya whip", "sea shell", "misty rose", "lavender blush"]),
+]
+
 
 def _rgb_distance_sq(a, b):
     return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2

@@ -20,30 +20,22 @@ Env vars:
 
 import json
 import os
-import re
 import subprocess
 import sys
 import time
 import urllib.request
-import ssl
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+from gallery_common import SUBJECT_VOCAB, THUMB_RE, ssl_context, thumb_url
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROGRESS_FILE = os.path.join(SCRIPT_DIR, "tags_progress.json")
 THUMB_CACHE = "/tmp/wallbing-thumbs"
-THUMB_RE = re.compile(r"(_UHD\.jpg|_\d+x\d+\.jpg)", re.IGNORECASE)
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 MODEL = "gpt-4o-mini"
 MAX_WORKERS = 10
 SAVE_EVERY = 50
-
-SUBJECT_VOCAB = [
-    "landscape", "mountain", "ocean", "lake", "river", "forest", "desert",
-    "cave", "island", "city", "architecture", "bridge", "castle", "ruins",
-    "animal", "bird", "flower", "garden", "farm", "snow", "ice", "aurora",
-    "two_animals",
-]
 
 SYSTEM_PROMPT = f"""\
 You are an image tagger for a wallpaper gallery. Analyze the provided image \
@@ -79,15 +71,7 @@ Prioritize breadth of vocabulary over prose quality.
 Return ONLY valid JSON, no markdown fences."""
 
 
-def _ssl_ctx():
-    try:
-        import certifi
-        return ssl.create_default_context(cafile=certifi.where())
-    except ImportError:
-        return ssl.create_default_context()
-
-
-SSL_CTX = _ssl_ctx()
+SSL_CTX = ssl_context()
 
 
 # ── Data helpers ──────────────────────────────────────────────────────────
@@ -109,20 +93,17 @@ def load_metadata_from_ghpages():
     sys.exit(1)
 
 
-def load_progress():
-    if os.path.isfile(PROGRESS_FILE):
-        with open(PROGRESS_FILE) as f:
+def load_progress(progress_file=PROGRESS_FILE):
+    if progress_file and os.path.isfile(progress_file):
+        with open(progress_file) as f:
             return json.load(f)
     return {}
 
 
-def save_progress(progress):
-    with open(PROGRESS_FILE, "w") as f:
-        json.dump(progress, f, indent=2)
-
-
-def thumb_url(bing_url):
-    return THUMB_RE.sub("_400x240.jpg", bing_url)
+def save_progress(progress, progress_file=PROGRESS_FILE):
+    if progress_file:
+        with open(progress_file, "w") as f:
+            json.dump(progress, f, indent=2)
 
 
 def download_thumbnail(bing_url, slug):
@@ -274,6 +255,74 @@ def push_to_ghpages(metadata):
         print("No changes to push")
 
 
+def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
+    """Tag all untagged entries in metadata in-place (parallel thumbnail + color + OpenAI).
+
+    Returns (completed, failed).
+    """
+    progress = load_progress(progress_file)
+    if progress:
+        print(f"  {len(progress)} entries already tagged in progress cache")
+        for slug, tags in progress.items():
+            if slug in metadata and "tags" not in metadata[slug]:
+                metadata[slug]["tags"] = tags
+
+    to_tag = [(slug, entry) for slug, entry in metadata.items() if "tags" not in entry]
+    print(f"  {len(to_tag)} entries need tagging")
+    if not to_tag:
+        return 0, 0
+
+    from color_extract import extract_palette
+
+    completed = 0
+    failed = 0
+
+    def _tag_one(slug_entry):
+        slug, entry = slug_entry
+        palette = []
+        thumb_data = download_thumbnail(entry["bing_url"], slug)
+        if thumb_data:
+            try:
+                palette = extract_palette(thumb_data)
+            except Exception:
+                pass
+        thumb = thumb_url(entry["bing_url"])
+        title = entry.get("title") or slug
+        api_desc = entry.get("description")
+        raw_tags = call_openai(api_key, thumb, title, api_desc)
+        return slug, raw_tags, palette
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(_tag_one, item): item for item in to_tag}
+        for fut in as_completed(futures):
+            slug, entry = futures[fut]
+            try:
+                _s, raw_tags, palette = fut.result()
+                tags = validate_tags(raw_tags)
+                if tags:
+                    tags["color_palette"] = palette
+                    metadata[slug]["tags"] = tags
+                    progress[slug] = tags
+                    completed += 1
+                else:
+                    failed += 1
+                    print(f"  INVALID response for {slug}")
+            except Exception as exc:
+                failed += 1
+                print(f"  ERROR tagging {slug}: {exc}")
+
+            total_done = completed + failed
+            if total_done % SAVE_EVERY == 0:
+                save_progress(progress, progress_file)
+                print(f"  Progress: {total_done}/{len(to_tag)} "
+                      f"({completed} ok, {failed} failed)")
+
+    save_progress(progress, progress_file)
+    tagged_total = sum(1 for e in metadata.values() if "tags" in e)
+    print(f"Done tagging: {completed} newly tagged, {failed} failed ({tagged_total}/{len(metadata)} total)")
+    return completed, failed
+
+
 # ── Main ──────────────────────────────────────────────────────────────────
 
 
@@ -289,76 +338,10 @@ def main():
     metadata = load_metadata_from_ghpages()
     print(f"  {len(metadata)} entries")
 
-    progress = load_progress()
-    print(f"  {len(progress)} entries already tagged in progress cache")
-
-    for slug, tags in progress.items():
-        if slug in metadata:
-            metadata[slug]["tags"] = tags
-
-    to_tag = []
-    for slug, entry in metadata.items():
-        if "tags" not in entry:
-            to_tag.append((slug, entry))
-
-    print(f"  {len(to_tag)} entries need tagging")
-    if not to_tag:
+    completed, _failed = tag_untagged_entries(metadata, api_key)
+    if completed == 0 and not do_push:
         print("Nothing to do.")
-        if do_push:
-            push_to_ghpages(metadata)
         return
-
-    from color_extract import extract_palette
-
-    print("Downloading thumbnails and extracting colors...")
-    color_palettes = {}
-    for slug, entry in to_tag:
-        thumb_data = download_thumbnail(entry["bing_url"], slug)
-        if thumb_data:
-            try:
-                color_palettes[slug] = extract_palette(thumb_data)
-            except Exception:
-                pass
-
-    completed = 0
-    failed = 0
-
-    def _tag_one(slug_entry):
-        slug, entry = slug_entry
-        thumb = thumb_url(entry["bing_url"])
-        title = entry.get("title") or slug
-        api_desc = entry.get("description")
-        return slug, call_openai(api_key, thumb, title, api_desc)
-
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futures = {pool.submit(_tag_one, item): item for item in to_tag}
-        for fut in as_completed(futures):
-            slug, entry = futures[fut]
-            try:
-                s, raw_tags = fut.result()
-                tags = validate_tags(raw_tags)
-                if tags:
-                    tags["color_palette"] = color_palettes.get(slug, [])
-                    metadata[slug]["tags"] = tags
-                    progress[slug] = tags
-                    completed += 1
-                else:
-                    failed += 1
-                    print(f"  INVALID response for {slug}")
-            except Exception as exc:
-                failed += 1
-                print(f"  ERROR tagging {slug}: {exc}")
-
-            total_done = completed + failed
-            if total_done % SAVE_EVERY == 0:
-                save_progress(progress)
-                print(f"  Progress: {total_done}/{len(to_tag)} "
-                      f"({completed} ok, {failed} failed)")
-
-    save_progress(progress)
-    tagged_total = sum(1 for e in metadata.values() if "tags" in e)
-    print(f"\nDone: {completed} newly tagged, {failed} failed")
-    print(f"Total tagged: {tagged_total}/{len(metadata)}")
 
     if do_push:
         push_to_ghpages(metadata)
