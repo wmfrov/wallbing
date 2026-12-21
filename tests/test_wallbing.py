@@ -1,0 +1,152 @@
+import io
+import json
+import os
+import ssl
+import tempfile
+import unittest
+from PIL import Image
+
+import build_gallery
+import color_extract
+import gallery_common
+import tag_images
+
+
+class TestColorExtraction(unittest.TestCase):
+    def test_all_css_colors_mapped_without_duplicates(self):
+        css_names = set(color_extract.CSS_COLORS.keys())
+        bucket_list = [name for _label, _hex, names in color_extract.COLOR_BUCKETS for name in names]
+        self.assertEqual(len(bucket_list), len(set(bucket_list)), "Duplicate color names in COLOR_BUCKETS")
+        bucket_names = set(bucket_list)
+        self.assertEqual(css_names - bucket_names, set(), "Unmapped CSS colors found")
+        self.assertEqual(bucket_names - css_names, set(), "Unknown color names in COLOR_BUCKETS")
+
+    def test_extract_palette_shape(self):
+        img = Image.new("RGB", (80, 80), color=(30, 95, 168))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG")
+        palette = color_extract.extract_palette(buf.getvalue())
+        self.assertGreaterEqual(len(palette), 1)
+        first = palette[0]
+        self.assertTrue(first["hex"].startswith("#") and len(first["hex"]) == 7)
+        self.assertIn(first["name"], color_extract.CSS_COLORS)
+        self.assertGreater(first["w"], 0)
+
+
+class TestGalleryCommonAndHelpers(unittest.TestCase):
+    def test_thumb_url_and_slug(self):
+        uhd = "https://www.bing.com/th?id=OHR.Hamnoy_EN-US3177203529_UHD.jpg"
+        self.assertEqual(
+            gallery_common.thumb_url(uhd),
+            "https://www.bing.com/th?id=OHR.Hamnoy_EN-US3177203529_400x240.jpg",
+        )
+        self.assertEqual(build_gallery.slug_from_bing_url(uhd), "Hamnoy_EN-US3177203529_UHD")
+        self.assertEqual(build_gallery.base_name("Hamnoy_EN-US3177203529_UHD"), "Hamnoy")
+
+    def test_ssl_context_enforces_verification(self):
+        ctx = gallery_common.ssl_context()
+        self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(ctx.check_hostname)
+
+    def test_dedup_and_purge_invalid(self):
+        entries = {
+            "BadSlug": {"date": "2026-12-01", "title": "Bad", "bing_url": "https://example.com/a.jpg"},
+            "Fox_EN-US200_UHD": {"date": "2026-12-02", "title": "Fox", "bing_url": "https://example.com/b.jpg"},
+            "Fox_EN-US100_UHD": {"date": "2026-12-02", "title": "Fox", "bing_url": "https://example.com/c.jpg"},
+        }
+        build_gallery.purge_invalid(entries)
+        build_gallery.dedup(entries)
+        self.assertEqual(list(entries.keys()), ["Fox_EN-US100_UHD"])
+
+
+class TestBuildOutputs(unittest.TestCase):
+    def test_catalog_search_and_browse_consistency(self):
+        entries = {
+            "Aurora_EN-US111_UHD": {
+                "date": "2026-12-20",
+                "title": "Aurora over Norway",
+                "bing_url": "https://www.bing.com/th?id=OHR.Aurora_EN-US111_UHD.jpg",
+                "tags": {
+                    "subject": ["aurora", "landscape"],
+                    "season": "winter",
+                    "country": "Norway",
+                    "region": "Scandinavia",
+                    "time_of_day": "night",
+                    "mood": "mystical",
+                    "keywords": ["northern lights", "sky"],
+                    "search_text": "aurora borealis norway winter night",
+                    "color_palette": [{"hex": "#1E5FA8", "name": "steel blue", "w": 0.6}],
+                },
+            },
+            "Owls_EN-US222_UHD": {
+                "date": "2026-12-19",
+                "title": "Pair of owls",
+                "bing_url": "https://www.bing.com/th?id=OHR.Owls_EN-US222_UHD.jpg",
+                "tags": {
+                    "subject": ["bird"],
+                    "season": "autumn",
+                    "country": "Canada",
+                    "region": "North America",
+                    "time_of_day": "dusk",
+                    "mood": "serene",
+                    "keywords": ["two", "owls", "forest"],
+                    "search_text": "pair of snowy owls canada",
+                    "color_palette": [{"hex": "#8D6E3E", "name": "wheat", "w": 0.5}],
+                },
+            },
+        }
+
+        old_deploy = build_gallery.DEPLOY_DIR
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                build_gallery.DEPLOY_DIR = tmp
+                build_gallery.build_index(entries)
+                build_gallery.build_search_index(entries)
+                build_gallery.build_browse_index(entries)
+
+                for fname in ("index.html", "style.css", "app.js", "catalog.json", "search.json", "browse.json"):
+                    self.assertTrue(os.path.isfile(os.path.join(tmp, fname)), f"Missing {fname}")
+
+                with open(os.path.join(tmp, "catalog.json")) as f:
+                    catalog = json.load(f)
+                with open(os.path.join(tmp, "search.json")) as f:
+                    search_texts = json.load(f)
+                with open(os.path.join(tmp, "browse.json")) as f:
+                    browse = json.load(f)
+
+                self.assertEqual(len(catalog), 2)
+                self.assertEqual(len(search_texts), 2)
+                self.assertEqual(catalog[0]["s"], "Aurora_EN-US111_UHD")
+                self.assertNotIn("q", catalog[0])
+                self.assertIn("aurora borealis", search_texts[0])
+
+                # Integer indices in browse.json match catalog.json positions
+                self.assertEqual(browse["country"]["Norway"], [0])
+                self.assertEqual(browse["country"]["Canada"], [1])
+                self.assertEqual(browse["color_bucket"]["Blue"], [0])
+                self.assertEqual(browse["color_bucket"]["Brown"], [1])
+                self.assertEqual(browse["subject"]["two_animals"], [1])
+        finally:
+            build_gallery.DEPLOY_DIR = old_deploy
+
+
+class TestTagValidation(unittest.TestCase):
+    def test_validate_tags_filters_unknown_subjects_and_caps(self):
+        raw = {
+            "subject": ["ocean", "not_a_real_subject", "landscape", "mountain", "forest"],
+            "season": "summer",
+            "country": "Japan",
+            "region": "East Asia",
+            "time_of_day": "day",
+            "mood": "serene",
+            "ai_description": "Coastal view.",
+            "search_text": "japan ocean",
+            "keywords": [f"kw{i}" for i in range(25)],
+        }
+        cleaned = tag_images.validate_tags(raw)
+        self.assertEqual(cleaned["subject"], ["ocean", "landscape", "mountain"])
+        self.assertEqual(len(cleaned["keywords"]), 20)
+
+
+if __name__ == "__main__":
+    unittest.main()
