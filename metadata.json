@@ -343594,7 +343594,8 @@
     "title": "Florian\u00f3polis, Campeche Beach, Brazil",
     "bing_url": "https://www.bing.com/th?id=OHR.Campeche_PT-BR4864958412_UHD.jpg",
     "regions": [
-      "BR"
+      "BR",
+      "ROW"
     ],
     "title_local": "Florian\u00f3polis, Praia do Campeche, Brasil",
     "tags": {
@@ -358478,17 +358479,19 @@
   },
   "HolidayNeddick_JA-JP6725330333_UHD": {
     "date": "2026-12-22",
-    "title": "Festive lights on Cape Neddick Light in York, Maine, USA",
+    "title": "Holiday lights on Cape Neddick Light in York, Maine",
     "bing_url": "https://www.bing.com/th?id=OHR.HolidayNeddick_JA-JP6725330333_UHD.jpg",
     "regions": [
       "BR",
+      "CA",
       "DE",
       "ES",
       "FR",
       "GB",
       "IN",
       "IT",
-      "JP"
+      "JP",
+      "US"
     ],
     "title_local": ": \u30af\u30ea\u30b9\u30de\u30b9\u306e\u30a4\u30eb\u30df\u30cd\u30fc\u30b7\u30e7\u30f3\u306b\u5f69\u3089\u308c\u305f\u30b1\u30fc\u30d7\u30fb\u30cd\u30c7\u30a3\u30c3\u30af\u706f\u53f0\u3001\u30e8\u30fc\u30af\u3001\u30e1\u30a4\u30f3\u5dde\u3001\u30a2\u30e1\u30ea\u30ab",
     "tags": {
@@ -383557,5 +383560,76 @@
       ]
     },
     "title_checked": true
+  },
+  "EdinburghHoliday_JA-JP6913335352_UHD": {
+    "date": "2026-12-23",
+    "title": "The Dome restaurant in Edinburgh, Scotland",
+    "bing_url": "https://www.bing.com/th?id=OHR.EdinburghHoliday_JA-JP6913335352_UHD.jpg",
+    "regions": [
+      "JP"
+    ],
+    "title_local": "\u30a8\u30c7\u30a3\u30f3\u30d0\u30e9\u306e\u30ec\u30b9\u30c8\u30e9\u30f3\u300c\u30b6\u30fb\u30c9\u30fc\u30e0\u300d\u3001\u30b9\u30b3\u30c3\u30c8\u30e9\u30f3\u30c9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "architecture",
+        "city"
+      ],
+      "season": null,
+      "country": "Scotland",
+      "region": "United Kingdom",
+      "time_of_day": "night",
+      "mood": "vibrant",
+      "ai_description": "The image showcases The Dome restaurant in Edinburgh, Scotland, illuminated at night. The grand architecture features classical elements with a prominent dome and intricate details. Decorative lights spiral around the columns, creating a festive atmosphere. The foreground includes a hint of outdoor seating, while the background reveals a dark sky, enhancing the vibrancy of the building's illumination.",
+      "search_text": "Explore the stunning architecture of The Dome restaurant in Edinburgh, Scotland, beautifully illuminated at night. This historic building features classical design elements and festive decorative lights, making it a vibrant landmark in the city. Perfect for those interested in nightlife, urban dining, and architectural beauty, The Dome offers a unique experience in the heart of Edinburgh.",
+      "keywords": [
+        "Dome",
+        "restaurant",
+        "Edinburgh",
+        "Scotland",
+        "architecture",
+        "night",
+        "illumination",
+        "classical",
+        "festive",
+        "building",
+        "outdoor seating",
+        "columns",
+        "decorative lights",
+        "historic",
+        "urban",
+        "landmark",
+        "nightlife",
+        "cityscape",
+        "vibrant"
+      ],
+      "color_palette": [
+        {
+          "hex": "#0D0805",
+          "name": "black",
+          "w": 0.28
+        },
+        {
+          "hex": "#5C4A42",
+          "name": "dark olive green",
+          "w": 0.23
+        },
+        {
+          "hex": "#33251D",
+          "name": "dark slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#7D685F",
+          "name": "dim gray",
+          "w": 0.17
+        },
+        {
+          "hex": "#A1928A",
+          "name": "rosy brown",
+          "w": 0.11
+        }
+      ]
+    }
   }
 }
