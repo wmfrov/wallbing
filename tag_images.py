@@ -128,7 +128,7 @@ def download_thumbnail(bing_url, slug):
 # ── OpenAI API ────────────────────────────────────────────────────────────
 
 
-def call_openai(api_key, image_url, title, api_description=None):
+def call_openai(api_key, image_url, title, api_description=None, translate=False):
     user_content = [
         {
             "type": "image_url",
@@ -143,6 +143,11 @@ def call_openai(api_key, image_url, title, api_description=None):
         user_content.append({
             "type": "text",
             "text": f"Background description: {api_description}",
+        })
+    if translate:
+        user_content.append({
+            "type": "text",
+            "text": 'Also include "title_en": the title translated into natural English.',
         })
 
     body = json.dumps({
@@ -165,7 +170,7 @@ def call_openai(api_key, image_url, title, api_description=None):
         },
     )
 
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
                 resp = json.loads(r.read())
@@ -288,7 +293,8 @@ def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
         thumb = thumb_url(entry["bing_url"])
         title = entry.get("title") or slug
         api_desc = entry.get("description")
-        raw_tags = call_openai(api_key, thumb, title, api_desc)
+        translate = entry.get("title_local") == title
+        raw_tags = call_openai(api_key, thumb, title, api_desc, translate)
         return slug, raw_tags, palette
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -300,6 +306,9 @@ def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
                 tags = validate_tags(raw_tags)
                 if tags:
                     tags["color_palette"] = palette
+                    title_en = raw_tags.get("title_en")
+                    if "title_local" in entry and isinstance(title_en, str) and title_en.strip():
+                        entry["title"] = title_en.strip()
                     metadata[slug]["tags"] = tags
                     progress[slug] = tags
                     completed += 1

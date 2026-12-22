@@ -10,6 +10,8 @@ Expected env vars:
   GITHUB_TOKEN          - GitHub token for pushing to gh-pages
   GITHUB_REPOSITORY     - owner/repo (set automatically by GitHub Actions)
   OPENAI_API_KEY        - optional; if set, tags untagged images before building
+
+Pass --backfill once to import older and regional photos (see backfill.py).
 """
 from collections import defaultdict
 import json
@@ -19,11 +21,15 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+from datetime import datetime, timedelta
 
 from color_extract import COLOR_BUCKETS
 from gallery_common import COUNTRY_TO_CONTINENT, normalize_tag_values
 
-BING_API_URL = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US"
+BING_API_URL = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt="
+# English first, so a photo shown in several places gets an English title.
+BING_MARKETS = ("en-US", "en-GB", "en-CA", "en-IN", "ROW", "de-DE", "fr-FR", "it-IT",
+                "es-ES", "pt-BR", "fr-CA", "ja-JP", "zh-CN")
 BING_BASE = "https://www.bing.com"
 RES_RE = re.compile(r"_\d+x\d+\.jpg", re.IGNORECASE)
 LOCALE_RE = re.compile(r"_[A-Z]{2}-[A-Z]{2}\d+|_ROW\d+")
@@ -57,7 +63,25 @@ def slug_from_bing_url(bing_url):
 
 def base_name(slug):
     """Strip the locale+ID suffix to get the image name, e.g. 'MayotteCoral'."""
-    return re.sub(r"_EN-[A-Z]{2}\d+.*", "", slug)
+    return LOCALE_RE.split(slug)[0]
+
+
+def regions_of(entry):
+    """Entries from before regions were recorded all came from the US feed."""
+    return entry.get("regions") or ["US"]
+
+
+def local_day(fullstartdate):
+    """Local date for a UTC start time like '202612211500'.
+
+    Regions east of UTC start their day late on the previous UTC date.
+    """
+    start = datetime.strptime(fullstartdate, "%Y%m%d%H%M")
+    return str((start + timedelta(hours=12)).date())
+
+
+def title_from_copyright(text):
+    return re.split(r"\s*[(（]\s*©", text)[0].strip(" :：")
 
 
 # ── Clone or init gh-pages ────────────────────────────────────────────────
@@ -127,32 +151,65 @@ def save_metadata(entries):
 
 # ── Data sources ──────────────────────────────────────────────────────────
 
-def merge_bing_api(entries):
-    print("Fetching Bing API (n=8)...")
-    data = fetch_json(BING_API_URL, timeout=30)
-    count = 0
-    for img in data.get("images", []):
-        urlbase = img.get("urlbase", "")
-        if "OHR." not in urlbase:
-            continue
-        url_path = img.get("url", "")
-        uhd_url = BING_BASE + RES_RE.sub("_UHD.jpg", url_path)
-        uhd_url = uhd_url.split(".jpg")[0] + ".jpg"  # strip trailing query params
-        slug = slug_from_bing_url(uhd_url)
-        if not slug:
-            continue
-        startdate = img.get("startdate", "")
-        date_str = ""
-        if startdate and len(startdate) >= 8:
-            date_str = f"{startdate[:4]}-{startdate[4:6]}-{startdate[6:8]}"
-        copyright_text = img.get("copyright", "")
-        title = copyright_text.split("(©")[0].strip()
-        if slug in entries:
-            entries[slug].update({"date": date_str, "title": title, "bing_url": uhd_url})
+def index_by_name(entries):
+    names = defaultdict(list)
+    for slug in entries:
+        names[base_name(slug)].append(slug)
+    return names
+
+
+def add_photo(entries, names, market, day, title, url):
+    """Add one day's photo, or note the region if the gallery already has that photo.
+
+    A title that is not in English is also kept in title_local; tagging then
+    replaces title with a translation.
+    """
+    slug = slug_from_bing_url(url)
+    region = market.split("-")[-1]
+    is_us = region == "US"
+    english = market.startswith("en-") or market == "ROW"
+
+    entry = entries.get(slug)
+    if not entry:
+        # Bing gives each region its own ID for the same photo, but the name is shared.
+        same = [entries[s] for s in names[base_name(slug)]]
+        if is_us:
+            same = [e for e in same if "US" not in regions_of(e)]
+        if same:
+            entry = max(same, key=lambda e: e["date"])
         else:
-            entries[slug] = {"date": date_str, "title": title, "bing_url": uhd_url}
-        count += 1
-    print(f"  Merged {count} entries from Bing API")
+            entry = entries[slug] = {"date": day, "title": title, "bing_url": url, "regions": [region]}
+            if not english:
+                entry["title_local"] = title
+            names[base_name(slug)].append(slug)
+
+    if is_us:
+        entry["date"] = day
+    if english and (is_us or entry["title"] == entry.get("title_local")):
+        entry["title"] = title
+    entry["regions"] = sorted({region, *regions_of(entry)})
+
+
+def merge_bing_api(entries):
+    names = index_by_name(entries)
+    for market in BING_MARKETS:
+        # Bing has no feed called ROW; it sends its "rest of world" photos to Australia.
+        feed = "en-AU" if market == "ROW" else market
+        try:
+            data = fetch_json(BING_API_URL + feed, timeout=30)
+        except Exception as exc:
+            print(f"Warning: Bing API fetch failed for {market} ({exc}), continuing without it")
+            continue
+        count = 0
+        for img in data.get("images", []):
+            uhd_url = BING_BASE + RES_RE.sub("_UHD.jpg", img.get("url", ""))
+            uhd_url = uhd_url.split(".jpg")[0] + ".jpg"  # strip trailing query params
+            if not slug_from_bing_url(uhd_url) or not img.get("fullstartdate"):
+                continue
+            day = local_day(img["fullstartdate"])
+            add_photo(entries, names, market, day, title_from_copyright(img.get("copyright", "")), uhd_url)
+            count += 1
+        print(f"  Merged {count} entries from Bing API ({market})")
 
 
 def dedup(entries):
@@ -171,6 +228,8 @@ def dedup(entries):
         if len(slugs) <= 1:
             continue
         slugs.sort()
+        kept = entries[slugs[0]]
+        kept["regions"] = sorted({r for s in slugs for r in regions_of(entries[s])})
         for dup in slugs[1:]:
             del entries[dup]
             removed += 1
@@ -206,6 +265,7 @@ def build_search_index(entries):
         tags = entry.get("tags", {})
         parts = [
             entry.get("title") or slug,
+            entry.get("title_local") or "",
             " ".join(tags.get("subject", [])),
             tags.get("country") or "",
             tags.get("mood") or "",
@@ -226,6 +286,10 @@ def build_search_index(entries):
             "d": entry.get("date", ""),
             "u": entry["bing_url"],
         }
+        if entry.get("title_local"):
+            rec["tl"] = entry["title_local"]
+        if "US" not in regions_of(entry):
+            rec["r"] = regions_of(entry)
         if tags.get("country"):
             rec["co"] = tags["country"]
         if tags.get("subject"):
@@ -262,6 +326,7 @@ def build_browse_index(entries):
     by_mood = defaultdict(list)
     by_country = defaultdict(list)
     by_tod = defaultdict(list)
+    by_market = defaultdict(list)
     country_to_region = {}
 
     css_name_to_bucket = {}
@@ -273,6 +338,8 @@ def build_browse_index(entries):
     for idx, slug in enumerate(sorted_slugs):
         entry = entries[slug]
         tags = entry.get("tags", {})
+        for region in regions_of(entry):
+            by_market[region].append(idx)
         for s in tags.get("subject", []):
             by_subject[s].append(idx)
         sea = tags.get("season")
@@ -328,6 +395,8 @@ def build_browse_index(entries):
         "subject": dict(by_subject),
         "subject_counts": {s: len(idxs) for s, idxs in by_subject.items()},
     }
+    browse["market"] = dict(by_market)
+    browse["market_counts"] = {k: len(v) for k, v in by_market.items()}
     if by_season:
         browse["season"] = dict(by_season)
         browse["season_counts"] = {k: len(v) for k, v in by_season.items()}
@@ -385,10 +454,10 @@ def main():
     clone_gh_pages()
     entries = load_metadata()
     purge_invalid(entries)
-    try:
-        merge_bing_api(entries)
-    except Exception as exc:
-        print(f"Warning: Bing API fetch failed ({exc}), continuing with existing data")
+    if "--backfill" in sys.argv:
+        import backfill
+        backfill.run(entries)
+    merge_bing_api(entries)
     dedup(entries)
     print(f"Total gallery entries: {len(entries)}")
 

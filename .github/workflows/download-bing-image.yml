@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 8 * * *'
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: Import older and regional photos (only needed once)
+        type: boolean
+        default: false
 
 jobs:
   update-gallery:
@@ -20,7 +25,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - run: python3 build_gallery.py
+      - run: python3 build_gallery.py ${{ inputs.backfill && '--backfill' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

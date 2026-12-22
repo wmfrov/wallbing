@@ -9,6 +9,7 @@ from unittest import mock
 
 from PIL import Image
 
+import backfill
 import build_gallery
 import color_extract
 import gallery_common
@@ -87,13 +88,70 @@ class TestBuildSafety(unittest.TestCase):
         api = {"images": [{
             "urlbase": "/th?id=OHR.Casa_EN-US123",
             "url": "/th?id=OHR.Casa_EN-US123_1920x1080.jpg&rf=x.jpg&pid=hp",
-            "startdate": "20261220",
+            "fullstartdate": "202612200800",
             "copyright": "Casa do Penedo (House of the Rock) in Portugal (© Someone/Getty Images)",
         }]}
         entries = {}
         with mock.patch.object(build_gallery, "fetch_json", return_value=api):
             build_gallery.merge_bing_api(entries)
         self.assertEqual(entries["Casa_EN-US123_UHD"]["title"], "Casa do Penedo (House of the Rock) in Portugal")
+
+
+class TestRegions(unittest.TestCase):
+    URL = "https://www.bing.com/th?id=OHR.{}_UHD.jpg"
+
+    def _add(self, entries, market, day, title, image):
+        names = build_gallery.index_by_name(entries)
+        build_gallery.add_photo(entries, names, market, day, title, self.URL.format(image))
+
+    def test_local_day_uses_the_regions_own_date(self):
+        self.assertEqual(build_gallery.local_day("202612210800"), "2026-12-21")  # US
+        self.assertEqual(build_gallery.local_day("202612211500"), "2026-12-22")  # Japan
+
+    def test_same_photo_in_another_region_is_listed_once(self):
+        entries = {}
+        self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
+        self._add(entries, "en-GB", "2026-12-20", "Fox", "Fox_EN-GB2")
+        self._add(entries, "en-US", "2026-12-21", "Red fox", "Fox_EN-US3")
+        self.assertEqual(list(entries), ["Fox_JA-JP1_UHD"])
+        entry = entries["Fox_JA-JP1_UHD"]
+        self.assertEqual(entry["regions"], ["GB", "JP", "US"])
+        self.assertEqual((entry["date"], entry["title"], entry["title_local"]), ("2026-12-21", "Red fox", "狐"))
+
+    def test_regional_copy_keeps_us_date_and_title(self):
+        entries = {"Fox_EN-US1_UHD": {"date": "2026-12-20", "title": "Red fox", "bing_url": self.URL.format("Fox_EN-US1")}}
+        self._add(entries, "de-DE", "2026-12-21", "Fuchs", "Fox_DE-DE2")
+        entry = entries["Fox_EN-US1_UHD"]
+        self.assertEqual((entry["date"], entry["title"], entry["regions"]), ("2026-12-20", "Red fox", ["DE", "US"]))
+
+    def test_daily_feed_does_not_undo_a_translated_title(self):
+        entries = {}
+        self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
+        raw = {"subject": ["animal"], "title_en": "Fox"}
+        with mock.patch.object(tag_images, "download_thumbnail", return_value=b"x"), \
+                mock.patch("color_extract.extract_palette", return_value=[]), \
+                mock.patch.object(tag_images, "call_openai", return_value=raw) as call:
+            tag_images.tag_untagged_entries(entries, "key", progress_file=None)
+        self.assertTrue(call.call_args.args[-1])
+        self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
+        self.assertEqual(entries["Fox_JA-JP1_UHD"]["title"], "Fox")
+        self.assertEqual(entries["Fox_JA-JP1_UHD"]["title_local"], "狐")
+
+    def test_backfill_corrects_dates_and_adds_only_live_photos(self):
+        entries = {"Fox_EN-US1_UHD": {"date": "2021-07-05", "title": "Fox", "bing_url": self.URL.format("Fox_EN-US1")}}
+        rows = [
+            ("en-US", "2021-07-04", "Red fox", "OHR.Fox_EN-US1"),
+            ("en-US", "2019-01-01", "Owl", "OHR.Owl_EN-US2"),
+            ("de-DE", "2021-07-04", "Fuchs", "OHR.Fox_DE-DE3"),
+            ("de-DE", "2022-01-01", "Weg", "OHR.Gone_DE-DE4"),
+        ]
+        live = {"OHR.Owl_EN-US2": "https://www.bing.com/th?id=OHR.Owl_EN-US2_1920x1080.jpg", "OHR.Gone_DE-DE4": None}
+        with mock.patch.object(backfill, "collect", return_value=rows), \
+                mock.patch.object(backfill, "live_url", side_effect=live.__getitem__):
+            backfill.run(entries)
+        self.assertEqual(sorted(entries), ["Fox_EN-US1_UHD", "Owl_EN-US2_1920x1080"])
+        self.assertEqual(entries["Fox_EN-US1_UHD"]["date"], "2021-07-04")
+        self.assertEqual(entries["Fox_EN-US1_UHD"]["regions"], ["DE", "US"])
 
 
 class TestBuildOutputs(unittest.TestCase):
