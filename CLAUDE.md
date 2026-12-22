@@ -29,6 +29,7 @@ python3 -m unittest discover -s tests -v
 # Build gallery (+ tag untagged images when OPENAI_API_KEY is set) and push to gh-pages
 python3 build_gallery.py
 python3 build_gallery.py --no-tag  # skip tagging even if OPENAI_API_KEY is set
+python3 build_gallery.py --backfill  # also import older and regional photos (one-time)
 
 # Standalone tagging (optional; normally runs inside build_gallery.py)
 python3 tag_images.py              # local only
@@ -43,13 +44,14 @@ python3 enrich_tags.py --push      # all + push
 
 ### Data Flow
 
-GitHub Actions runs daily at 08:17 UTC: `build_gallery.py` clones `gh-pages` → fetches Bing API → merges into `metadata.json` → tags any untagged entries via `tag_images.tag_untagged_entries()` (concurrent thumbnail download, Pillow color extraction, and GPT-4o-mini vision) → copies `static/` assets and generates `catalog.json`, `search.json`, and `browse.json` → pushes once to `gh-pages`.
+GitHub Actions runs daily at 08:17 UTC: `build_gallery.py` clones `gh-pages` → fetches each region's Bing feed (`BING_MARKETS`) → merges into `metadata.json` → tags any untagged entries via `tag_images.tag_untagged_entries()` (concurrent thumbnail download, Pillow color extraction, and GPT-4o-mini vision) → copies `static/` assets and generates `catalog.json`, `search.json`, and `browse.json` → pushes once to `gh-pages`.
 
 ### Key Files
 
 | File | Role |
 |---|---|
 | `build_gallery.py` | Core build: fetches Bing API, merges metadata, runs tagging when `OPENAI_API_KEY` is set, copies `static/` assets, and generates JSON indexes |
+| `backfill.py` | One-time import (`--backfill`, or the `backfill` input on the workflow): reads image IDs from public archives pinned to a commit, keeps the ones Bing still serves (June 2018 on), and corrects existing US dates. Delete after it has run |
 | `static/index.html`, `static/style.css`, `static/app.js` | Standalone gallery frontend with lazy 48-card rendering, live counts, URL sync, sort, random wallpaper, and lightbox |
 | `tag_images.py` | AI tagging via GPT-4o-mini vision + parallel color extraction (`tag_untagged_entries()`, resumable via `tags_progress.json`) |
 | `color_extract.py` | Extracts 5 dominant colors via Pillow median-cut quantization; holds `CSS_COLORS` (138 colors) and `COLOR_BUCKETS` (16 buckets) |
@@ -72,6 +74,10 @@ The gallery JS supports: multi-dimensional filtering (AND across dimensions, OR 
 ### Color System
 
 16 color buckets (Red, Coral, Orange, Gold, Yellow, Lime, Green, Emerald, Teal, Cyan, Sky, Blue, Purple, Pink, Brown, Gray) defined in `COLOR_BUCKETS` in `color_extract.py`, covering all 138 CSS named colors in `CSS_COLORS`.
+
+### Regions
+
+Bing gives each region its own image ID for the same photo but shares the name, so `add_photo()` matches on `base_name()` and records every region that showed it in `regions` (no field means US only). US dates win over regional ones. Photos never shown in the US keep their regional ID as the slug. Non-English titles are stored in `title_local`, and tagging replaces `title` with an English translation.
 
 ### Tag Schema (per image in metadata.json)
 
