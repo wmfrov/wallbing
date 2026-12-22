@@ -3,7 +3,7 @@
 
   var BATCH_SIZE = 48;
   var THUMB_RE = /(_UHD\.jpg|_\d+x\d+\.jpg)/i;
-  var DIMS = ['subject', 'mood', 'season', 'tod', 'country', 'color_bucket'];
+  var DIMS = ['subject', 'mood', 'season', 'tod', 'country', 'market', 'color_bucket'];
 
   var subjectOrder = [
     'landscape', 'mountain', 'ocean', 'lake', 'river', 'forest',
@@ -11,6 +11,10 @@
     'animal', 'bird', 'flower', 'garden', 'farm', 'snow', 'ice', 'aurora', 'two_animals'
   ];
   var subjectLabels = { two_animals: 'Two animals' };
+  var marketLabels = {
+    US: 'United States', CA: 'Canada', GB: 'United Kingdom', IN: 'India', DE: 'Germany',
+    FR: 'France', IT: 'Italy', ES: 'Spain', BR: 'Brazil', JP: 'Japan', CN: 'China', ROW: 'Rest of world'
+  };
   var todOrder = ['dawn', 'day', 'dusk', 'night'];
   var seasonOrder = ['spring', 'summer', 'autumn', 'winter'];
 
@@ -61,6 +65,7 @@
     season: {},
     tod: {},
     country: {},
+    market: {},
     color_bucket: {}
   };
 
@@ -79,6 +84,11 @@
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
     });
+  }
+
+  function dateLabel(rec) {
+    if (!rec.r) return rec.d || '';
+    return rec.d + ' \u00b7 ' + rec.r.map(function(m) { return marketLabels[m] || m; }).join(', ');
   }
 
   function hasActiveFilters() {
@@ -287,7 +297,7 @@
 
     var dateSpan = document.createElement('span');
     dateSpan.className = 'card-date';
-    dateSpan.textContent = rec.d || '';
+    dateSpan.textContent = rec.r && rec.r.length > 3 ? rec.d + ' \u00b7 ' + rec.r.length + ' regions' : dateLabel(rec);
     a.appendChild(dateSpan);
 
     card.appendChild(a);
@@ -385,6 +395,13 @@
         return { value: s, label: s + ' (' + b.tod_counts[s] + ')' };
       });
       buildFilterGroup('Time of day', todItems, 'tod', activeFilters.tod);
+    }
+
+    if (b.market_counts && Object.keys(b.market_counts).length > 1) {
+      var marketItems = Object.keys(marketLabels).filter(function(m) { return b.market_counts[m]; }).map(function(m) {
+        return { value: m, label: marketLabels[m] + ' (' + b.market_counts[m] + ')' };
+      });
+      buildFilterGroup('Shown in', marketItems, 'market', activeFilters.market);
     }
 
     buildGeoDropdown(b);
@@ -657,7 +674,8 @@
     lbImg.src = rec.u;
     lbImg.alt = rec.t || rec.s;
     lbTitle.textContent = rec.t || rec.s;
-    lbDate.textContent = rec.d || '';
+    lbDate.textContent = dateLabel(rec);
+    lbDl.textContent = '\u2193 Download' + (/_UHD\./.test(rec.u) ? ' UHD' : '');
     lbDl.href = rec.u;
 
     lbTags.innerHTML = '';
@@ -851,7 +869,7 @@
     browseIndex = results[1];
     catalog.forEach(function(rec, idx) {
       slugToIdx.set(rec.s, idx);
-      titleTexts.push(fold([rec.t, rec.d, rec.co, (rec.sub || []).join(' '), rec.mood, rec.sea].join(' ')));
+      titleTexts.push(fold([rec.t, rec.tl, rec.d, rec.co, (rec.sub || []).join(' '), rec.mood, rec.sea].join(' ')));
     });
     searchInput.disabled = false;
     searchInput.placeholder = 'Refine by keyword\u2026';
