@@ -233,6 +233,7 @@ def push_to_ghpages(metadata):
     build_gallery.DEPLOY_DIR = deploy
     build_gallery.build_index(metadata)
     build_gallery.build_search_index(metadata)
+    build_gallery.build_browse_index(metadata)
     build_gallery.DEPLOY_DIR = old_deploy
 
     git = lambda *a: subprocess.run(

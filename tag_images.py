@@ -26,7 +26,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from gallery_common import SUBJECT_VOCAB, THUMB_RE, ssl_context, thumb_url
+from gallery_common import SUBJECT_VOCAB, normalize_tag_values, ssl_context, thumb_url
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROGRESS_FILE = os.path.join(SCRIPT_DIR, "tags_progress.json")
@@ -197,6 +197,7 @@ def validate_tags(raw):
     for field in ("season", "country", "region", "time_of_day", "mood", "ai_description", "search_text"):
         val = raw.get(field)
         tags[field] = val if isinstance(val, str) else None
+    normalize_tag_values(tags)
 
     kw = raw.get("keywords", [])
     tags["keywords"] = [str(k) for k in kw][:20] if isinstance(kw, list) else []
@@ -279,13 +280,11 @@ def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
 
     def _tag_one(slug_entry):
         slug, entry = slug_entry
-        palette = []
         thumb_data = download_thumbnail(entry["bing_url"], slug)
-        if thumb_data:
-            try:
-                palette = extract_palette(thumb_data)
-            except Exception:
-                pass
+        if not thumb_data:
+            # Tagged entries are never revisited, so leave it untagged to retry next run.
+            raise RuntimeError("thumbnail unavailable")
+        palette = extract_palette(thumb_data)
         thumb = thumb_url(entry["bing_url"])
         title = entry.get("title") or slug
         api_desc = entry.get("description")
