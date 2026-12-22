@@ -1,6 +1,6 @@
 # wallbing
 
-This is a gallery of Bing's image of the day that updates itself. It has 2,000+ photos going back to February 2021 (there are some missing days, mostly in 2022 and 2023), and it picks up the new one every night.
+This is a gallery of Bing's image of the day that updates itself. It has 5,000+ photos going back to June 2018, including ones that Bing only showed in other countries, and it picks up the new ones every night.
 
 [Take a look at the gallery here](https://wmfrov.github.io/wallbing/)
 
@@ -8,9 +8,9 @@ This is a gallery of Bing's image of the day that updates itself. It has 2,000+ 
 
 You can search for things like "coral reef", "red bridge", or "snowy village", and it will usually find matches even when those words aren't in the photo's title. You can also search by date, so `2024-03` shows you everything from March 2024.
 
-If you'd rather browse, you can filter by color, subject, mood, season, time of day, and location. Picking two moods shows photos that match either one, and picking a mood and a season shows photos that match both.
+If you'd rather browse, you can filter by color, subject, mood, season, time of day, location, and which country Bing showed the photo in. Picking two moods shows photos that match either one, and picking a mood and a season shows photos that match both.
 
-Click a photo to see it full size and download the UHD version. The arrow keys move between photos, R picks a random one, and clicking one of the color swatches finds other photos with similar colors. The URL updates as you go, so you can send someone a link to a specific photo or search.
+Click a photo to see it full size and download the UHD version (some of the older ones only come in 1080p). The arrow keys move between photos, R picks a random one, and clicking one of the color swatches finds other photos with similar colors. The URL updates as you go, so you can send someone a link to a specific photo or search.
 
 If you want to download the wallpapers to your computer instead, I have a separate project for that: [wallbing-fetcher](https://github.com/wmfrov/wallbing-fetcher)
 
@@ -18,7 +18,7 @@ If you want to download the wallpapers to your computer instead, I have a separa
 
 A GitHub Action runs every day at 08:17 UTC, checks Bing for new photos, and publishes the site to the `gh-pages` branch. There's no server and no database, it's just static files on GitHub Pages.
 
-GPT-4o mini looks at each new photo and writes the tags and search terms, so expect it to get the occasional country or season wrong. The colors don't use AI, they're pulled straight from the image with Pillow.
+GPT-4o mini looks at each new photo and writes the tags and search terms, and it translates titles that aren't in English, so expect it to get the occasional country or season wrong. The colors don't use AI, they're pulled straight from the image with Pillow.
 
 None of the photos are stored in this repo. They all load from Bing, so if Bing ever takes one down, it will disappear from the gallery too.
 
@@ -46,5 +46,7 @@ There's more detail on the data files and how everything fits together in [CLAUD
 ## About the photos
 
 The photos belong to Microsoft/Bing and the photographers who took them, not me. They're here for personal, non-commercial use, and this project only links to them on Bing's CDN.
+
+Bing only lists its last 8 days, so I found the older photos through archives kept by [zigou23](https://github.com/zigou23/Bing-Daily-Wallpaper), [npanuhin](https://github.com/npanuhin/Bing-Wallpaper-Archive), and [Zhu-junwei](https://github.com/Zhu-junwei/bing-wallpaper-archive).
 
 The code is under the [MIT License](LICENSE), but that doesn't cover the photos.
