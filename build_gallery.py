@@ -464,6 +464,7 @@ def main():
     api_key = os.environ.get("OPENAI_API_KEY", "")
     if api_key and "--no-tag" not in sys.argv:
         import tag_images
+        tag_images.translate_titles(entries, api_key)
         tag_images.tag_untagged_entries(entries, api_key)
 
     normalize_tags(entries)

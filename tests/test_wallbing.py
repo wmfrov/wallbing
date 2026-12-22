@@ -127,15 +127,28 @@ class TestRegions(unittest.TestCase):
     def test_daily_feed_does_not_undo_a_translated_title(self):
         entries = {}
         self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
-        raw = {"subject": ["animal"], "title_en": "Fox"}
-        with mock.patch.object(tag_images, "download_thumbnail", return_value=b"x"), \
-                mock.patch("color_extract.extract_palette", return_value=[]), \
-                mock.patch.object(tag_images, "call_openai", return_value=raw) as call:
-            tag_images.tag_untagged_entries(entries, "key", progress_file=None)
-        self.assertTrue(call.call_args.args[-1])
+        reply = {"titles": [{"number": 0, "english": "Fox"}]}
+        with mock.patch.object(tag_images, "post_chat", return_value=reply) as call:
+            tag_images.translate_titles(entries, "key")
+            tag_images.translate_titles(entries, "key")
+        call.assert_called_once()
         self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
         self.assertEqual(entries["Fox_JA-JP1_UHD"]["title"], "Fox")
         self.assertEqual(entries["Fox_JA-JP1_UHD"]["title_local"], "狐")
+
+    def test_untranslated_titles_are_retried_and_unchanged_ones_are_not(self):
+        entries = {}
+        self._add(entries, "es-ES", "2026-12-20", "Sevilla", "Seville_ES-ES1")
+        self._add(entries, "ja-JP", "2026-12-20", "狐", "Fox_JA-JP1")
+        self._add(entries, "en-GB", "2026-12-20", "Owl", "Owl_EN-GB1")
+        with mock.patch.object(tag_images, "post_chat", side_effect=[
+            {"titles": [{"number": 0, "english": "Sevilla"}]}, OSError("down"),
+        ]) as call:
+            tag_images.translate_titles(entries, "key")
+            tag_images.translate_titles(entries, "key")
+        self.assertEqual(call.call_args.args[1]["messages"][1]["content"], "0. 狐")
+        self.assertEqual(entries["Fox_JA-JP1_UHD"]["title"], "狐")
+        self.assertNotIn("title_checked", entries["Fox_JA-JP1_UHD"])
 
     def test_backfill_corrects_dates_and_adds_only_live_photos(self):
         entries = {"Fox_EN-US1_UHD": {"date": "2021-07-05", "title": "Fox", "bing_url": self.URL.format("Fox_EN-US1")}}
