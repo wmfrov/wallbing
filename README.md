@@ -1,35 +1,50 @@
 # wallbing
 
-A browsable gallery of every Bing image of the day, updated automatically and hosted on GitHub Pages.
+This is a gallery of Bing's image of the day that updates itself. It has 2,000+ photos going back to February 2021 (there are some missing days, mostly in 2022 and 2023), and it picks up the new one every night.
 
-**[View the gallery](https://wmfrov.github.io/wallbing/)**
+[Take a look at the gallery here](https://wmfrov.github.io/wallbing/)
 
-## Gallery
+## What you can do with it
 
-2,000+ wallpapers from February 2021 to today, with a new image added daily. Every image is analyzed by AI to enable:
+You can search for things like "coral reef", "red bridge", or "snowy village", and it will usually find matches even when those words aren't in the photo's title. You can also search by date, so `2024-03` shows you everything from March 2024.
 
-- **Filter by subject** -- landscape, animal, architecture, ocean, snow, aurora, and more
-- **Filter by color** -- 16-color spectrum grid to browse by dominant palette color
-- **Filter by location** -- searchable dropdown grouped by continent
-- **Filter by mood, season, time of day** -- multi-dimensional AND filtering
-- **Freeform search** -- search for "coral reef", "red bridge", or "snowy village" and find matches even when those words aren't in the original title
-- **Full-res viewing** -- click any image for a UHD lightbox with palette swatches and download
+If you'd rather browse, you can filter by color, subject, mood, season, time of day, and location. Picking two moods shows photos that match either one, and picking a mood and a season shows photos that match both.
 
-All images are served from Bing's CDN. Nothing is hosted in this repo.
+Click a photo to see it full size and download the UHD version. The arrow keys move between photos, R picks a random one, and clicking one of the color swatches finds other photos with similar colors. The URL updates as you go, so you can send someone a link to a specific photo or search.
 
-For downloading Bing wallpapers locally, see [wallbing-fetcher](https://github.com/wmfrov/wallbing-fetcher).
+If you want to download the wallpapers to your computer instead, I have a separate project for that: [wallbing-fetcher](https://github.com/wmfrov/wallbing-fetcher)
 
-## Setup
+## How it works
 
-1. Push the repo to GitHub.
-2. **Settings > Pages > Source** > branch `gh-pages`.
-3. Add an `OPENAI_API_KEY` repository secret for automatic image tagging.
-4. Run the workflow from the **Actions** tab, or wait for the daily schedule.
+A GitHub Action runs every day at 08:17 UTC, checks Bing for new photos, and publishes the site to the `gh-pages` branch. There's no server and no database, it's just static files on GitHub Pages.
 
-## Image disclaimer
+GPT-4o mini looks at each new photo and writes the tags and search terms, so expect it to get the occasional country or season wrong. The colors don't use AI, they're pulled straight from the image with Pillow.
 
-All images are the property of Microsoft/Bing and their respective photographers, provided for personal non-commercial use. This project links to them on Bing's CDN and does not host or redistribute any images.
+None of the photos are stored in this repo. They all load from Bing, so if Bing ever takes one down, it will disappear from the gallery too.
 
-## License
+## Running your own
 
-[MIT License](LICENSE)
+1. Fork the repo. Uncheck "Copy the `main` branch only" if you want to keep all of the existing photos. Otherwise you'll start with the last 8 days, because that's all we ask Bing for.
+2. Add an `OPENAI_API_KEY` repository secret. This is optional, but without it new photos won't get any tags or colors, so they won't show up when you use the filters.
+3. Open the Actions tab, enable workflows, and run "Update Bing wallpaper gallery". Scheduled workflows are off by default in a fork, so make sure this one is enabled if you want the daily updates.
+4. Once that finishes, go to Settings > Pages and set it to deploy from the `gh-pages` branch.
+
+## Working on the code
+
+The build scripts are Python and the site is plain HTML, CSS, and JavaScript in `static/`. To set it up and run the tests:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+Just be careful with `build_gallery.py`, because it isn't a local preview. It pushes to `gh-pages` when it's done, so running it with a real token updates the live site.
+
+There's more detail on the data files and how everything fits together in [CLAUDE.md](CLAUDE.md).
+
+## About the photos
+
+The photos belong to Microsoft/Bing and the photographers who took them, not me. They're here for personal, non-commercial use, and this project only links to them on Bing's CDN.
+
+The code is under the [MIT License](LICENSE), but that doesn't cover the photos.
