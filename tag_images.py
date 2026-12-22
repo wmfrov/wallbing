@@ -71,6 +71,28 @@ Prioritize breadth of vocabulary over prose quality.
 Return ONLY valid JSON, no markdown fences."""
 
 
+TRANSLATE_BATCH = 25
+TRANSLATE_PROMPT = """\
+You translate photo titles for a wallpaper gallery into natural English. \
+Use the usual English names for places and species. Return every title with its \
+number. If a title is already in English, return it unchanged."""
+TRANSLATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "titles": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"number": {"type": "integer"}, "english": {"type": "string"}},
+                "required": ["number", "english"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["titles"],
+    "additionalProperties": False,
+}
+
 SSL_CTX = ssl_context()
 
 
@@ -128,7 +150,7 @@ def download_thumbnail(bing_url, slug):
 # ── OpenAI API ────────────────────────────────────────────────────────────
 
 
-def call_openai(api_key, image_url, title, api_description=None, translate=False):
+def call_openai(api_key, image_url, title, api_description=None):
     user_content = [
         {
             "type": "image_url",
@@ -144,13 +166,8 @@ def call_openai(api_key, image_url, title, api_description=None, translate=False
             "type": "text",
             "text": f"Background description: {api_description}",
         })
-    if translate:
-        user_content.append({
-            "type": "text",
-            "text": 'Also include "title_en": the title translated into natural English.',
-        })
 
-    body = json.dumps({
+    return post_chat(api_key, {
         "model": MODEL,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
@@ -159,11 +176,14 @@ def call_openai(api_key, image_url, title, api_description=None, translate=False
         "response_format": {"type": "json_object"},
         "max_tokens": 800,
         "temperature": 0.3,
-    }).encode()
+    })
 
+
+def post_chat(api_key, body):
+    """Send a chat request and return the parsed JSON reply."""
     req = urllib.request.Request(
         OPENAI_URL,
-        data=body,
+        data=json.dumps(body).encode(),
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
@@ -261,6 +281,50 @@ def push_to_ghpages(metadata):
         print("No changes to push")
 
 
+def translate_titles(metadata, api_key):
+    """Translate regional titles into English in place; title_local keeps the original.
+
+    Titles that fail or are missing from the reply are retried on the next run.
+    """
+    todo = [e for e in metadata.values()
+            if e.get("title_local") == e["title"] and not e.get("title_checked")]
+    if not todo:
+        return
+    batches = [todo[i:i + TRANSLATE_BATCH] for i in range(0, len(todo), TRANSLATE_BATCH)]
+
+    def _translate(batch):
+        reply = post_chat(api_key, {
+            "model": MODEL,
+            "messages": [
+                {"role": "system", "content": TRANSLATE_PROMPT},
+                {"role": "user", "content": "\n".join(f"{n}. {e['title_local']}" for n, e in enumerate(batch))},
+            ],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "titles", "strict": True, "schema": TRANSLATE_SCHEMA},
+            },
+            "temperature": 0,
+        })
+        return {t["number"]: t["english"].strip() for t in reply["titles"]}
+
+    checked = changed = 0
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(_translate, batch): batch for batch in batches}
+        for fut in as_completed(futures):
+            try:
+                english = fut.result()
+            except Exception as exc:
+                print(f"  ERROR translating titles: {exc}")
+                continue
+            for n, entry in enumerate(futures[fut]):
+                if english.get(n):
+                    entry["title"] = english[n]
+                    entry["title_checked"] = True  # some titles are the same in English
+                    checked += 1
+                    changed += entry["title"] != entry["title_local"]
+    print(f"Translated titles: {checked}/{len(todo)} checked, {changed} changed")
+
+
 def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
     """Tag all untagged entries in metadata in-place (parallel thumbnail + color + OpenAI).
 
@@ -293,8 +357,7 @@ def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
         thumb = thumb_url(entry["bing_url"])
         title = entry.get("title") or slug
         api_desc = entry.get("description")
-        translate = entry.get("title_local") == title
-        raw_tags = call_openai(api_key, thumb, title, api_desc, translate)
+        raw_tags = call_openai(api_key, thumb, title, api_desc)
         return slug, raw_tags, palette
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
@@ -306,9 +369,6 @@ def tag_untagged_entries(metadata, api_key, progress_file=PROGRESS_FILE):
                 tags = validate_tags(raw_tags)
                 if tags:
                     tags["color_palette"] = palette
-                    title_en = raw_tags.get("title_en")
-                    if "title_local" in entry and isinstance(title_en, str) and title_en.strip():
-                        entry["title"] = title_en.strip()
                     metadata[slug]["tags"] = tags
                     progress[slug] = tags
                     completed += 1

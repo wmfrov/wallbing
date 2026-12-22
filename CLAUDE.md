@@ -77,7 +77,7 @@ The gallery JS supports: multi-dimensional filtering (AND across dimensions, OR 
 
 ### Regions
 
-Bing gives each region its own image ID for the same photo but shares the name, so `add_photo()` matches on `base_name()` and records every region that showed it in `regions` (no field means US only). US dates win over regional ones. Photos never shown in the US keep their regional ID as the slug. Non-English titles are stored in `title_local`, and tagging replaces `title` with an English translation.
+Bing gives each region its own image ID for the same photo but shares the name, so `add_photo()` matches on `base_name()` and records every region that showed it in `regions` (no field means US only). US dates win over regional ones. Photos never shown in the US keep their regional ID as the slug. Non-English titles are stored in `title_local`, and `tag_images.translate_titles()` replaces `title` with an English translation. `title_checked` marks the ones already done, since some titles are the same in English.
 
 ### Tag Schema (per image in metadata.json)
 
