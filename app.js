@@ -31,6 +31,7 @@
 
   var lb = document.getElementById('lightbox');
   var lbImgWrap = lb.querySelector('.lb-img-wrap');
+  var lbClose = lb.querySelector('.lb-close');
   var lbImg = document.getElementById('lb-img');
   var lbTitle = document.getElementById('lb-title');
   var lbDate = document.getElementById('lb-date');
@@ -39,7 +40,10 @@
   var lbPalette = document.getElementById('lb-palette');
 
   var catalog = [];
+  var titleTexts = [];
   var searchTexts = null;
+  var linkedSlug = null;
+  var lastFocus = null;
   var slugToIdx = new Map();
   var browseIndex = null;
   var visibleIndices = [];
@@ -62,6 +66,19 @@
 
   function thumbUrl(bingUrl) {
     return bingUrl.replace(THUMB_RE, '_400x240.jpg');
+  }
+
+  function fold(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\u00f8/g, 'o').replace(/\u0142/g, 'l').replace(/\u00df/g, 'ss').replace(/\u00e6/g, 'ae');
+  }
+
+  function getJson(url) {
+    // Revalidate so the index files always come from the same build (browse.json refers to catalog positions).
+    return fetch(url, { cache: 'no-cache' }).then(function(r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
   }
 
   function hasActiveFilters() {
@@ -130,13 +147,15 @@
 
   function syncUrl() {
     var params = new URLSearchParams();
-    var q = (searchInput.value || '').trim();
-    if (q) params.set('q', q);
-    if (sortSelect.value && sortSelect.value !== 'newest') params.set('sort', sortSelect.value);
-    DIMS.forEach(function(dim) {
-      var keys = Object.keys(activeFilters[dim]);
-      if (keys.length) params.set(dim, keys.join(','));
-    });
+    if (!similarityMode) {
+      var q = (searchInput.value || '').trim();
+      if (q) params.set('q', q);
+      if (sortSelect.value && sortSelect.value !== 'newest') params.set('sort', sortSelect.value);
+      DIMS.forEach(function(dim) {
+        var keys = Object.keys(activeFilters[dim]);
+        if (keys.length) params.set(dim, keys.join(','));
+      });
+    }
     if (currentLbPos >= 0 && visibleIndices[currentLbPos] !== undefined) {
       params.set('img', catalog[visibleIndices[currentLbPos]].s);
     }
@@ -157,18 +176,37 @@
       var raw = params.get(dim);
       if (!raw) return;
       raw.split(',').forEach(function(val) {
-        if (val) activeFilters[dim][val] = true;
+        if (browseIndex[dim] && browseIndex[dim][val]) activeFilters[dim][val] = true;
       });
     });
     syncFilterControlClasses();
     applyFilters(false);
 
     var imgSlug = params.get('img');
-    if (imgSlug && slugToIdx.has(imgSlug)) {
-      var targetIdx = slugToIdx.get(imgSlug);
-      var pos = visibleIndices.indexOf(targetIdx);
-      if (pos >= 0) openLightbox(pos);
+    if (!slugToIdx.has(imgSlug)) return;
+    var pos = visibleIndices.indexOf(slugToIdx.get(imgSlug));
+    if (pos >= 0) openLightbox(pos);
+    else if (q) linkedSlug = imgSlug;
+    else openOutsideResults(imgSlug);
+  }
+
+  function openOutsideResults(slug) {
+    resetAll(true);
+    openLightbox(visibleIndices.indexOf(slugToIdx.get(slug)));
+  }
+
+  function onSearchReady() {
+    var openIdx = currentLbPos >= 0 ? visibleIndices[currentLbPos] : null;
+    if ((searchInput.value || '').trim() && !similarityMode) {
+      applyFilters(false);
+      if (openIdx !== null) currentLbPos = Math.max(0, visibleIndices.indexOf(openIdx));
     }
+    if (linkedSlug && openIdx === null) {
+      var pos = visibleIndices.indexOf(slugToIdx.get(linkedSlug));
+      if (pos >= 0) openLightbox(pos);
+      else openOutsideResults(linkedSlug);
+    }
+    linkedSlug = null;
   }
 
   // ── Stats ──────────────────────────────────────────────────────────────
@@ -265,6 +303,11 @@
     }
     gridEl.appendChild(frag);
     renderedCount = end;
+    // The observer only fires on changes, so re-arm it in case the sentinel is still in view.
+    if (observer) {
+      observer.unobserve(sentinelEl);
+      observer.observe(sentinelEl);
+    }
   }
 
   function renderVisibleGrid() {
@@ -276,8 +319,9 @@
     renderNextBatch();
   }
 
+  var observer = null;
   if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
+    observer = new IntersectionObserver(function(entries) {
       if (entries.some(function(e) { return e.isIntersecting; })) {
         renderNextBatch();
       }
@@ -430,7 +474,8 @@
       header.setAttribute('data-region', region);
       listEl.appendChild(header);
       regionMap[region].forEach(function(c) {
-        var opt = document.createElement('div');
+        var opt = document.createElement('button');
+        opt.type = 'button';
         opt.className = 'geo-option';
         opt.setAttribute('data-country', c.name);
         opt.setAttribute('data-region', region);
@@ -470,11 +515,16 @@
     document.addEventListener('click', function(e) {
       if (!ddWrap.contains(e.target)) dd.classList.remove('open');
     });
+    ddWrap.addEventListener('keydown', function(e) {
+      if (e.key !== 'Escape') return;
+      dd.classList.remove('open');
+      trigger.focus();
+    });
     geoSearch.addEventListener('input', function() {
-      var q = geoSearch.value.toLowerCase();
+      var q = fold(geoSearch.value);
       var visibleRegions = {};
       listEl.querySelectorAll('.geo-option').forEach(function(opt) {
-        var name = opt.getAttribute('data-country').toLowerCase();
+        var name = fold(opt.getAttribute('data-country'));
         var show = !q || name.indexOf(q) >= 0;
         opt.style.display = show ? '' : 'none';
         if (show) visibleRegions[opt.getAttribute('data-region')] = true;
@@ -512,15 +562,20 @@
     return asc;
   }
 
+  // Match whole words; fall back to word beginnings when a term matches nothing (e.g. half-typed words).
+  function termRegex(term, texts) {
+    var prefix = '(?:^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var whole = new RegExp(prefix + '(?![a-z0-9])');
+    return texts.some(function(t) { return whole.test(t); }) ? whole : new RegExp(prefix);
+  }
+
   function applyFilters(shouldSyncUrl) {
     similarityMode = null;
     simBanner.classList.remove('show');
 
-    var q = (searchInput.value || '').trim().toLowerCase();
-    var terms = q ? q.split(/\s+/) : [];
-    var regexes = terms.map(function(t) {
-      return new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-    });
+    var q = fold((searchInput.value || '').trim());
+    var texts = searchTexts || titleTexts;
+    var regexes = (q ? q.split(/\s+/) : []).map(function(t) { return termRegex(t, texts); });
 
     // Build an integer index Set for each active dimension (OR within, AND across)
     var dimSets = [];
@@ -549,16 +604,8 @@
       }
       if (!ok) continue;
       if (regexes.length > 0) {
-        var text;
-        if (searchTexts && searchTexts[idx] !== undefined) {
-          text = searchTexts[idx];
-        } else {
-          var rec = catalog[idx];
-          text = ((rec.t || '') + ' ' + (rec.d || '') + ' ' + (rec.co || '') + ' ' +
-            (rec.sub ? rec.sub.join(' ') : '') + ' ' + (rec.mood || '') + ' ' + (rec.sea || '')).toLowerCase();
-        }
         for (var r = 0; r < regexes.length; r++) {
-          if (!regexes[r].test(text)) { ok = false; break; }
+          if (!regexes[r].test(texts[idx])) { ok = false; break; }
         }
       }
       if (ok) visibleIndices.push(idx);
@@ -625,8 +672,10 @@
     lbPalette.innerHTML = '';
     if (rec.cp && rec.cp.length) {
       rec.cp.forEach(function(c) {
-        var sw = document.createElement('div');
+        var sw = document.createElement('button');
+        sw.type = 'button';
         sw.className = 'lb-palette-swatch';
+        sw.setAttribute('aria-label', 'Find photos similar in color to ' + c.name);
         sw.style.background = c.hex;
         sw.title = c.name + ' (' + Math.round(c.w * 100) + '%)';
         sw.addEventListener('click', function(e) {
@@ -638,14 +687,27 @@
       });
     }
 
-    lb.classList.add('show');
+    if (!lb.classList.contains('show')) {
+      lastFocus = document.activeElement;
+      setBackgroundInert(true);
+      lb.classList.add('show');
+      lbClose.focus();
+    }
     document.body.style.overflow = 'hidden';
     preloadAdjacent(pos);
     syncUrl();
   }
 
+  function setBackgroundInert(inert) {
+    Array.from(document.body.children).forEach(function(el) {
+      if (el !== lb) el.inert = inert;
+    });
+  }
+
   function closeLightbox() {
     lb.classList.remove('show');
+    setBackgroundInert(false);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
     lbImgWrap.classList.remove('loading');
     lbImg.src = '';
     document.body.style.overflow = '';
@@ -667,7 +729,34 @@
     openLightbox(pos);
   }
 
-  lb.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  // The photos are on another domain, where browsers ignore the link's download attribute.
+  lbDl.addEventListener('click', function(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (lbDl.classList.contains('busy')) return;
+    var rec = catalog[visibleIndices[currentLbPos]];
+    var label = lbDl.textContent;
+    lbDl.classList.add('busy');
+    lbDl.textContent = 'Downloading\u2026';
+    fetch(rec.u).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function(blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = rec.s + '.jpg';
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 60000);
+    }).catch(function() {
+      window.open(rec.u, '_blank');
+    }).then(function() {
+      lbDl.classList.remove('busy');
+      lbDl.textContent = label;
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
   document.getElementById('lb-prev').addEventListener('click', function(e) { e.stopPropagation(); navigateLightbox(-1); });
   document.getElementById('lb-next').addEventListener('click', function(e) { e.stopPropagation(); navigateLightbox(1); });
   document.getElementById('lb-random').addEventListener('click', function(e) { e.stopPropagation(); openRandomWallpaper(); });
@@ -676,6 +765,7 @@
 
   document.addEventListener('keydown', function(e) {
     if (!lb.classList.contains('show')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape') closeLightbox();
     else if (e.key === 'ArrowLeft') navigateLightbox(-1);
     else if (e.key === 'ArrowRight') navigateLightbox(1);
@@ -734,6 +824,7 @@
     simLabel.textContent = 'Showing images similar in color to ' + colorName;
     simBanner.classList.add('show');
     renderVisibleGrid();
+    syncUrl();
   }
 
   document.getElementById('similarity-clear').addEventListener('click', function() {
@@ -753,12 +844,15 @@
   });
 
   Promise.all([
-    fetch('catalog.json').then(function(r) { return r.json(); }),
-    fetch('browse.json').then(function(r) { return r.json(); })
+    getJson('catalog.json'),
+    getJson('browse.json')
   ]).then(function(results) {
     catalog = results[0];
     browseIndex = results[1];
-    catalog.forEach(function(rec, idx) { slugToIdx.set(rec.s, idx); });
+    catalog.forEach(function(rec, idx) {
+      slugToIdx.set(rec.s, idx);
+      titleTexts.push(fold([rec.t, rec.d, rec.co, (rec.sub || []).join(' '), rec.mood, rec.sea].join(' ')));
+    });
     searchInput.disabled = false;
     searchInput.placeholder = 'Refine by keyword\u2026';
     computeBaseStats(browseIndex);
@@ -767,13 +861,13 @@
     initFromUrl();
 
     // Lazy-load full-text search index in the background without blocking first paint
-    fetch('search.json')
-      .then(function(r) { return r.json(); })
+    getJson('search.json')
       .then(function(texts) {
-        searchTexts = texts;
-        if ((searchInput.value || '').trim()) applyFilters(false);
+        if (texts.length !== catalog.length) return;
+        searchTexts = texts.map(function(t, idx) { return fold(t + ' ' + catalog[idx].d); });
       })
-      .catch(function() {});
+      .catch(function() {})
+      .then(onSearchReady);
   }).catch(function() {
     searchInput.placeholder = 'Failed to load gallery data';
   });

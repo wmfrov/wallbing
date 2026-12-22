@@ -5759,7 +5759,7 @@
         "mountain"
       ],
       "season": null,
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Central Anatolia",
       "time_of_day": "dawn",
       "mood": "mystical",
@@ -9604,7 +9604,7 @@
         "garden"
       ],
       "season": "spring",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Southeast Europe",
       "time_of_day": "day",
       "mood": "vibrant",
@@ -10166,7 +10166,7 @@
         "flower"
       ],
       "season": "spring",
-      "country": "Hawaii",
+      "country": "United States",
       "region": "Pacific Islands",
       "time_of_day": "day",
       "mood": "vibrant",
@@ -25220,7 +25220,7 @@
         "ocean"
       ],
       "season": "winter",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Southeast Europe",
       "time_of_day": "day",
       "mood": "serene",
@@ -28026,7 +28026,7 @@
         "animal"
       ],
       "season": "autumn",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Central Europe",
       "time_of_day": "day",
       "mood": "serene",
@@ -34063,7 +34063,7 @@
         "flower"
       ],
       "season": "spring",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Moravia",
       "time_of_day": "day",
       "mood": "serene",
@@ -41421,7 +41421,7 @@
         "mountain"
       ],
       "season": "winter",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Central Europe",
       "time_of_day": "day",
       "mood": "mystical",
@@ -43379,7 +43379,7 @@
         "snow"
       ],
       "season": "winter",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Central Europe",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -45682,7 +45682,7 @@
         "forest"
       ],
       "season": "autumn",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Bohemian Switzerland",
       "time_of_day": null,
       "mood": "vibrant",
@@ -48527,7 +48527,7 @@
         "landscape"
       ],
       "season": null,
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Cappadocia",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -69095,7 +69095,7 @@
         "cave"
       ],
       "season": "spring",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Anatolia",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -76384,7 +76384,7 @@
       "country": "Madagascar",
       "region": null,
       "time_of_day": null,
-      "mood": "playful",
+      "mood": null,
       "ai_description": "The image features a playful infant ring-tailed lemur, showcasing its distinctive large eyes and soft fur. The lemur is engaged in a charming activity, tugging at its own tail, which is a crucial part of its development. In the background, the blurred outlines of other lemurs can be seen, indicating a social environment. The texture of the lemur's fur contrasts with the smoothness of its tail, emphasizing its playful nature. The overall scene captures the essence of early lemur life in Madagascar.",
       "search_text": "Explore the playful behavior of the ring-tailed lemur, a unique animal native to Madagascar. This adorable infant engages in tail tugging, an essential skill for balance and coordination. Discover the social dynamics of these primates, known for their female-dominated groups and distinctive communication methods. Learn about their habitat in dry forests and the challenges they face due to habitat loss. Perfect for wildlife enthusiasts and those interested in primate behavior.",
       "keywords": [
@@ -86400,7 +86400,7 @@
         "animal"
       ],
       "season": "winter",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Ankara",
       "time_of_day": "night",
       "mood": "mystical",
@@ -86892,7 +86892,7 @@
         "landscape"
       ],
       "season": "winter",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Eastern Anatolia",
       "time_of_day": "dusk",
       "mood": "mystical",
@@ -88507,9 +88507,9 @@
         "forest"
       ],
       "season": "winter",
-      "country": "null",
-      "region": "null",
-      "time_of_day": "null",
+      "country": null,
+      "region": null,
+      "time_of_day": null,
       "mood": "serene",
       "ai_description": "The image features a Eurasian red squirrel standing in a snowy landscape, showcasing its distinctive winter fur and tufted ears. In the foreground, the squirrel is surrounded by bright red berries and a small cache of food, highlighting its foraging behavior. The background consists of a tree trunk partially covered in snow, creating a serene winter atmosphere. The snow adds a soft texture to the scene, contrasting with the vibrant colors of the berries and the squirrel's fur.",
       "search_text": "Explore the beauty of the Eurasian red squirrel in winter, a striking animal known for its tufted ears and vibrant fur. This image captures the essence of wildlife in snowy forests, showcasing the squirrel's foraging habits and its role in the ecosystem. Perfect for nature lovers, this scene highlights the importance of squirrels in forest regeneration and their adaptability in various environments, including urban and suburban settings.",
@@ -93757,7 +93757,7 @@
         "city"
       ],
       "season": null,
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Western Asia",
       "time_of_day": null,
       "mood": "serene",
@@ -99087,7 +99087,7 @@
         "city"
       ],
       "season": "autumn",
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Anatolia",
       "time_of_day": "dawn",
       "mood": "serene",
@@ -105892,8 +105892,8 @@
         "snow"
       ],
       "season": "spring",
-      "country": "null",
-      "region": "null",
+      "country": null,
+      "region": null,
       "time_of_day": "day",
       "mood": "serene",
       "ai_description": "In the foreground, a great tit bird hovers gracefully above vibrant yellow crocuses that are emerging from a blanket of snow. The bird's plumage features a striking combination of yellow, black, and green, with its wings spread wide, showcasing intricate feather patterns. The crocuses, resilient and colorful, stand out against the white snow, signaling the arrival of spring. The scene is bright and clear, capturing a moment of natural beauty and renewal in a serene winter landscape.",
@@ -106938,7 +106938,7 @@
         "animal"
       ],
       "season": "autumn",
-      "country": "Czech Republic",
+      "country": "Czechia",
       "region": "Central Europe",
       "time_of_day": "day",
       "mood": "serene",
@@ -121207,7 +121207,7 @@
       "season": "winter",
       "country": "Canada",
       "region": "North America",
-      "time_of_day": "null",
+      "time_of_day": null,
       "mood": "cozy",
       "ai_description": "The image features two twin polar bear cubs nestled together in a snow den, showcasing their soft, fluffy white fur. The surrounding snow creates a serene and tranquil atmosphere, emphasizing the cozy nature of their slumber. The cubs are curled up, with their heads tucked in, creating a heartwarming scene. The background is a smooth expanse of white snow, highlighting the purity and coldness of their Arctic habitat.",
       "search_text": "Explore the adorable scene of twin polar bear cubs sleeping in a snow den in Wapusk National Park, Manitoba, Canada. This image captures the essence of winter wildlife, showcasing the vulnerability and beauty of polar bears in their natural habitat. Perfect for those interested in Arctic animals, conservation efforts, and the serene beauty of snowy landscapes. Discover more about these magnificent creatures and their role in the ecosystem.",
@@ -128389,7 +128389,7 @@
         "bird"
       ],
       "season": null,
-      "country": "USA",
+      "country": "United States",
       "region": "Central Florida",
       "time_of_day": "day",
       "mood": "serene",
@@ -128522,7 +128522,7 @@
         "forest"
       ],
       "season": "spring",
-      "country": "USA",
+      "country": "United States",
       "region": "Southeast USA",
       "time_of_day": "dawn",
       "mood": "serene",
@@ -129979,7 +129979,7 @@
         "flower"
       ],
       "season": "spring",
-      "country": "USA",
+      "country": "United States",
       "region": "Southwest",
       "time_of_day": "dawn",
       "mood": "serene",
@@ -132454,7 +132454,7 @@
         "animal"
       ],
       "season": "spring",
-      "country": "USA",
+      "country": "United States",
       "region": "Southeast USA",
       "time_of_day": "day",
       "mood": "serene",
@@ -135728,7 +135728,7 @@
         "forest"
       ],
       "season": "autumn",
-      "country": "USA",
+      "country": "United States",
       "region": "Western United States",
       "time_of_day": "day",
       "mood": "serene",
@@ -136196,7 +136196,7 @@
         "forest"
       ],
       "season": "autumn",
-      "country": "USA",
+      "country": "United States",
       "region": "Alaska",
       "time_of_day": "day",
       "mood": "serene",
@@ -136329,7 +136329,7 @@
         "landscape"
       ],
       "season": "autumn",
-      "country": "USA",
+      "country": "United States",
       "region": "California",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -138062,7 +138062,7 @@
         "lake"
       ],
       "season": "autumn",
-      "country": "USA",
+      "country": "United States",
       "region": "Southeast USA",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -138263,7 +138263,7 @@
         "animal"
       ],
       "season": "autumn",
-      "country": "USA",
+      "country": "United States",
       "region": "Southwest",
       "time_of_day": "dusk",
       "mood": "serene",
@@ -140935,7 +140935,7 @@
         "architecture"
       ],
       "season": null,
-      "country": "T\u00fcrkiye",
+      "country": "Turkey",
       "region": "Mediterranean",
       "time_of_day": "dusk",
       "mood": "dramatic",
