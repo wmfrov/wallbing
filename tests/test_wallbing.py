@@ -2,8 +2,11 @@ import io
 import json
 import os
 import ssl
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
+
 from PIL import Image
 
 import build_gallery
@@ -57,6 +60,40 @@ class TestGalleryCommonAndHelpers(unittest.TestCase):
         build_gallery.purge_invalid(entries)
         build_gallery.dedup(entries)
         self.assertEqual(list(entries.keys()), ["Fox_EN-US100_UHD"])
+
+
+class TestBuildSafety(unittest.TestCase):
+    def _clone(self, url, deploy):
+        with mock.patch.object(build_gallery, "DEPLOY_DIR", deploy), \
+                mock.patch.object(build_gallery, "repo_url", return_value=url):
+            build_gallery.clone_gh_pages()
+
+    def test_clone_failure_stops_instead_of_starting_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deploy = os.path.join(tmp, "deploy")
+            with self.assertRaises(SystemExit):
+                self._clone(os.path.join(tmp, "unreachable.git"), deploy)
+            self.assertFalse(os.path.exists(os.path.join(deploy, ".git")))
+
+    def test_missing_branch_still_starts_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            remote = os.path.join(tmp, "remote.git")
+            deploy = os.path.join(tmp, "deploy")
+            subprocess.run(["git", "init", "--bare", remote], check=True, capture_output=True)
+            self._clone(remote, deploy)
+            self.assertTrue(os.path.exists(os.path.join(deploy, ".git")))
+
+    def test_bing_title_keeps_parentheses(self):
+        api = {"images": [{
+            "urlbase": "/th?id=OHR.Casa_EN-US123",
+            "url": "/th?id=OHR.Casa_EN-US123_1920x1080.jpg&rf=x.jpg&pid=hp",
+            "startdate": "20261220",
+            "copyright": "Casa do Penedo (House of the Rock) in Portugal (© Someone/Getty Images)",
+        }]}
+        entries = {}
+        with mock.patch.object(build_gallery, "fetch_json", return_value=api):
+            build_gallery.merge_bing_api(entries)
+        self.assertEqual(entries["Casa_EN-US123_UHD"]["title"], "Casa do Penedo (House of the Rock) in Portugal")
 
 
 class TestBuildOutputs(unittest.TestCase):
@@ -146,6 +183,26 @@ class TestTagValidation(unittest.TestCase):
         cleaned = tag_images.validate_tags(raw)
         self.assertEqual(cleaned["subject"], ["ocean", "landscape", "mountain"])
         self.assertEqual(len(cleaned["keywords"]), 20)
+
+    def test_null_strings_aliases_and_unknown_values_are_cleaned(self):
+        tags = {"country": "null", "season": "winter", "time_of_day": "null", "mood": "playful", "region": "Alps"}
+        gallery_common.normalize_tag_values(tags)
+        self.assertEqual(
+            tags, {"country": None, "season": "winter", "time_of_day": None, "mood": None, "region": "Alps"},
+        )
+        for alias, country in gallery_common.COUNTRY_ALIASES.items():
+            tags = {"country": alias}
+            gallery_common.normalize_tag_values(tags)
+            self.assertEqual(tags["country"], country)
+            self.assertIn(country, gallery_common.COUNTRY_TO_CONTINENT)
+
+    def test_missing_thumbnail_leaves_entry_untagged_for_retry(self):
+        entries = {"Fox_EN-US1_UHD": {"title": "Fox", "bing_url": "https://example.com/Fox_UHD.jpg"}}
+        with mock.patch.object(tag_images, "download_thumbnail", return_value=None), \
+                mock.patch.object(tag_images, "call_openai") as call:
+            self.assertEqual(tag_images.tag_untagged_entries(entries, "key", progress_file=None), (0, 1))
+        call.assert_not_called()
+        self.assertNotIn("tags", entries["Fox_EN-US1_UHD"])
 
 
 if __name__ == "__main__":

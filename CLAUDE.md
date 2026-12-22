@@ -53,7 +53,7 @@ GitHub Actions runs daily at 08:17 UTC: `build_gallery.py` clones `gh-pages` →
 | `static/index.html`, `static/style.css`, `static/app.js` | Standalone gallery frontend with lazy 48-card rendering, live counts, URL sync, sort, random wallpaper, and lightbox |
 | `tag_images.py` | AI tagging via GPT-4o-mini vision + parallel color extraction (`tag_untagged_entries()`, resumable via `tags_progress.json`) |
 | `color_extract.py` | Extracts 5 dominant colors via Pillow median-cut quantization; holds `CSS_COLORS` (138 colors) and `COLOR_BUCKETS` (16 buckets) |
-| `gallery_common.py` | Shared constants and helpers (`THUMB_RE`, `thumb_url`, `SUBJECT_VOCAB`, `ssl_context`) |
+| `gallery_common.py` | Shared constants and helpers (`THUMB_RE`, `thumb_url`, `SUBJECT_VOCAB`, `ssl_context`), plus tag cleanup (`normalize_tag_values`, `COUNTRY_ALIASES`) and `COUNTRY_TO_CONTINENT` for the location dropdown |
 | `enrich_tags.py` | One-time batch re-tagging script with improved prompts |
 | `tests/test_wallbing.py` | Unit tests for color coverage, helpers, dedup/purge, output index consistency, and tag validation |
 
@@ -67,7 +67,7 @@ GitHub Actions runs daily at 08:17 UTC: `build_gallery.py` clones `gh-pages` →
 
 ### Frontend
 
-The gallery JS supports: multi-dimensional filtering (AND across dimensions, OR within) with collapsible filter panel, instant initial render from `catalog.json` + background-loaded full-text search from `search.json`, live filtered result counts, empty state with reset, Newest/Oldest/Shuffle sort, URL query sync, 16-cell color spectrum grid, color similarity search (Euclidean RGB distance), geo dropdown grouped by region, and lightbox with clickable tags, palette swatches, UHD preloading, mobile swipe, and random wallpaper (`R`).
+The gallery JS supports: multi-dimensional filtering (AND across dimensions, OR within) with collapsible filter panel, instant initial render from `catalog.json` + background-loaded full-text search from `search.json`, live filtered result counts, empty state with reset, Newest/Oldest/Shuffle sort, URL query sync, 16-cell color spectrum grid, color similarity search (Euclidean RGB distance), geo dropdown grouped by continent, and lightbox with clickable tags, palette swatches, UHD preloading, mobile swipe, and random wallpaper (`R`).
 
 ### Color System
 

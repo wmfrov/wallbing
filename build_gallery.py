@@ -21,7 +21,7 @@ import sys
 import urllib.request
 
 from color_extract import COLOR_BUCKETS
-from gallery_common import THUMB_RE, thumb_url
+from gallery_common import COUNTRY_TO_CONTINENT, normalize_tag_values
 
 BING_API_URL = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US"
 BING_BASE = "https://www.bing.com"
@@ -70,6 +70,14 @@ def clone_gh_pages():
         capture_output=True, text=True,
     )
     if result.returncode != 0:
+        # Starting fresh ends in a force-push, so only do it when the branch is
+        # confirmed missing (exit code 2), never on a network or auth failure.
+        probe = subprocess.run(
+            ["git", "ls-remote", "--exit-code", "--heads", url, "gh-pages"],
+            capture_output=True, text=True,
+        )
+        if probe.returncode != 2:
+            sys.exit("ERROR: could not clone gh-pages; stopping so the existing gallery is not overwritten")
         print("gh-pages branch not found, will create orphan")
         subprocess.run(["git", "init", DEPLOY_DIR], check=True, capture_output=True)
         subprocess.run(
@@ -104,6 +112,12 @@ def purge_invalid(entries):
         print(f"  Purged {len(invalid)} entries with invalid slugs")
 
 
+def normalize_tags(entries):
+    for entry in entries.values():
+        if entry.get("tags"):
+            normalize_tag_values(entry["tags"])
+
+
 def save_metadata(entries):
     path = os.path.join(DEPLOY_DIR, "metadata.json")
     with open(path, "w") as f:
@@ -132,7 +146,7 @@ def merge_bing_api(entries):
         if startdate and len(startdate) >= 8:
             date_str = f"{startdate[:4]}-{startdate[4:6]}-{startdate[6:8]}"
         copyright_text = img.get("copyright", "")
-        title = copyright_text.split("(")[0].strip() if copyright_text else ""
+        title = copyright_text.split("(©")[0].strip()
         if slug in entries:
             entries[slug].update({"date": date_str, "title": title, "bing_url": uhd_url})
         else:
@@ -270,9 +284,7 @@ def build_browse_index(entries):
         co = tags.get("country")
         if co:
             by_country[co].append(idx)
-            region = tags.get("region")
-            if region and co not in country_to_region:
-                country_to_region[co] = region
+            country_to_region[co] = COUNTRY_TO_CONTINENT.get(co, "Other")
         tod = tags.get("time_of_day")
         if tod and tod != "null":
             by_tod[tod].append(idx)
@@ -385,6 +397,7 @@ def main():
         import tag_images
         tag_images.tag_untagged_entries(entries, api_key)
 
+    normalize_tags(entries)
     save_metadata(entries)
     build_index(entries)
     build_search_index(entries)
