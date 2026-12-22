@@ -297,7 +297,7 @@
 
     var dateSpan = document.createElement('span');
     dateSpan.className = 'card-date';
-    dateSpan.textContent = dateLabel(rec);
+    dateSpan.textContent = rec.r && rec.r.length > 3 ? rec.d + ' \u00b7 ' + rec.r.length + ' regions' : dateLabel(rec);
     a.appendChild(dateSpan);
 
     card.appendChild(a);
