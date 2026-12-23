@@ -358477,87 +358477,6 @@
     },
     "title_checked": true
   },
-  "HolidayNeddick_JA-JP6725330333_UHD": {
-    "date": "2026-12-22",
-    "title": "Holiday lights on Cape Neddick Light in York, Maine",
-    "bing_url": "https://www.bing.com/th?id=OHR.HolidayNeddick_JA-JP6725330333_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "IT",
-      "JP",
-      "US"
-    ],
-    "title_local": ": \u30af\u30ea\u30b9\u30de\u30b9\u306e\u30a4\u30eb\u30df\u30cd\u30fc\u30b7\u30e7\u30f3\u306b\u5f69\u3089\u308c\u305f\u30b1\u30fc\u30d7\u30fb\u30cd\u30c7\u30a3\u30c3\u30af\u706f\u53f0\u3001\u30e8\u30fc\u30af\u3001\u30e1\u30a4\u30f3\u5dde\u3001\u30a2\u30e1\u30ea\u30ab",
-    "tags": {
-      "subject": [
-        "architecture",
-        "ocean",
-        "snow"
-      ],
-      "season": "winter",
-      "country": "United States",
-      "region": "Northeast",
-      "time_of_day": "night",
-      "mood": "cozy",
-      "ai_description": "The image features the Cape Neddick Light, a picturesque lighthouse illuminated with festive lights against a snowy backdrop. In the foreground, the rocky coastline is partially covered in snow, enhancing the winter atmosphere. The lighthouse stands tall with its red and white stripes, while nearby buildings, including a charming house and a small red shed, add to the cozy scene. The night sky is deep blue, contrasting beautifully with the warm lights of the structures.",
-      "search_text": "Explore the beauty of Cape Neddick Light in York, Maine, adorned with festive lights during winter nights. This iconic lighthouse stands on a snowy coastline, surrounded by charming architecture including a white house and a red shed. Perfect for those searching for cozy winter scenes, holiday decorations, and stunning ocean views. Ideal for photography enthusiasts and travelers looking for picturesque landmarks in the Northeast USA.",
-      "keywords": [
-        "Cape Neddick Light",
-        "lighthouse",
-        "Maine",
-        "USA",
-        "snow",
-        "architecture",
-        "night",
-        "cozy",
-        "holiday lights",
-        "ocean",
-        "winter",
-        "rocky coastline",
-        "red shed",
-        "white house",
-        "festive",
-        "landmark",
-        "beacon",
-        "seascape",
-        "illuminated",
-        "building"
-      ],
-      "color_palette": [
-        {
-          "hex": "#1C328D",
-          "name": "midnight blue",
-          "w": 0.45
-        },
-        {
-          "hex": "#0B113D",
-          "name": "midnight blue",
-          "w": 0.19
-        },
-        {
-          "hex": "#3C4087",
-          "name": "dark slate blue",
-          "w": 0.13
-        },
-        {
-          "hex": "#26286A",
-          "name": "midnight blue",
-          "w": 0.12
-        },
-        {
-          "hex": "#A587A1",
-          "name": "rosy brown",
-          "w": 0.12
-        }
-      ]
-    }
-  },
   "TheGreatHeat2024_ZH-CN6033129823_UHD": {
     "date": "2024-07-22",
     "title": "Giant panda on a tree, Chengdu, Sichuan Province, China",
@@ -383566,7 +383485,17 @@
     "title": "The Dome restaurant in Edinburgh, Scotland",
     "bing_url": "https://www.bing.com/th?id=OHR.EdinburghHoliday_JA-JP6913335352_UHD.jpg",
     "regions": [
-      "JP"
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
     ],
     "title_local": "\u30a8\u30c7\u30a3\u30f3\u30d0\u30e9\u306e\u30ec\u30b9\u30c8\u30e9\u30f3\u300c\u30b6\u30fb\u30c9\u30fc\u30e0\u300d\u3001\u30b9\u30b3\u30c3\u30c8\u30e9\u30f3\u30c9",
     "title_checked": true,
@@ -383628,6 +383557,227 @@
           "hex": "#A1928A",
           "name": "rosy brown",
           "w": 0.11
+        }
+      ]
+    }
+  },
+  "HolidayNeddick_EN-US2663088849_UHD": {
+    "date": "2026-12-22",
+    "title": "Holiday lights on Cape Neddick Light in York, Maine",
+    "bing_url": "https://www.bing.com/th?id=OHR.HolidayNeddick_EN-US2663088849_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "architecture",
+        "ocean",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "United States",
+      "region": "Northeast",
+      "time_of_day": "night",
+      "mood": "serene",
+      "ai_description": "The image features the Cape Neddick Light, a picturesque lighthouse located on a rocky outcrop. The lighthouse is adorned with festive holiday lights, illuminating the structure against the deep blue night sky. In the foreground, snow blankets the ground, creating a tranquil winter scene. Nearby, a small red building adds a pop of color, complementing the white of the lighthouse and the surrounding snow. The ocean reflects the soft glow of the lights, enhancing the serene atmosphere.",
+      "search_text": "Explore the stunning Cape Neddick Light in York, Maine, beautifully illuminated with holiday lights during winter nights. This iconic lighthouse stands on a rocky outcrop, surrounded by snow and the ocean. Perfect for those seeking serene coastal architecture and festive winter scenes, this image captures the essence of a tranquil holiday atmosphere. Ideal for searches related to lighthouses, winter landscapes, and holiday decorations.",
+      "keywords": [
+        "Cape Neddick Light",
+        "lighthouse",
+        "Maine",
+        "holiday lights",
+        "winter",
+        "snow",
+        "ocean",
+        "architecture",
+        "building",
+        "night",
+        "serene",
+        "coastal",
+        "landmark",
+        "red building",
+        "festive",
+        "rocky outcrop",
+        "illumination",
+        "scenic",
+        "frozen",
+        "seascape"
+      ],
+      "color_palette": [
+        {
+          "hex": "#1C328D",
+          "name": "midnight blue",
+          "w": 0.45
+        },
+        {
+          "hex": "#0B113D",
+          "name": "midnight blue",
+          "w": 0.19
+        },
+        {
+          "hex": "#3C4087",
+          "name": "dark slate blue",
+          "w": 0.13
+        },
+        {
+          "hex": "#26286A",
+          "name": "midnight blue",
+          "w": 0.12
+        },
+        {
+          "hex": "#A587A1",
+          "name": "rosy brown",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  "IcelandBraided_ROW8722177099_UHD": {
+    "date": "2026-12-23",
+    "title": "Braided glacial rivers flowing in Iceland",
+    "bing_url": "https://www.bing.com/th?id=OHR.IcelandBraided_ROW8722177099_UHD.jpg",
+    "regions": [
+      "ROW"
+    ],
+    "tags": {
+      "subject": [
+        "river",
+        "landscape"
+      ],
+      "season": null,
+      "country": "Iceland",
+      "region": "Northern Europe",
+      "time_of_day": null,
+      "mood": "serene",
+      "ai_description": "The image showcases a stunning view of braided glacial rivers flowing through a landscape in Iceland. The rivers exhibit a unique pattern, with multiple channels weaving together, creating a striking visual effect. The water appears a vibrant blue, contrasting with the darker, earthy tones of the surrounding land. In the background, the landscape features a mix of green and brown hues, indicative of the natural terrain. The overall scene conveys a sense of tranquility and natural beauty.",
+      "search_text": "Explore the beauty of braided glacial rivers in Iceland, showcasing unique water patterns and stunning landscapes. This serene view captures the vibrant blue waters flowing through the natural terrain, with winding channels that create a breathtaking visual effect. Ideal for nature lovers and those interested in geological formations, this image represents the tranquil essence of Iceland's rivers and landscapes.",
+      "keywords": [
+        "braided river",
+        "glacial river",
+        "Iceland",
+        "landscape",
+        "blue water",
+        "natural terrain",
+        "flowing water",
+        "serene",
+        "winding",
+        "earth tones",
+        "river channels",
+        "nature",
+        "landform",
+        "geological formation",
+        "water patterns",
+        "tranquil",
+        "outdoor",
+        "scenic",
+        "topography",
+        "wildlife"
+      ],
+      "color_palette": [
+        {
+          "hex": "#33464F",
+          "name": "dark slate gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#122431",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#50656D",
+          "name": "dim gray",
+          "w": 0.22
+        },
+        {
+          "hex": "#7997A2",
+          "name": "light slate gray",
+          "w": 0.14
+        },
+        {
+          "hex": "#A3C0C0",
+          "name": "silver",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  "SantaStockings_JA-JP7101901944_UHD": {
+    "date": "2026-12-24",
+    "title": "Snow globes lined up at the Christmas market in Salzburg, Austria",
+    "bing_url": "https://www.bing.com/th?id=OHR.SantaStockings_JA-JP7101901944_UHD.jpg",
+    "regions": [
+      "JP"
+    ],
+    "title_local": "\u30b6\u30eb\u30c4\u30d6\u30eb\u30af\u306e\u30af\u30ea\u30b9\u30de\u30b9\u30de\u30fc\u30b1\u30c3\u30c8\u306b\u4e26\u3076\u30b9\u30ce\u30fc\u30c9\u30fc\u30e0\u3001\u30aa\u30fc\u30b9\u30c8\u30ea\u30a2",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "architecture"
+      ],
+      "season": "winter",
+      "country": "Austria",
+      "region": "Central Europe",
+      "time_of_day": "day",
+      "mood": "cozy",
+      "ai_description": "The image features a collection of beautifully crafted snow globes, each showcasing intricate holiday scenes. In the foreground, a snow globe depicts Santa Claus in a cozy setting, surrounded by festive decorations. The globes are adorned with colorful details, such as miniature trees and snowflakes, creating a whimsical atmosphere. The background reveals more globes, hinting at a festive market ambiance, filled with holiday cheer and decorations.",
+      "search_text": "Explore the enchanting world of snow globes, perfect for Christmas decorations and holiday gifts. These collectible items often feature Santa Claus, festive scenes, and intricate designs. Ideal for adding a cozy touch to your winter decor, these globes are popular at Christmas markets, especially in places like Salzburg, Austria. Discover the craftsmanship behind these charming ornaments and find the perfect addition to your holiday collection.",
+      "keywords": [
+        "snow globe",
+        "Christmas",
+        "Santa Claus",
+        "holiday decorations",
+        "miniature trees",
+        "festive",
+        "winter",
+        "Austria",
+        "Salzburg",
+        "cozy",
+        "market",
+        "decorative",
+        "collectible",
+        "whimsical",
+        "ornament",
+        "scene",
+        "celebration",
+        "tradition",
+        "architecture",
+        "craftsmanship"
+      ],
+      "color_palette": [
+        {
+          "hex": "#836C57",
+          "name": "dim gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#402F1E",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#744425",
+          "name": "saddle brown",
+          "w": 0.23
+        },
+        {
+          "hex": "#A3907E",
+          "name": "rosy brown",
+          "w": 0.14
+        },
+        {
+          "hex": "#CBC1B5",
+          "name": "silver",
+          "w": 0.13
         }
       ]
     }
