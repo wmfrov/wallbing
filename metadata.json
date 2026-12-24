@@ -160723,6 +160723,7 @@
       "IN",
       "IT",
       "JP",
+      "ROW",
       "US"
     ]
   },
@@ -383480,87 +383481,6 @@
     },
     "title_checked": true
   },
-  "EdinburghHoliday_JA-JP6913335352_UHD": {
-    "date": "2026-12-23",
-    "title": "The Dome restaurant in Edinburgh, Scotland",
-    "bing_url": "https://www.bing.com/th?id=OHR.EdinburghHoliday_JA-JP6913335352_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "CN",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "IT",
-      "JP",
-      "US"
-    ],
-    "title_local": "\u30a8\u30c7\u30a3\u30f3\u30d0\u30e9\u306e\u30ec\u30b9\u30c8\u30e9\u30f3\u300c\u30b6\u30fb\u30c9\u30fc\u30e0\u300d\u3001\u30b9\u30b3\u30c3\u30c8\u30e9\u30f3\u30c9",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "architecture",
-        "city"
-      ],
-      "season": null,
-      "country": "Scotland",
-      "region": "United Kingdom",
-      "time_of_day": "night",
-      "mood": "vibrant",
-      "ai_description": "The image showcases The Dome restaurant in Edinburgh, Scotland, illuminated at night. The grand architecture features classical elements with a prominent dome and intricate details. Decorative lights spiral around the columns, creating a festive atmosphere. The foreground includes a hint of outdoor seating, while the background reveals a dark sky, enhancing the vibrancy of the building's illumination.",
-      "search_text": "Explore the stunning architecture of The Dome restaurant in Edinburgh, Scotland, beautifully illuminated at night. This historic building features classical design elements and festive decorative lights, making it a vibrant landmark in the city. Perfect for those interested in nightlife, urban dining, and architectural beauty, The Dome offers a unique experience in the heart of Edinburgh.",
-      "keywords": [
-        "Dome",
-        "restaurant",
-        "Edinburgh",
-        "Scotland",
-        "architecture",
-        "night",
-        "illumination",
-        "classical",
-        "festive",
-        "building",
-        "outdoor seating",
-        "columns",
-        "decorative lights",
-        "historic",
-        "urban",
-        "landmark",
-        "nightlife",
-        "cityscape",
-        "vibrant"
-      ],
-      "color_palette": [
-        {
-          "hex": "#0D0805",
-          "name": "black",
-          "w": 0.28
-        },
-        {
-          "hex": "#5C4A42",
-          "name": "dark olive green",
-          "w": 0.23
-        },
-        {
-          "hex": "#33251D",
-          "name": "dark slate gray",
-          "w": 0.21
-        },
-        {
-          "hex": "#7D685F",
-          "name": "dim gray",
-          "w": 0.17
-        },
-        {
-          "hex": "#A1928A",
-          "name": "rosy brown",
-          "w": 0.11
-        }
-      ]
-    }
-  },
   "HolidayNeddick_EN-US2663088849_UHD": {
     "date": "2026-12-22",
     "title": "Holiday lights on Cape Neddick Light in York, Maine",
@@ -383713,10 +383633,20 @@
   },
   "SantaStockings_JA-JP7101901944_UHD": {
     "date": "2026-12-24",
-    "title": "Snow globes lined up at the Christmas market in Salzburg, Austria",
+    "title": "Snow globes at a Christmas market in Salzburg, Austria",
     "bing_url": "https://www.bing.com/th?id=OHR.SantaStockings_JA-JP7101901944_UHD.jpg",
     "regions": [
-      "JP"
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
     ],
     "title_local": "\u30b6\u30eb\u30c4\u30d6\u30eb\u30af\u306e\u30af\u30ea\u30b9\u30de\u30b9\u30de\u30fc\u30b1\u30c3\u30c8\u306b\u4e26\u3076\u30b9\u30ce\u30fc\u30c9\u30fc\u30e0\u3001\u30aa\u30fc\u30b9\u30c8\u30ea\u30a2",
     "title_checked": true,
@@ -383777,6 +383707,159 @@
         {
           "hex": "#CBC1B5",
           "name": "silver",
+          "w": 0.13
+        }
+      ]
+    }
+  },
+  "EdinburghHoliday_EN-US6050853867_UHD": {
+    "date": "2026-12-23",
+    "title": "The Dome restaurant in Edinburgh, Scotland",
+    "bing_url": "https://www.bing.com/th?id=OHR.EdinburghHoliday_EN-US6050853867_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "architecture",
+        "city"
+      ],
+      "season": "winter",
+      "country": "Scotland",
+      "region": "United Kingdom",
+      "time_of_day": "night",
+      "mood": "vibrant",
+      "ai_description": "The image showcases The Dome restaurant in Edinburgh, Scotland, beautifully illuminated at night. The grand neoclassical architecture features a prominent dome and intricate details, enhanced by festive lighting. Twinkling lights spiral down the columns, creating a striking visual effect against the dark sky. The foreground includes a hint of outdoor seating, suggesting a lively atmosphere during the winter season.",
+      "search_text": "Explore The Dome restaurant in Edinburgh, Scotland, known for its stunning neoclassical architecture and vibrant winter lighting. This iconic building features a grand dome and beautifully illuminated columns, making it a popular destination during the holiday season. Enjoy outdoor seating and a lively atmosphere in the heart of the city, perfect for festive celebrations and dining experiences. Discover the charm of Edinburgh's architectural gems and festive ambiance.",
+      "keywords": [
+        "The Dome",
+        "Edinburgh",
+        "Scotland",
+        "architecture",
+        "neoclassical",
+        "restaurant",
+        "night",
+        "winter",
+        "festive lights",
+        "illuminated",
+        "city",
+        "building",
+        "outdoor seating",
+        "grand",
+        "dome",
+        "columns",
+        "vibrant",
+        "holiday",
+        "celebration",
+        "urban"
+      ],
+      "color_palette": [
+        {
+          "hex": "#0D0805",
+          "name": "black",
+          "w": 0.28
+        },
+        {
+          "hex": "#5C4A42",
+          "name": "dark olive green",
+          "w": 0.23
+        },
+        {
+          "hex": "#33251D",
+          "name": "dark slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#7D685F",
+          "name": "dim gray",
+          "w": 0.17
+        },
+        {
+          "hex": "#A1928A",
+          "name": "rosy brown",
+          "w": 0.11
+        }
+      ]
+    }
+  },
+  "LittleReindeer_JA-JP1667260639_UHD": {
+    "date": "2026-12-25",
+    "title": "Winter Reindeer, Lapland, Finland",
+    "bing_url": "https://www.bing.com/th?id=OHR.LittleReindeer_JA-JP1667260639_UHD.jpg",
+    "regions": [
+      "JP"
+    ],
+    "title_local": "\u51ac\u306e\u30c8\u30ca\u30ab\u30a4\u3001\u30e9\u30c3\u30d7\u30e9\u30f3\u30c9\u5730\u65b9\u3001\u30d5\u30a3\u30f3\u30e9\u30f3\u30c9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "animal",
+        "snow",
+        "forest"
+      ],
+      "season": "winter",
+      "country": "Finland",
+      "region": "Lapland",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image features a reindeer standing in a snowy forest in Lapland, Finland. The foreground showcases the reindeer with a light gray coat, surrounded by snow-covered ground and birch trees. In the background, another reindeer is partially visible, blending into the snowy landscape. The scene is tranquil, with soft light filtering through the trees, creating a serene winter atmosphere. The snow adds a bright contrast to the dark tree trunks, enhancing the peacefulness of the setting.",
+      "search_text": "Explore the serene beauty of winter in Lapland, Finland, featuring reindeer in a snowy forest. This image captures the tranquility of wildlife in a cold, frozen landscape. Discover the charm of Rangifer tarandus, commonly known as reindeer, amidst birch trees and a blanket of snow. Perfect for nature lovers and those interested in winter wildlife photography, this scene embodies the peacefulness of the Finnish wilderness.",
+      "keywords": [
+        "reindeer",
+        "Rangifer tarandus",
+        "animal",
+        "Lapland",
+        "Finland",
+        "snow",
+        "forest",
+        "birch trees",
+        "winter",
+        "wildlife",
+        "serene",
+        "nature",
+        "cold",
+        "frozen",
+        "landscape",
+        "two reindeer",
+        "snow-covered",
+        "tranquil",
+        "outdoors",
+        "habitat"
+      ],
+      "color_palette": [
+        {
+          "hex": "#494F59",
+          "name": "dark slate gray",
+          "w": 0.25
+        },
+        {
+          "hex": "#7C8595",
+          "name": "light slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#A6B7CD",
+          "name": "light steel blue",
+          "w": 0.22
+        },
+        {
+          "hex": "#BACCE2",
+          "name": "light steel blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#C9DAEC",
+          "name": "gainsboro",
           "w": 0.13
         }
       ]
