@@ -383631,87 +383631,6 @@
       ]
     }
   },
-  "SantaStockings_JA-JP7101901944_UHD": {
-    "date": "2026-12-24",
-    "title": "Snow globes at a Christmas market in Salzburg, Austria",
-    "bing_url": "https://www.bing.com/th?id=OHR.SantaStockings_JA-JP7101901944_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "CN",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "IT",
-      "JP",
-      "US"
-    ],
-    "title_local": "\u30b6\u30eb\u30c4\u30d6\u30eb\u30af\u306e\u30af\u30ea\u30b9\u30de\u30b9\u30de\u30fc\u30b1\u30c3\u30c8\u306b\u4e26\u3076\u30b9\u30ce\u30fc\u30c9\u30fc\u30e0\u3001\u30aa\u30fc\u30b9\u30c8\u30ea\u30a2",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "architecture"
-      ],
-      "season": "winter",
-      "country": "Austria",
-      "region": "Central Europe",
-      "time_of_day": "day",
-      "mood": "cozy",
-      "ai_description": "The image features a collection of beautifully crafted snow globes, each showcasing intricate holiday scenes. In the foreground, a snow globe depicts Santa Claus in a cozy setting, surrounded by festive decorations. The globes are adorned with colorful details, such as miniature trees and snowflakes, creating a whimsical atmosphere. The background reveals more globes, hinting at a festive market ambiance, filled with holiday cheer and decorations.",
-      "search_text": "Explore the enchanting world of snow globes, perfect for Christmas decorations and holiday gifts. These collectible items often feature Santa Claus, festive scenes, and intricate designs. Ideal for adding a cozy touch to your winter decor, these globes are popular at Christmas markets, especially in places like Salzburg, Austria. Discover the craftsmanship behind these charming ornaments and find the perfect addition to your holiday collection.",
-      "keywords": [
-        "snow globe",
-        "Christmas",
-        "Santa Claus",
-        "holiday decorations",
-        "miniature trees",
-        "festive",
-        "winter",
-        "Austria",
-        "Salzburg",
-        "cozy",
-        "market",
-        "decorative",
-        "collectible",
-        "whimsical",
-        "ornament",
-        "scene",
-        "celebration",
-        "tradition",
-        "architecture",
-        "craftsmanship"
-      ],
-      "color_palette": [
-        {
-          "hex": "#836C57",
-          "name": "dim gray",
-          "w": 0.27
-        },
-        {
-          "hex": "#402F1E",
-          "name": "dark slate gray",
-          "w": 0.23
-        },
-        {
-          "hex": "#744425",
-          "name": "saddle brown",
-          "w": 0.23
-        },
-        {
-          "hex": "#A3907E",
-          "name": "rosy brown",
-          "w": 0.14
-        },
-        {
-          "hex": "#CBC1B5",
-          "name": "silver",
-          "w": 0.13
-        }
-      ]
-    }
-  },
   "EdinburghHoliday_EN-US6050853867_UHD": {
     "date": "2026-12-23",
     "title": "The Dome restaurant in Edinburgh, Scotland",
@@ -383794,10 +383713,21 @@
   },
   "LittleReindeer_JA-JP1667260639_UHD": {
     "date": "2026-12-25",
-    "title": "Winter Reindeer, Lapland, Finland",
+    "title": "Reindeer in winter, Lapland, Finland",
     "bing_url": "https://www.bing.com/th?id=OHR.LittleReindeer_JA-JP1667260639_UHD.jpg",
     "regions": [
-      "JP"
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
     ],
     "title_local": "\u51ac\u306e\u30c8\u30ca\u30ab\u30a4\u3001\u30e9\u30c3\u30d7\u30e9\u30f3\u30c9\u5730\u65b9\u3001\u30d5\u30a3\u30f3\u30e9\u30f3\u30c9",
     "title_checked": true,
@@ -383861,6 +383791,158 @@
           "hex": "#C9DAEC",
           "name": "gainsboro",
           "w": 0.13
+        }
+      ]
+    }
+  },
+  "SantaStockings_EN-US6378140542_UHD": {
+    "date": "2026-12-24",
+    "title": "Snow globes at a Christmas market in Salzburg, Austria",
+    "bing_url": "https://www.bing.com/th?id=OHR.SantaStockings_EN-US6378140542_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "architecture"
+      ],
+      "season": "winter",
+      "country": "Austria",
+      "region": "Central Europe",
+      "time_of_day": "day",
+      "mood": "cozy",
+      "ai_description": "The image features a collection of beautifully crafted snow globes displayed at a Christmas market. Each globe contains intricate scenes, including a cozy cabin adorned with festive decorations and a Santa figure surrounded by gifts. The foreground showcases a detailed wooden base, while the background is filled with other festive items, creating a warm and inviting atmosphere. The snow globes are illuminated, enhancing their charm and detail.",
+      "search_text": "Explore the enchanting world of snow globes at a Christmas market in Austria. These handcrafted ornaments capture festive scenes, including Santa Claus and cozy cabins, perfect for holiday decorations. Discover the charm of winter markets and the joy of collecting unique holiday items. Ideal for those seeking Christmas spirit and decorative pieces for their homes, these snow globes make wonderful gifts and collectibles.",
+      "keywords": [
+        "snow globe",
+        "Christmas market",
+        "Austria",
+        "Santa Claus",
+        "holiday decorations",
+        "festive",
+        "cozy cabin",
+        "winter",
+        "handcrafted",
+        "ornament",
+        "holiday spirit",
+        "collectible",
+        "architecture",
+        "wooden base",
+        "gift",
+        "scene",
+        "decorative",
+        "market stall",
+        "Christmas",
+        "celebration"
+      ],
+      "color_palette": [
+        {
+          "hex": "#836C57",
+          "name": "dim gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#402F1E",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#744425",
+          "name": "saddle brown",
+          "w": 0.23
+        },
+        {
+          "hex": "#A3907E",
+          "name": "rosy brown",
+          "w": 0.14
+        },
+        {
+          "hex": "#CBC1B5",
+          "name": "silver",
+          "w": 0.13
+        }
+      ]
+    }
+  },
+  "DerbyshireSnow_JA-JP2281790754_UHD": {
+    "date": "2026-12-26",
+    "title": "Peak District National Park, Derbyshire, England",
+    "bing_url": "https://www.bing.com/th?id=OHR.DerbyshireSnow_JA-JP2281790754_UHD.jpg",
+    "regions": [
+      "JP"
+    ],
+    "title_local": "\u30d4\u30fc\u30af\u30fb\u30c7\u30a3\u30b9\u30c8\u30ea\u30af\u30c8\u56fd\u7acb\u516c\u5712\u3001\u30c0\u30fc\u30d3\u30fc\u30b7\u30e3\u30fc\u5dde\u3001\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "landscape",
+        "mountain",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "England",
+      "region": "United Kingdom",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image showcases a stunning winter landscape in the Peak District National Park, characterized by rolling hills blanketed in snow. In the foreground, winding roads cut through the pristine white terrain, leading the eye towards distant mountains. The soft golden light of dawn casts a warm glow over the scene, highlighting the textures of the snow and the contours of the hills. The sky is clear with a hint of warmth, suggesting a calm and peaceful morning.",
+      "search_text": "Explore the breathtaking winter landscape of Peak District National Park in England. This serene scene features rolling hills covered in snow, winding roads, and the tranquil beauty of nature at dawn. Perfect for those seeking picturesque views, winter activities, or simply a peaceful escape into the countryside. Discover the charm of the English landscape, ideal for photography, hiking, and outdoor adventures in a national park setting.",
+      "keywords": [
+        "Peak District",
+        "snow",
+        "landscape",
+        "winter",
+        "mountains",
+        "rolling hills",
+        "England",
+        "road",
+        "nature",
+        "serene",
+        "dawn",
+        "frozen",
+        "scenic",
+        "outdoors",
+        "countryside",
+        "tranquil",
+        "aerial view",
+        "national park",
+        "beautiful",
+        "landforms"
+      ],
+      "color_palette": [
+        {
+          "hex": "#DFC097",
+          "name": "burly wood",
+          "w": 0.26
+        },
+        {
+          "hex": "#52778F",
+          "name": "slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#A19F92",
+          "name": "dark gray",
+          "w": 0.2
+        },
+        {
+          "hex": "#3C4A51",
+          "name": "dark slate gray",
+          "w": 0.17
+        },
+        {
+          "hex": "#7D807C",
+          "name": "gray",
+          "w": 0.16
         }
       ]
     }
