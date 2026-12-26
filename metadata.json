@@ -383711,90 +383711,6 @@
       ]
     }
   },
-  "LittleReindeer_JA-JP1667260639_UHD": {
-    "date": "2026-12-25",
-    "title": "Reindeer in winter, Lapland, Finland",
-    "bing_url": "https://www.bing.com/th?id=OHR.LittleReindeer_JA-JP1667260639_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "CN",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "IT",
-      "JP",
-      "ROW",
-      "US"
-    ],
-    "title_local": "\u51ac\u306e\u30c8\u30ca\u30ab\u30a4\u3001\u30e9\u30c3\u30d7\u30e9\u30f3\u30c9\u5730\u65b9\u3001\u30d5\u30a3\u30f3\u30e9\u30f3\u30c9",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "animal",
-        "snow",
-        "forest"
-      ],
-      "season": "winter",
-      "country": "Finland",
-      "region": "Lapland",
-      "time_of_day": "day",
-      "mood": "serene",
-      "ai_description": "The image features a reindeer standing in a snowy forest in Lapland, Finland. The foreground showcases the reindeer with a light gray coat, surrounded by snow-covered ground and birch trees. In the background, another reindeer is partially visible, blending into the snowy landscape. The scene is tranquil, with soft light filtering through the trees, creating a serene winter atmosphere. The snow adds a bright contrast to the dark tree trunks, enhancing the peacefulness of the setting.",
-      "search_text": "Explore the serene beauty of winter in Lapland, Finland, featuring reindeer in a snowy forest. This image captures the tranquility of wildlife in a cold, frozen landscape. Discover the charm of Rangifer tarandus, commonly known as reindeer, amidst birch trees and a blanket of snow. Perfect for nature lovers and those interested in winter wildlife photography, this scene embodies the peacefulness of the Finnish wilderness.",
-      "keywords": [
-        "reindeer",
-        "Rangifer tarandus",
-        "animal",
-        "Lapland",
-        "Finland",
-        "snow",
-        "forest",
-        "birch trees",
-        "winter",
-        "wildlife",
-        "serene",
-        "nature",
-        "cold",
-        "frozen",
-        "landscape",
-        "two reindeer",
-        "snow-covered",
-        "tranquil",
-        "outdoors",
-        "habitat"
-      ],
-      "color_palette": [
-        {
-          "hex": "#494F59",
-          "name": "dark slate gray",
-          "w": 0.25
-        },
-        {
-          "hex": "#7C8595",
-          "name": "light slate gray",
-          "w": 0.23
-        },
-        {
-          "hex": "#A6B7CD",
-          "name": "light steel blue",
-          "w": 0.22
-        },
-        {
-          "hex": "#BACCE2",
-          "name": "light steel blue",
-          "w": 0.17
-        },
-        {
-          "hex": "#C9DAEC",
-          "name": "gainsboro",
-          "w": 0.13
-        }
-      ]
-    }
-  },
   "SantaStockings_EN-US6378140542_UHD": {
     "date": "2026-12-24",
     "title": "Snow globes at a Christmas market in Salzburg, Austria",
@@ -383879,7 +383795,18 @@
     "title": "Peak District National Park, Derbyshire, England",
     "bing_url": "https://www.bing.com/th?id=OHR.DerbyshireSnow_JA-JP2281790754_UHD.jpg",
     "regions": [
-      "JP"
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
     ],
     "title_local": "\u30d4\u30fc\u30af\u30fb\u30c7\u30a3\u30b9\u30c8\u30ea\u30af\u30c8\u56fd\u7acb\u516c\u5712\u3001\u30c0\u30fc\u30d3\u30fc\u30b7\u30e3\u30fc\u5dde\u3001\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9",
     "title_checked": true,
@@ -383943,6 +383870,87 @@
           "hex": "#7D807C",
           "name": "gray",
           "w": 0.16
+        }
+      ]
+    }
+  },
+  "LittleReindeer_EN-US1060802126_UHD": {
+    "date": "2026-12-25",
+    "title": "Reindeer in winter, Lapland, Finland",
+    "bing_url": "https://www.bing.com/th?id=OHR.LittleReindeer_EN-US1060802126_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "animal",
+        "snow",
+        "forest"
+      ],
+      "season": "winter",
+      "country": "Finland",
+      "region": "Lapland",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image features a reindeer standing in a snowy forest in Lapland, Finland. The foreground showcases the reindeer, with its white and gray fur blending into the winter landscape. Surrounding it are snow-covered trees, creating a tranquil atmosphere. In the background, another reindeer is partially visible, adding depth to the scene. The snow blankets the ground, and the overall lighting suggests a bright winter day.",
+      "search_text": "Explore the serene beauty of winter in Lapland, Finland, featuring reindeer in a snow-covered forest. This tranquil scene captures the essence of wildlife in a boreal forest, showcasing the majestic reindeer and the peaceful snowy landscape. Ideal for nature lovers and those interested in winter wildlife photography, this image highlights the unique flora and fauna of northern regions.",
+      "keywords": [
+        "reindeer",
+        "animal",
+        "Lapland",
+        "Finland",
+        "snow",
+        "forest",
+        "winter",
+        "wildlife",
+        "boreal forest",
+        "frozen",
+        "serene",
+        "nature",
+        "wild",
+        "two reindeer",
+        "snow-covered",
+        "birch trees",
+        "frost",
+        "landscape",
+        "outdoors"
+      ],
+      "color_palette": [
+        {
+          "hex": "#494F59",
+          "name": "dark slate gray",
+          "w": 0.25
+        },
+        {
+          "hex": "#7C8595",
+          "name": "light slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#A6B7CD",
+          "name": "light steel blue",
+          "w": 0.22
+        },
+        {
+          "hex": "#BACCE2",
+          "name": "light steel blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#C9DAEC",
+          "name": "gainsboro",
+          "w": 0.13
         }
       ]
     }
