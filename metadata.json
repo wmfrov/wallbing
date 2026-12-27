@@ -383790,90 +383790,6 @@
       ]
     }
   },
-  "DerbyshireSnow_JA-JP2281790754_UHD": {
-    "date": "2026-12-26",
-    "title": "Peak District National Park, Derbyshire, England",
-    "bing_url": "https://www.bing.com/th?id=OHR.DerbyshireSnow_JA-JP2281790754_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "CN",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "IT",
-      "JP",
-      "ROW",
-      "US"
-    ],
-    "title_local": "\u30d4\u30fc\u30af\u30fb\u30c7\u30a3\u30b9\u30c8\u30ea\u30af\u30c8\u56fd\u7acb\u516c\u5712\u3001\u30c0\u30fc\u30d3\u30fc\u30b7\u30e3\u30fc\u5dde\u3001\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "landscape",
-        "mountain",
-        "snow"
-      ],
-      "season": "winter",
-      "country": "England",
-      "region": "United Kingdom",
-      "time_of_day": "dawn",
-      "mood": "serene",
-      "ai_description": "The image showcases a stunning winter landscape in the Peak District National Park, characterized by rolling hills blanketed in snow. In the foreground, winding roads cut through the pristine white terrain, leading the eye towards distant mountains. The soft golden light of dawn casts a warm glow over the scene, highlighting the textures of the snow and the contours of the hills. The sky is clear with a hint of warmth, suggesting a calm and peaceful morning.",
-      "search_text": "Explore the breathtaking winter landscape of Peak District National Park in England. This serene scene features rolling hills covered in snow, winding roads, and the tranquil beauty of nature at dawn. Perfect for those seeking picturesque views, winter activities, or simply a peaceful escape into the countryside. Discover the charm of the English landscape, ideal for photography, hiking, and outdoor adventures in a national park setting.",
-      "keywords": [
-        "Peak District",
-        "snow",
-        "landscape",
-        "winter",
-        "mountains",
-        "rolling hills",
-        "England",
-        "road",
-        "nature",
-        "serene",
-        "dawn",
-        "frozen",
-        "scenic",
-        "outdoors",
-        "countryside",
-        "tranquil",
-        "aerial view",
-        "national park",
-        "beautiful",
-        "landforms"
-      ],
-      "color_palette": [
-        {
-          "hex": "#DFC097",
-          "name": "burly wood",
-          "w": 0.26
-        },
-        {
-          "hex": "#52778F",
-          "name": "slate gray",
-          "w": 0.21
-        },
-        {
-          "hex": "#A19F92",
-          "name": "dark gray",
-          "w": 0.2
-        },
-        {
-          "hex": "#3C4A51",
-          "name": "dark slate gray",
-          "w": 0.17
-        },
-        {
-          "hex": "#7D807C",
-          "name": "gray",
-          "w": 0.16
-        }
-      ]
-    }
-  },
   "LittleReindeer_EN-US1060802126_UHD": {
     "date": "2026-12-25",
     "title": "Reindeer in winter, Lapland, Finland",
@@ -383951,6 +383867,242 @@
           "hex": "#C9DAEC",
           "name": "gainsboro",
           "w": 0.13
+        }
+      ]
+    }
+  },
+  "GreenlandAurora_EN-US2568210084_UHD": {
+    "date": "2026-12-27",
+    "title": "Aurora borealis over Ilulissat, Greenland",
+    "bing_url": "https://www.bing.com/th?id=OHR.GreenlandAurora_EN-US2568210084_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "landscape",
+        "ocean",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "Greenland",
+      "region": "Arctic",
+      "time_of_day": "night",
+      "mood": "mystical",
+      "ai_description": "The image captures the stunning aurora borealis illuminating the night sky over Ilulissat, Greenland. In the foreground, a calm ocean reflects the vibrant greens and purples of the northern lights. The town is dotted with cozy buildings, their warm lights contrasting against the snowy landscape. The background features rugged terrain, enhancing the serene yet dramatic atmosphere of this Arctic scene.",
+      "search_text": "Explore the breathtaking aurora borealis over Ilulissat, Greenland, featuring vibrant northern lights in a winter night sky. This scenic landscape showcases a cozy town with warm lights reflecting on the calm ocean, surrounded by snow-covered terrain. Perfect for those interested in Arctic landscapes, winter photography, and natural light displays, this image captures the mystical beauty of the northern lights in a serene setting.",
+      "keywords": [
+        "aurora borealis",
+        "northern lights",
+        "Ilulissat",
+        "Greenland",
+        "ocean",
+        "snow",
+        "winter",
+        "night",
+        "landscape",
+        "architecture",
+        "cozy",
+        "vibrant",
+        "Arctic",
+        "frozen",
+        "serene",
+        "scenic",
+        "light display",
+        "town",
+        "reflection",
+        "building"
+      ],
+      "color_palette": [
+        {
+          "hex": "#174C9B",
+          "name": "dark slate blue",
+          "w": 0.31
+        },
+        {
+          "hex": "#2B3476",
+          "name": "midnight blue",
+          "w": 0.26
+        },
+        {
+          "hex": "#06367D",
+          "name": "midnight blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#2856A0",
+          "name": "dark slate blue",
+          "w": 0.14
+        },
+        {
+          "hex": "#51789D",
+          "name": "steel blue",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  "DerbyshireSnow_EN-US7703222038_UHD": {
+    "date": "2026-12-26",
+    "title": "Peak District National Park, Derbyshire, England",
+    "bing_url": "https://www.bing.com/th?id=OHR.DerbyshireSnow_EN-US7703222038_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "landscape",
+        "mountain",
+        "snow"
+      ],
+      "season": "winter",
+      "country": "England",
+      "region": "United Kingdom",
+      "time_of_day": "dawn",
+      "mood": "serene",
+      "ai_description": "The image showcases the stunning winter landscape of the Peak District National Park in Derbyshire, England. Rolling hills are blanketed in a layer of fresh snow, creating a peaceful and pristine scene. The winding road cuts through the snow-covered fields, leading the eye towards the distant mountains. The soft golden light of dawn casts a warm glow over the landscape, highlighting the textures of the snow and the contours of the hills.",
+      "search_text": "Explore the breathtaking winter landscape of the Peak District National Park in Derbyshire, England. This serene scene features rolling hills covered in fresh snow, a winding road, and distant mountains. Perfect for nature lovers and photographers, this tranquil countryside offers stunning views at dawn. Discover the beauty of winter landscapes, geological formations, and the peaceful outdoors in this picturesque region of the United Kingdom.",
+      "keywords": [
+        "Peak District",
+        "Derbyshire",
+        "England",
+        "winter",
+        "snow",
+        "landscape",
+        "mountains",
+        "rolling hills",
+        "winding road",
+        "dawn",
+        "serene",
+        "frozen",
+        "nature",
+        "countryside",
+        "scenic",
+        "outdoors",
+        "tranquil",
+        "geological formations",
+        "winter landscape",
+        "animal"
+      ],
+      "color_palette": [
+        {
+          "hex": "#DFC097",
+          "name": "burly wood",
+          "w": 0.26
+        },
+        {
+          "hex": "#52778F",
+          "name": "slate gray",
+          "w": 0.21
+        },
+        {
+          "hex": "#A19F92",
+          "name": "dark gray",
+          "w": 0.2
+        },
+        {
+          "hex": "#3C4A51",
+          "name": "dark slate gray",
+          "w": 0.17
+        },
+        {
+          "hex": "#7D807C",
+          "name": "gray",
+          "w": 0.16
+        }
+      ]
+    }
+  },
+  "GwaliorTemple_JA-JP2910081555_UHD": {
+    "date": "2026-12-28",
+    "title": "Sahasra Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
+    "bing_url": "https://www.bing.com/th?id=OHR.GwaliorTemple_JA-JP2910081555_UHD.jpg",
+    "regions": [
+      "JP"
+    ],
+    "title_local": "\u30b5\u30fc\u30b9\u30fb\u30d0\u30d5\u30fc\u5bfa\u9662\u3001\u30b0\u30ef\u30fc\u30ea\u30e4\u30eb\u57ce\u3001\u30de\u30c7\u30a3\u30e4\u30fb\u30d7\u30e9\u30c7\u30fc\u30b7\u30e5\u5dde\u3001\u30a4\u30f3\u30c9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "architecture",
+        "ruins"
+      ],
+      "season": null,
+      "country": "India",
+      "region": "Central India",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image showcases the intricate interior of the Sahasra Bahu Temple located within Gwalior Fort. The temple features beautifully carved stone pillars adorned with detailed sculptures depicting various figures and motifs. The layout reveals a spacious hall with a central area, surrounded by ornate columns that create a sense of grandeur. Soft natural light filters through the structure, enhancing the textures of the stone and the artistry of the carvings.",
+      "search_text": "Explore the Sahasra Bahu Temple located in Gwalior Fort, Madhya Pradesh, India. This historical site features stunning architecture with intricately carved stone pillars and detailed sculptures. Discover the beauty of ancient Hindu architecture and the rich cultural heritage of India. Ideal for those interested in historical ruins, temple design, and intricate stone carvings. A serene and captivating place to visit for architecture enthusiasts and spiritual seekers alike.",
+      "keywords": [
+        "Sahasra Bahu Temple",
+        "Gwalior Fort",
+        "Madhya Pradesh",
+        "India",
+        "architecture",
+        "ruins",
+        "stone carvings",
+        "pillars",
+        "intricate designs",
+        "historical site",
+        "temple",
+        "Hindu architecture",
+        "ancient",
+        "sculptures",
+        "heritage",
+        "cultural",
+        "interior",
+        "ornate",
+        "carved stone",
+        "spiritual"
+      ],
+      "color_palette": [
+        {
+          "hex": "#743918",
+          "name": "saddle brown",
+          "w": 0.26
+        },
+        {
+          "hex": "#48200E",
+          "name": "maroon",
+          "w": 0.24
+        },
+        {
+          "hex": "#9A5934",
+          "name": "sienna",
+          "w": 0.23
+        },
+        {
+          "hex": "#BF7A50",
+          "name": "peru",
+          "w": 0.16
+        },
+        {
+          "hex": "#E1A377",
+          "name": "dark salmon",
+          "w": 0.11
         }
       ]
     }
