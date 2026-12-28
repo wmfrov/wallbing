@@ -384037,10 +384037,20 @@
   },
   "GwaliorTemple_JA-JP2910081555_UHD": {
     "date": "2026-12-28",
-    "title": "Sahasra Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
+    "title": "Sas Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
     "bing_url": "https://www.bing.com/th?id=OHR.GwaliorTemple_JA-JP2910081555_UHD.jpg",
     "regions": [
-      "JP"
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
     ],
     "title_local": "\u30b5\u30fc\u30b9\u30fb\u30d0\u30d5\u30fc\u5bfa\u9662\u3001\u30b0\u30ef\u30fc\u30ea\u30e4\u30eb\u57ce\u3001\u30de\u30c7\u30a3\u30e4\u30fb\u30d7\u30e9\u30c7\u30fc\u30b7\u30e5\u5dde\u3001\u30a4\u30f3\u30c9",
     "title_checked": true,
@@ -384103,6 +384113,148 @@
           "hex": "#E1A377",
           "name": "dark salmon",
           "w": 0.11
+        }
+      ]
+    }
+  },
+  "BoholHills_EN-IN1450519575_UHD": {
+    "date": "2026-12-29",
+    "title": "Chocolate Hills in Bohol, Philippines",
+    "bing_url": "https://www.bing.com/th?id=OHR.BoholHills_EN-IN1450519575_UHD.jpg",
+    "regions": [
+      "CN",
+      "IN",
+      "JP"
+    ],
+    "tags": {
+      "subject": [
+        "landscape",
+        "mountain"
+      ],
+      "season": null,
+      "country": "Philippines",
+      "region": "Southeast Asia",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image showcases the iconic Chocolate Hills of Bohol, Philippines, characterized by their conical shapes and lush green vegetation. In the foreground, several hills rise prominently, covered in grass, while the background features a range of similar hills extending into the distance. The sky is partly cloudy, with soft light illuminating the landscape, creating a tranquil atmosphere. The hills appear to be surrounded by dense forest, enhancing the natural beauty of the scene.",
+      "search_text": "Explore the stunning Chocolate Hills in Bohol, Philippines, a unique geological formation featuring conical hills covered in lush greenery. This landscape is perfect for nature lovers and travelers seeking scenic views. Ideal for photography, the area showcases the beauty of tropical forests and dramatic skies. Discover the serene atmosphere and vibrant natural colors that make this location a must-visit destination in Southeast Asia.",
+      "keywords": [
+        "Chocolate Hills",
+        "Bohol",
+        "Philippines",
+        "landscape",
+        "mountain",
+        "greenery",
+        "hills",
+        "forest",
+        "nature",
+        "scenic",
+        "daylight",
+        "clouds",
+        "serene",
+        "geological formations",
+        "tropical",
+        "outdoor",
+        "travel",
+        "vacation",
+        "scenery",
+        "beautiful"
+      ],
+      "color_palette": [
+        {
+          "hex": "#1E2109",
+          "name": "black",
+          "w": 0.28
+        },
+        {
+          "hex": "#74756D",
+          "name": "dim gray",
+          "w": 0.27
+        },
+        {
+          "hex": "#4F4F37",
+          "name": "dark olive green",
+          "w": 0.18
+        },
+        {
+          "hex": "#9A9887",
+          "name": "rosy brown",
+          "w": 0.14
+        },
+        {
+          "hex": "#BAB9A8",
+          "name": "dark gray",
+          "w": 0.13
+        }
+      ]
+    }
+  },
+  "Nymphaeaceae_ROW5263027403_UHD": {
+    "date": "2026-12-28",
+    "title": "Water lily leaves in the Amazon rainforest, Bel\u00e9m, Brazil",
+    "bing_url": "https://www.bing.com/th?id=OHR.Nymphaeaceae_ROW5263027403_UHD.jpg",
+    "regions": [
+      "ROW"
+    ],
+    "tags": {
+      "subject": [
+        "lake",
+        "flower"
+      ],
+      "season": null,
+      "country": "Brazil",
+      "region": "South America",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image features large, vibrant water lily leaves floating on the surface of a calm lake. The leaves are broad and have a striking green color with reddish edges, showcasing their unique texture and pattern. The background is filled with more lily pads, creating a lush and tranquil atmosphere typical of the Amazon rainforest. The still water reflects the leaves, enhancing the serene quality of the scene.",
+      "search_text": "Explore the beauty of water lily leaves in the Amazon rainforest of Brazil. This serene lake scene features vibrant green lily pads with unique textures and colors, floating peacefully on the water's surface. Perfect for nature lovers and those interested in tropical flora, this image captures the tranquility and biodiversity of the Amazon ecosystem. Ideal for searches related to aquatic plants, botanical beauty, and serene landscapes.",
+      "keywords": [
+        "water lily",
+        "Amazon rainforest",
+        "Brazil",
+        "lily pads",
+        "floating leaves",
+        "green",
+        "serene",
+        "nature",
+        "lake",
+        "flora",
+        "tropical",
+        "botanical",
+        "aquatic plants",
+        "reflection",
+        "tranquil",
+        "leaf texture",
+        "water surface",
+        "biodiversity",
+        "flora and fauna",
+        "environment"
+      ],
+      "color_palette": [
+        {
+          "hex": "#61602A",
+          "name": "dark olive green",
+          "w": 0.3
+        },
+        {
+          "hex": "#473816",
+          "name": "dark olive green",
+          "w": 0.23
+        },
+        {
+          "hex": "#7F953E",
+          "name": "olive drab",
+          "w": 0.18
+        },
+        {
+          "hex": "#9FC95F",
+          "name": "dark khaki",
+          "w": 0.16
+        },
+        {
+          "hex": "#BFDB7E",
+          "name": "dark khaki",
+          "w": 0.13
         }
       ]
     }
