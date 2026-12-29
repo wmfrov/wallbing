@@ -384035,10 +384035,10 @@
       ]
     }
   },
-  "GwaliorTemple_JA-JP2910081555_UHD": {
-    "date": "2026-12-28",
-    "title": "Sas Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
-    "bing_url": "https://www.bing.com/th?id=OHR.GwaliorTemple_JA-JP2910081555_UHD.jpg",
+  "BoholHills_EN-IN1450519575_UHD": {
+    "date": "2026-12-29",
+    "title": "Chocolate Hills in Bohol, Philippines",
+    "bing_url": "https://www.bing.com/th?id=OHR.BoholHills_EN-IN1450519575_UHD.jpg",
     "regions": [
       "BR",
       "CA",
@@ -384050,81 +384050,8 @@
       "IN",
       "IT",
       "JP",
+      "ROW",
       "US"
-    ],
-    "title_local": "\u30b5\u30fc\u30b9\u30fb\u30d0\u30d5\u30fc\u5bfa\u9662\u3001\u30b0\u30ef\u30fc\u30ea\u30e4\u30eb\u57ce\u3001\u30de\u30c7\u30a3\u30e4\u30fb\u30d7\u30e9\u30c7\u30fc\u30b7\u30e5\u5dde\u3001\u30a4\u30f3\u30c9",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "architecture",
-        "ruins"
-      ],
-      "season": null,
-      "country": "India",
-      "region": "Central India",
-      "time_of_day": "day",
-      "mood": "serene",
-      "ai_description": "The image showcases the intricate interior of the Sahasra Bahu Temple located within Gwalior Fort. The temple features beautifully carved stone pillars adorned with detailed sculptures depicting various figures and motifs. The layout reveals a spacious hall with a central area, surrounded by ornate columns that create a sense of grandeur. Soft natural light filters through the structure, enhancing the textures of the stone and the artistry of the carvings.",
-      "search_text": "Explore the Sahasra Bahu Temple located in Gwalior Fort, Madhya Pradesh, India. This historical site features stunning architecture with intricately carved stone pillars and detailed sculptures. Discover the beauty of ancient Hindu architecture and the rich cultural heritage of India. Ideal for those interested in historical ruins, temple design, and intricate stone carvings. A serene and captivating place to visit for architecture enthusiasts and spiritual seekers alike.",
-      "keywords": [
-        "Sahasra Bahu Temple",
-        "Gwalior Fort",
-        "Madhya Pradesh",
-        "India",
-        "architecture",
-        "ruins",
-        "stone carvings",
-        "pillars",
-        "intricate designs",
-        "historical site",
-        "temple",
-        "Hindu architecture",
-        "ancient",
-        "sculptures",
-        "heritage",
-        "cultural",
-        "interior",
-        "ornate",
-        "carved stone",
-        "spiritual"
-      ],
-      "color_palette": [
-        {
-          "hex": "#743918",
-          "name": "saddle brown",
-          "w": 0.26
-        },
-        {
-          "hex": "#48200E",
-          "name": "maroon",
-          "w": 0.24
-        },
-        {
-          "hex": "#9A5934",
-          "name": "sienna",
-          "w": 0.23
-        },
-        {
-          "hex": "#BF7A50",
-          "name": "peru",
-          "w": 0.16
-        },
-        {
-          "hex": "#E1A377",
-          "name": "dark salmon",
-          "w": 0.11
-        }
-      ]
-    }
-  },
-  "BoholHills_EN-IN1450519575_UHD": {
-    "date": "2026-12-29",
-    "title": "Chocolate Hills in Bohol, Philippines",
-    "bing_url": "https://www.bing.com/th?id=OHR.BoholHills_EN-IN1450519575_UHD.jpg",
-    "regions": [
-      "CN",
-      "IN",
-      "JP"
     ],
     "tags": {
       "subject": [
@@ -384255,6 +384182,159 @@
           "hex": "#BFDB7E",
           "name": "dark khaki",
           "w": 0.13
+        }
+      ]
+    }
+  },
+  "GwaliorTemple_EN-US3688152393_UHD": {
+    "date": "2026-12-28",
+    "title": "Sas Bahu Temple, Gwalior Fort, Madhya Pradesh, India",
+    "bing_url": "https://www.bing.com/th?id=OHR.GwaliorTemple_EN-US3688152393_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "architecture",
+        "ruins"
+      ],
+      "season": null,
+      "country": "India",
+      "region": "Central India",
+      "time_of_day": "day",
+      "mood": "serene",
+      "ai_description": "The image showcases the intricate interior of the Sas Bahu Temple located within Gwalior Fort. The temple features beautifully carved stone pillars adorned with detailed sculptures and motifs. The layout reveals a spacious hall with a central area that leads to darker passageways in the background. The warm tones of the stone create a serene atmosphere, highlighting the craftsmanship of ancient Indian architecture.",
+      "search_text": "Explore the stunning architecture of the Sas Bahu Temple located in Gwalior Fort, Madhya Pradesh, India. This historical site features intricately carved stone pillars and detailed sculptures that reflect ancient Indian craftsmanship. Ideal for those interested in cultural landmarks, architectural beauty, and historical ruins, this serene temple interior offers a glimpse into the rich heritage of India. Discover the artistic motifs and serene environment of this sacred space.",
+      "keywords": [
+        "Sas Bahu Temple",
+        "Gwalior Fort",
+        "Madhya Pradesh",
+        "architecture",
+        "ruins",
+        "carved pillars",
+        "intricate designs",
+        "ancient temple",
+        "stone carvings",
+        "Indian heritage",
+        "historical site",
+        "sacred space",
+        "cultural landmark",
+        "serene environment",
+        "interior architecture",
+        "historical ruins",
+        "temple interior",
+        "sculptures",
+        "artistic motifs"
+      ],
+      "color_palette": [
+        {
+          "hex": "#743918",
+          "name": "saddle brown",
+          "w": 0.26
+        },
+        {
+          "hex": "#48200E",
+          "name": "maroon",
+          "w": 0.24
+        },
+        {
+          "hex": "#9A5934",
+          "name": "sienna",
+          "w": 0.23
+        },
+        {
+          "hex": "#BF7A50",
+          "name": "peru",
+          "w": 0.16
+        },
+        {
+          "hex": "#E1A377",
+          "name": "dark salmon",
+          "w": 0.11
+        }
+      ]
+    }
+  },
+  "CastleCalascio_JA-JP4189662700_UHD": {
+    "date": "2026-12-30",
+    "title": "Rocca Calascio Castle, Abruzzo, Italy",
+    "bing_url": "https://www.bing.com/th?id=OHR.CastleCalascio_JA-JP4189662700_UHD.jpg",
+    "regions": [
+      "CN",
+      "JP"
+    ],
+    "title_local": "\u30ed\u30c3\u30ab\u30fb\u30ab\u30e9\u30fc\u30b7\u30e7\u57ce\u3001\u30a2\u30d6\u30eb\u30c3\u30c4\u30a9\u5dde\u3001\u30a4\u30bf\u30ea\u30a2",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "castle",
+        "snow",
+        "landscape"
+      ],
+      "season": "winter",
+      "country": "Italy",
+      "region": "Abruzzo",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases Rocca Calascio Castle perched atop a snow-covered hill in Abruzzo, Italy. In the foreground, a quaint village with stone houses is blanketed in snow, creating a picturesque winter scene. The background features rolling hills and mountains, partially obscured by a soft layer of snow. The sky is painted with vibrant hues of pink and purple, indicating dusk, which adds a dramatic flair to the serene landscape.",
+      "search_text": "Explore the stunning Rocca Calascio Castle in Abruzzo, Italy, set against a breathtaking winter landscape. This historic fortress is surrounded by a quaint village and rolling snow-covered hills, creating a serene atmosphere at dusk. Perfect for those interested in medieval architecture, winter scenery, and picturesque views, this location offers a unique blend of natural beauty and historical significance.",
+      "keywords": [
+        "Rocca Calascio",
+        "Abruzzo",
+        "Italy",
+        "castle",
+        "snow",
+        "winter",
+        "landscape",
+        "village",
+        "mountains",
+        "dusk",
+        "architecture",
+        "historic",
+        "fortress",
+        "scenic",
+        "snow-covered",
+        "hilltop",
+        "serene",
+        "dramatic sky",
+        "medieval",
+        "cobblestone"
+      ],
+      "color_palette": [
+        {
+          "hex": "#887A95",
+          "name": "light slate gray",
+          "w": 0.28
+        },
+        {
+          "hex": "#42454F",
+          "name": "dark slate gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#9A9FB9",
+          "name": "dark gray",
+          "w": 0.19
+        },
+        {
+          "hex": "#ADBDD7",
+          "name": "light steel blue",
+          "w": 0.17
+        },
+        {
+          "hex": "#C8D1E5",
+          "name": "light gray",
+          "w": 0.12
         }
       ]
     }
