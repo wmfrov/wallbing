@@ -384267,11 +384267,21 @@
   },
   "CastleCalascio_JA-JP4189662700_UHD": {
     "date": "2026-12-30",
-    "title": "Rocca Calascio Castle, Abruzzo, Italy",
+    "title": "Rocca Calascio castle, Abruzzo, Italy",
     "bing_url": "https://www.bing.com/th?id=OHR.CastleCalascio_JA-JP4189662700_UHD.jpg",
     "regions": [
+      "BR",
+      "CA",
       "CN",
-      "JP"
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
     ],
     "title_local": "\u30ed\u30c3\u30ab\u30fb\u30ab\u30e9\u30fc\u30b7\u30e7\u57ce\u3001\u30a2\u30d6\u30eb\u30c3\u30c4\u30a9\u5dde\u3001\u30a4\u30bf\u30ea\u30a2",
     "title_checked": true,
@@ -384334,6 +384344,79 @@
         {
           "hex": "#C8D1E5",
           "name": "light gray",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  "LondonNYE_JA-JP4365105791_UHD": {
+    "date": "2026-12-31",
+    "title": "Big Ben at midnight on New Year's Eve, London, England",
+    "bing_url": "https://www.bing.com/th?id=OHR.LondonNYE_JA-JP4365105791_UHD.jpg",
+    "regions": [
+      "CN",
+      "JP"
+    ],
+    "title_local": "\u5927\u6666\u65e5\u306e\u6df1\u591c0\u6642\u3092\u8fce\u3048\u305f\u30d3\u30c3\u30b0\u30fb\u30d9\u30f3\u3001\u30ed\u30f3\u30c9\u30f3\u3001\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "city",
+        "architecture"
+      ],
+      "season": null,
+      "country": "England",
+      "region": "United Kingdom",
+      "time_of_day": "night",
+      "mood": "vibrant",
+      "ai_description": "The image features the iconic clock tower known as Big Ben, illuminated against a backdrop of vibrant fireworks. The clock shows midnight, marking the New Year celebration. The foreground highlights the intricate architecture of the tower, while the background is filled with colorful bursts of light from the fireworks. The scene captures the festive atmosphere of London during this celebratory moment, with various colors and patterns lighting up the night sky.",
+      "search_text": "Explore the vibrant New Year's Eve celebrations in London featuring Big Ben and stunning fireworks. This iconic clock tower is a symbol of the city, beautifully illuminated at midnight. Discover the festive atmosphere of the event, with colorful bursts lighting up the night sky. Perfect for those searching for images of London, fireworks displays, or New Year's celebrations. Capture the essence of this iconic moment in the heart of the United Kingdom.",
+      "keywords": [
+        "Big Ben",
+        "London",
+        "fireworks",
+        "New Year's Eve",
+        "night",
+        "celebration",
+        "clock tower",
+        "architecture",
+        "vibrant",
+        "festive",
+        "UK",
+        "midnight",
+        "cityscape",
+        "illuminated",
+        "event",
+        "holiday",
+        "night sky",
+        "colorful",
+        "atmosphere",
+        "landmark"
+      ],
+      "color_palette": [
+        {
+          "hex": "#291210",
+          "name": "black",
+          "w": 0.28
+        },
+        {
+          "hex": "#925861",
+          "name": "dim gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#5B2A2D",
+          "name": "saddle brown",
+          "w": 0.22
+        },
+        {
+          "hex": "#BD8992",
+          "name": "rosy brown",
+          "w": 0.15
+        },
+        {
+          "hex": "#DFB3B8",
+          "name": "light pink",
           "w": 0.12
         }
       ]
