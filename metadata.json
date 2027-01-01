@@ -384265,88 +384265,6 @@
       ]
     }
   },
-  "LondonNYE_JA-JP4365105791_UHD": {
-    "date": "2026-12-31",
-    "title": "Big Ben at midnight on New Year's Eve, London, England",
-    "bing_url": "https://www.bing.com/th?id=OHR.LondonNYE_JA-JP4365105791_UHD.jpg",
-    "regions": [
-      "BR",
-      "CA",
-      "CN",
-      "DE",
-      "ES",
-      "FR",
-      "GB",
-      "IN",
-      "JP",
-      "ROW",
-      "US"
-    ],
-    "title_local": "\u5927\u6666\u65e5\u306e\u6df1\u591c0\u6642\u3092\u8fce\u3048\u305f\u30d3\u30c3\u30b0\u30fb\u30d9\u30f3\u3001\u30ed\u30f3\u30c9\u30f3\u3001\u30a4\u30f3\u30b0\u30e9\u30f3\u30c9",
-    "title_checked": true,
-    "tags": {
-      "subject": [
-        "city",
-        "architecture"
-      ],
-      "season": null,
-      "country": "England",
-      "region": "United Kingdom",
-      "time_of_day": "night",
-      "mood": "vibrant",
-      "ai_description": "The image features the iconic clock tower known as Big Ben, illuminated against a backdrop of vibrant fireworks. The clock shows midnight, marking the New Year celebration. The foreground highlights the intricate architecture of the tower, while the background is filled with colorful bursts of light from the fireworks. The scene captures the festive atmosphere of London during this celebratory moment, with various colors and patterns lighting up the night sky.",
-      "search_text": "Explore the vibrant New Year's Eve celebrations in London featuring Big Ben and stunning fireworks. This iconic clock tower is a symbol of the city, beautifully illuminated at midnight. Discover the festive atmosphere of the event, with colorful bursts lighting up the night sky. Perfect for those searching for images of London, fireworks displays, or New Year's celebrations. Capture the essence of this iconic moment in the heart of the United Kingdom.",
-      "keywords": [
-        "Big Ben",
-        "London",
-        "fireworks",
-        "New Year's Eve",
-        "night",
-        "celebration",
-        "clock tower",
-        "architecture",
-        "vibrant",
-        "festive",
-        "UK",
-        "midnight",
-        "cityscape",
-        "illuminated",
-        "event",
-        "holiday",
-        "night sky",
-        "colorful",
-        "atmosphere",
-        "landmark"
-      ],
-      "color_palette": [
-        {
-          "hex": "#291210",
-          "name": "black",
-          "w": 0.28
-        },
-        {
-          "hex": "#925861",
-          "name": "dim gray",
-          "w": 0.23
-        },
-        {
-          "hex": "#5B2A2D",
-          "name": "saddle brown",
-          "w": 0.22
-        },
-        {
-          "hex": "#BD8992",
-          "name": "rosy brown",
-          "w": 0.15
-        },
-        {
-          "hex": "#DFB3B8",
-          "name": "light pink",
-          "w": 0.12
-        }
-      ]
-    }
-  },
   "CastleCalascio_EN-US8069987053_UHD": {
     "date": "2026-12-30",
     "title": "Rocca Calascio castle, Abruzzo, Italy",
@@ -384503,11 +384421,21 @@
   },
   "TreeLions_JA-JP8070279782_UHD": {
     "date": "2027-01-01",
-    "title": "Lions resting on a tree, Serengeti National Park, Tanzania",
+    "title": "Lions resting in a tree, Serengeti National Park, Tanzania",
     "bing_url": "https://www.bing.com/th?id=OHR.TreeLions_JA-JP8070279782_UHD.jpg",
     "regions": [
+      "BR",
+      "CA",
       "CN",
-      "JP"
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ROW",
+      "US"
     ],
     "title_local": "\u6728\u306e\u4e0a\u3067\u4f11\u3080\u30e9\u30a4\u30aa\u30f3\u305f\u3061\u3001\u30bb\u30ec\u30f3\u30b2\u30c6\u30a3\u56fd\u7acb\u516c\u5712\u3001\u30bf\u30f3\u30b6\u30cb\u30a2",
     "title_checked": true,
@@ -384569,6 +384497,159 @@
           "hex": "#3C3F2B",
           "name": "dark slate gray",
           "w": 0.16
+        }
+      ]
+    }
+  },
+  "LondonNYE_EN-US8154555850_UHD": {
+    "date": "2026-12-31",
+    "title": "Big Ben at midnight on New Year's Eve, London, England",
+    "bing_url": "https://www.bing.com/th?id=OHR.LondonNYE_EN-US8154555850_UHD.jpg",
+    "regions": [
+      "BR",
+      "CA",
+      "CN",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "IN",
+      "JP",
+      "ROW",
+      "US"
+    ],
+    "tags": {
+      "subject": [
+        "city",
+        "architecture"
+      ],
+      "season": null,
+      "country": "England",
+      "region": "United Kingdom",
+      "time_of_day": "night",
+      "mood": "vibrant",
+      "ai_description": "The image showcases Big Ben, a prominent clock tower in London, illuminated against a backdrop of vibrant fireworks. The clock shows midnight, marking the New Year. The fireworks explode in various colors, creating a festive atmosphere. In the background, the London Eye is partially visible, adding to the iconic cityscape. The scene is filled with energy and celebration, capturing the essence of New Year's Eve in a bustling metropolis.",
+      "search_text": "Explore the vibrant New Year's Eve celebration at Big Ben in London, England. This iconic clock tower is beautifully illuminated at midnight, surrounded by colorful fireworks. Perfect for those looking for images of festive cityscapes, holiday celebrations, and architectural landmarks. Capture the essence of urban festivities with this stunning view of London, including the famous London Eye and the energetic atmosphere of a New Year's celebration.",
+      "keywords": [
+        "Big Ben",
+        "London",
+        "New Year's Eve",
+        "fireworks",
+        "clock tower",
+        "celebration",
+        "night",
+        "vibrant",
+        "London Eye",
+        "architecture",
+        "cityscape",
+        "festive",
+        "midnight",
+        "explosions",
+        "colorful",
+        "holiday",
+        "event",
+        "tourist attraction",
+        "urban",
+        "landmark"
+      ],
+      "color_palette": [
+        {
+          "hex": "#291210",
+          "name": "black",
+          "w": 0.28
+        },
+        {
+          "hex": "#925861",
+          "name": "dim gray",
+          "w": 0.23
+        },
+        {
+          "hex": "#5B2A2D",
+          "name": "saddle brown",
+          "w": 0.22
+        },
+        {
+          "hex": "#BD8992",
+          "name": "rosy brown",
+          "w": 0.15
+        },
+        {
+          "hex": "#DFB3B8",
+          "name": "light pink",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  "BlancMassif_JA-JP4980002255_UHD": {
+    "date": "2027-01-02",
+    "title": "Mont Blanc Massif reflected in Lake Chesery, Chamonix, Haute-Savoie, France",
+    "bing_url": "https://www.bing.com/th?id=OHR.BlancMassif_JA-JP4980002255_UHD.jpg",
+    "regions": [
+      "CN",
+      "JP"
+    ],
+    "title_local": "\u30b7\u30a7\u30ba\u30ea\u30fc\u6e56\u306b\u6620\u308b\u30e2\u30f3\u30d6\u30e9\u30f3\u5c71\u7fa4\u3001\u30b7\u30e3\u30e2\u30cb\u30fc\u3001\u30aa\u30fc\u30c8\u30fb\u30b5\u30f4\u30a9\u30ef\u770c\u3001\u30d5\u30e9\u30f3\u30b9",
+    "title_checked": true,
+    "tags": {
+      "subject": [
+        "mountain",
+        "lake"
+      ],
+      "season": "winter",
+      "country": "France",
+      "region": "Alps",
+      "time_of_day": "dusk",
+      "mood": "serene",
+      "ai_description": "The image showcases the Mont Blanc Massif, a stunning mountain range, reflected perfectly in the calm waters of Lake Chesery. The peaks are adorned with snow, creating a stark contrast against the deep blue sky. The foreground features the tranquil lake, which mirrors the jagged mountain silhouettes, enhancing the sense of serenity. The scene is illuminated by the soft light of dusk, with a few stars beginning to appear in the sky, adding a mystical quality to the landscape.",
+      "search_text": "Explore the breathtaking Mont Blanc Massif reflected in the serene waters of Lake Chesery in the French Alps. This winter landscape captures the stunning snowy peaks against a twilight sky, creating a tranquil and mystical atmosphere. Perfect for nature lovers and photography enthusiasts, this image showcases the beauty of the Alps, featuring jagged mountain formations and a calm lake. Ideal for searches related to winter landscapes, mountain reflections, and serene outdoor scenes.",
+      "keywords": [
+        "Mont Blanc",
+        "massif",
+        "Lake Chesery",
+        "Alps",
+        "France",
+        "snowy mountains",
+        "reflection",
+        "dusk",
+        "serene",
+        "landscape",
+        "winter",
+        "calm water",
+        "jagged peaks",
+        "starry sky",
+        "tranquil",
+        "nature",
+        "geological formations",
+        "serenity",
+        "outdoor",
+        "photography"
+      ],
+      "color_palette": [
+        {
+          "hex": "#8B9EE5",
+          "name": "corn flower blue",
+          "w": 0.25
+        },
+        {
+          "hex": "#6776B5",
+          "name": "steel blue",
+          "w": 0.21
+        },
+        {
+          "hex": "#3D446F",
+          "name": "dark slate blue",
+          "w": 0.19
+        },
+        {
+          "hex": "#1A1929",
+          "name": "black",
+          "w": 0.18
+        },
+        {
+          "hex": "#555377",
+          "name": "dark slate blue",
+          "w": 0.17
         }
       ]
     }
